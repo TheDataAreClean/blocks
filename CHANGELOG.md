@@ -9,6 +9,7 @@ What changed in the skills and the site, newest first.
 4. **Write it in the same commit as the change.** Never edit a released entry; add a new line that corrects it.
 5. **Cutting a release** renames `Unreleased` to the version and date, and adds a summary to `docs/changelog.md`, which feeds the site and its RSS feed.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
+7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
 ## Unreleased
 
