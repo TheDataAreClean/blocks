@@ -8,15 +8,15 @@ How to use it:
 - **When it ships,** note the version here and add a line to `CHANGELOG.md`.
 
 ## Use it without visiting the site
-- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Built in `mcp/` as its own Worker; serving it from the site's host is still open `[building]`
-- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[building]`
+- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[shipped v1.2.0]`
+- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[shipped v1.2.0]`
 - Custom GPT or app listing for ChatGPT, pointing at the same MCP server or the plain-text URLs `[building]`
 - Gem or equivalent for Gemini, loaded from `start-lite.md` `[idea]`
 - Editor and agent integrations (for example Cursor or VS Code) that read `library/` from a folder or from `llms.txt` `[idea]`
 - Keep the plain-text route working everywhere: `start.md`, `start-lite.md`, `llms.txt` and per-page `.md` stay the fallback for any assistant `[idea]`
-- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[idea]`
+- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[shipped v1.2.0]` for Claude (plugin) and any connector-capable app (MCP); a ChatGPT listing is still `[building]`
 - Command-line helper to fetch the setup, list skills and update them `[idea]`
-- One-file installable bundle in the open Agent Skills format `[idea]`
+- One-file installable bundle in the open Agent Skills format: `blocks-skills.zip` on the site `[shipped v1.2.0]`
 
 ## Keep it up to date
 - Update notice, once, when a skill in use has a new version `[idea]`
@@ -46,7 +46,7 @@ How to use it:
 
 ## Learning loop
 - Learnings digest: one command that shows skills with the most open lessons or overdue reviews `[idea]`
-- Skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
+- `skills.json` on the site lists each skill's version and reviewed date `[shipped v1.2.0]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
 - Weekly review prompt that turns logged lessons into "what to change next" `[idea]`
 - Skill dependencies: a skill states which others it builds on, so setup pastes only what is needed and stays under the word limit `[idea]`
 

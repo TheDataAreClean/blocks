@@ -1123,6 +1123,18 @@ def main():
     w("llms.txt", f"# blocks\n\n> Plain-text instructions that make any AI assistant work the way its user does, for the user's own work. To set someone up, read {SITE}/start.md and follow it.\n\n## Pages\n\n"
       + "\n".join(f"- [{p['label']}]({SITE}/docs/{p['name']}.md): {p['desc']}" for p in docs if p["name"] != "start")
       + "\n\n## Skills\n\n" + "\n".join(f"- [{s['name']}]({SITE}/docs/skills/{s['name']}.md): {s['desc']}" for s in skills) + "\n")
+    # Downloads for assistants and tools, from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
+    pack = os.path.join(ROOT, "plugin", "blocks", "skills")
+    if os.path.isdir(pack):
+        import zipfile
+        os.makedirs(out, exist_ok=True)
+        with zipfile.ZipFile(os.path.join(out, "blocks-skills.zip"), "w", zipfile.ZIP_DEFLATED) as z:  # fixed timestamps: same bytes every build
+            for base, _, names in sorted(os.walk(pack)):
+                for n in sorted(names):
+                    full = os.path.join(base, n)
+                    z.writestr(zipfile.ZipInfo(os.path.relpath(full, pack).replace(os.sep, "/"), (1980, 1, 1, 0, 0, 0)), open(full, "rb").read())
+        packed = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
+        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
     w("_headers", "/changelog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n")
     # Copy the new build over site/ and then remove files that no longer exist. Nothing is deleted first, so a
     # preview server never sees an empty folder. Files whose content is unchanged are left alone (less sync churn),
