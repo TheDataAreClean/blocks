@@ -63,4 +63,7 @@ How to use it:
 - Build checks beyond links: fail on skills over a page, missing `In short` sections, or skills missing from the catalogue `[idea]`
 - `localhost.sh` warns when the served copy is older than `site/` `[idea]`
 
+## Skills 2.0.0 candidate
+- Tidy the skills to the rules: add the missing `In short`, `Done when` and `Avoid` sections (22 of 30 lack one), and trim `setup` (about 1,100 words) and `working-style` (about 900), which is pasted into everyone's instructions. Wait for real lessons in the learnings logs first `[idea]`
+
 ## Parked
