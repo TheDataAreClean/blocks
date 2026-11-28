@@ -8,6 +8,12 @@ How to use it:
 - **When it ships,** note the version here and add a line to `CHANGELOG.md`.
 
 ## Use it without visiting the site
+- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, served from the site's host, so any assistant that supports connectors can pull skills directly. One build, many apps. Likely the best first step `[next]`
+- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack `[idea]`
+- Custom GPT or app listing for ChatGPT, pointing at the same MCP server or the plain-text URLs `[idea]`
+- Gem or equivalent for Gemini, loaded from `start-lite.md` `[idea]`
+- Editor and agent integrations (for example Cursor or VS Code) that read `library/` from a folder or from `llms.txt` `[idea]`
+- Keep the plain-text route working everywhere: `start.md`, `start-lite.md`, `llms.txt` and per-page `.md` stay the fallback for any assistant `[idea]`
 - Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[idea]`
 - Command-line helper to fetch the setup, list skills and update them `[idea]`
 - One-file installable bundle in the open Agent Skills format `[idea]`
@@ -31,5 +37,30 @@ How to use it:
 - Search results that show the matching line, not just the page `[idea]`
 - Per-page "copy as plain text" button for assistants `[idea]`
 - Decide whether to allow or block AI crawlers (today they are allowed, and `llms.txt` is published on purpose) `[idea]`
+
+## Skills
+- Weekly review: reads the person's own notes from the week and lists open loops, stale items and what moved `[idea]`
+- Source checker: flags claims in a draft with no source, and quotes that don't match, without adding facts `[idea]`
+- Skill chaining: named sequences, such as `meeting-notes` then `edit-text` `[idea]`
+- Before and after examples on each skill's page `[idea]`
+
+## Learning loop
+- Learnings digest: one command that shows skills with the most open lessons or overdue reviews `[idea]`
+- Skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
+- Weekly review prompt that turns logged lessons into "what to change next" `[idea]`
+- Skill dependencies: a skill states which others it builds on, so setup pastes only what is needed and stays under the word limit `[idea]`
+
+## Site and docs (more)
+- Skill finder: two or three questions that point to a skill, for people who don't know the names `[idea]`
+- Role bundles: one paste for a role such as researcher or analyst `[idea]`
+- "Try it" with sample input next to each skill's example prompt `[idea]`
+- Profile import and export: one file to move a setup between assistant apps, with a diff `[idea]`
+- Offline docs bundle: a zip of the plain-text docs and skills `[idea]`
+- Accessibility statement and a contrast report page `[idea]`
+- Embeddable setup button for other sites `[idea]`
+
+## Build and tooling
+- Build checks beyond links: fail on skills over a page, missing `In short` sections, or skills missing from the catalogue `[idea]`
+- `localhost.sh` warns when the served copy is older than `site/` `[idea]`
 
 ## Parked
