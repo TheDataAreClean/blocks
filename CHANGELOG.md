@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+- Changed the docs header: a "Docs" link beside the logo, and search is now a button that opens the input and results in a panel (keyboard: `/` opens, arrows move, Escape closes). Tested on phone and desktop widths.
 - Changed the docs overview into a reference-style page with its own text (`docs/_overview.md`); the home page keeps its landing text.
 - Added `docs/roadmap.md`, a page of future ideas.
 - Changed the changelog feed to show each release as a bulleted list with links to set up and browse, and added the public-only rule above.

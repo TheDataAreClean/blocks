@@ -383,7 +383,9 @@ def page(p, body, heads, docs, skills, seq):
 <body><a class=skip href="#main">Skip to content</a>
 <header class=top><div class=in><button class="iconbtn menubtn" type=button aria-label="Menu" aria-expanded=false>{icon("menu")}</button>
 <a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
-<div class=search>{icon("search", "ic si")}<input type=search placeholder="Search" aria-label="Search the site" autocomplete=off><div class=results></div></div>
+<a class=doclabel href="/docs/"{' aria-current="page"' if cur.startswith("docs/") else ""}>Docs</a>
+<div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
+<div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{body}{pager}</main>{toc}</div>
