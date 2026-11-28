@@ -72,6 +72,7 @@ A tidy-up pass over the skills, to do once real lessons show which ones fail in 
 - Trim `working-style` (about 900 words), since its `In short` is pasted into everyone's instructions `[idea]`
 - Cut seven skills over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `move-notes`, `notes-maintenance`, `backup-and-sync`, `feedback` (590) `[idea]`
 - Then turn on the build check for missing sections (see "Build and tooling"), which fails today for 22 skills `[idea]`
+- Gather evidence first: on 2026-11-28 `inbox.md` was empty and the two learnings logs (`working-style`, `writer`) held only a few rows, so nothing yet showed which skills fail in use. Use `learn` for a while, then run `improve-skill` where lessons pile up `[idea]`
 - Release as 2.0.0, with each edit bumping the skill's `version` and `reviewed` and getting a `CHANGELOG.md` line `[idea]`
 
 ## Parked
