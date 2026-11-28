@@ -7,9 +7,19 @@ What changed in the skills and the site, newest first.
 2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased`.
 3. **Start with a verb:** Added, Changed, Renamed, Retired, Removed, Fixed. Name the skill or file, and its new version.
 4. **Write it in the same commit as the change.** Never edit a released entry; add a new line that corrects it.
-5. **Cutting a release** renames `Unreleased` to the version and date, and adds the same summary to `docs/changelog.md`, which feeds the site and its RSS feed.
+5. **Cutting a release** renames `Unreleased` to the version and date, and adds a summary to `docs/changelog.md`, which feeds the site and its RSS feed.
+6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
+7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
 ## Unreleased
+
+- Added `wrangler.jsonc` (site folder as assets, empty `previews` block) so Cloudflare branch preview builds stop failing with a missing `previews` block.
+- Added `FUTURE.md`, a running log of possible features (it may name AI apps, so `scripts/check.sh` skips it like this file).
+- Changed the docs header: a "Docs" link beside the logo, and search is now a button that opens the input and results in a panel (keyboard: `/` opens, arrows move, Escape closes). Tested on phone and desktop widths.
+- Changed the docs overview into a reference-style page with its own text (`docs/_overview.md`); the home page keeps its landing text.
+- Added `docs/roadmap.md`, a page of future ideas.
+- Changed the changelog feed to show each release as a bulleted list with links to set up and browse, and added the public-only rule above.
+- Fixed the docs on a phone: the copy box and its button now stack as on the website, and menu links are larger to tap.
 
 ## v1.0.0 (2026-11-28)
 

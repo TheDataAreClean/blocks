@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers Builds: serves the built site (python3 web/build.py writes site/).
+  // The empty "previews" block lets branch builds run `wrangler preview`.
+  "name": "blocks",
+  "compatibility_date": "2026-11-28",
+  "assets": { "directory": "./site" },
+  "previews": {}
+}

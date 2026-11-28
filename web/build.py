@@ -90,7 +90,7 @@ def md(text, shift=1, heads=None):
             j = i + 1
             while j < len(lines) and not lines[j].startswith("```"):
                 j += 1
-            out.append("<pre><code>" + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>")
+            out.append("<pre tabindex=0><code>" + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>")
             i = j + 1
             continue
         m = re.match(r"^(#{1,4}) (.*)", ln)
@@ -205,7 +205,7 @@ def group_of(s):
 def card(s):
     extra = "<small>Asks a few questions</small>" if s["profile"] else ""
     c = CATCOL.get(s["cat"], "magenta")
-    return f'<a class=card style="--c:var(--{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{extra}</a>'
+    return f'<a class=card style="--c:var(--{c});--on:var(--on-{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{extra}</a>'
 
 
 def groups_html(skills):
@@ -286,7 +286,9 @@ def load_docs():
         m = re.match(r"---\n(.*?)\n---\n(.*)", open(os.path.join(d, f), encoding="utf-8").read(), re.S)
         fm = dict(re.findall(r"^(\w+):\s*(.*)$", m.group(1), re.M))
         name = f[:-3]
-        docs.append(dict(name=name, url="index.html" if name == "index" else f"{name}.html", title=fm["title"],
+        ov = os.path.join(d, "_overview.md")  # the docs overview has its own, more reference-like text
+        dbody = open(ov, encoding="utf-8").read().strip() if name == "index" and os.path.exists(ov) else None
+        docs.append(dict(dbody=dbody, name=name, url="index.html" if name == "index" else f"{name}.html", title=fm["title"],
                          desc=fm["description"], order=int(fm["order"]), body=m.group(2).strip(),
                          durl="docs/" + ("index.html" if name == "index" else f"{name}.html"),
                          label="Overview" if name == "index" else re.sub(r"^# ", "", m.group(2).strip().split("\n")[0])))
@@ -381,7 +383,9 @@ def page(p, body, heads, docs, skills, seq):
 <body><a class=skip href="#main">Skip to content</a>
 <header class=top><div class=in><button class="iconbtn menubtn" type=button aria-label="Menu" aria-expanded=false>{icon("menu")}</button>
 <a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
-<div class=search>{icon("search", "ic si")}<input type=search placeholder="Search" aria-label="Search the site" autocomplete=off><div class=results></div></div>
+<a class=doclabel href="/docs/"{' aria-current="page"' if cur.startswith("docs/") else ""}>Docs</a>
+<div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
+<div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{body}{pager}</main>{toc}</div>
@@ -898,17 +902,31 @@ def changelog_body(p, urls):
 
 
 def changelog_rss(p):
+    """One item per release. The text is a short summary plus the HTML bullets (so readers show a list, not a block of text),
+    then a few calls to action."""
     import email.utils, datetime
     _, rels = releases_of(p["body"])
     items = ""
     for v, d, text in rels:
         when = email.utils.format_datetime(datetime.datetime.strptime(d, "%Y-%m-%d").replace(hour=12, tzinfo=datetime.timezone.utc))
         link = f"{SITE}/changelog/#v{v.replace('.', '-')}"
-        plain = E_(re.sub(r"\s+", " ", re.sub(r"[`*]", "", re.sub(r"^#+ ", "", text, flags=re.M))))
-        items += f"<item><title>blocks {v}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid><pubDate>{when}</pubDate><description>{plain}</description></item>\n"
+        body = md(text, shift=0)
+        body = re.sub(r"\s*\n\s*", " ", re.sub(r' id="[^"]*"', "", body)).replace("<li> ", "<li>").replace(" </li>", "</li>")  # no anchors needed inside a feed
+        body = body.replace("<h2", "<h4").replace("</h2>", "</h4>").replace("<h3", "<h4").replace("</h3>", "</h4>")
+        body = re.sub(r'href="/', f'href="{SITE}/', body)
+        ctas = (f'<hr><p><b>Try it</b></p><ul><li><a href="{SITE}/start/">Set up blocks</a> (about ten minutes, in any chat app)</li>'
+                f'<li><a href="{SITE}/examples/">See examples</a> with sentences to copy</li>'
+                f'<li><a href="{SITE}/skills/">Browse the skills</a></li>'
+                f'<li><a href="{link}">Read this release on the site</a></li>'
+                f'<li><a href="https://github.com/{REPO}/issues">Share an idea or a problem</a></li></ul>')
+        summary = re.split(r"\n\s*\n", text.strip())[0]
+        summary = E_(re.sub(r"\s+", " ", re.sub(r"[`*]", "", re.sub(r"^#+ ", "", summary)))) if not summary.startswith("#") else f"What is new in blocks {v}."
+        html_body = f"<h3>blocks {v}</h3>" + body + ctas
+        items += (f"<item><title>blocks {v}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid><pubDate>{when}</pubDate>"
+                  f"<description>{summary}</description><content:encoded><![CDATA[{html_body}]]></content:encoded></item>\n")
     last = email.utils.format_datetime(datetime.datetime.strptime(rels[0][1], "%Y-%m-%d").replace(hour=12, tzinfo=datetime.timezone.utc)) if rels else ""
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
-            f'<title>blocks changelog</title><link>{SITE}/changelog/</link><description>What changed in each version of blocks.</description><language>en</language>'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>\n'
+            f'<title>blocks changelog</title><link>{SITE}/changelog/</link><description>New things in blocks, as short lists. Set up at {SITE}/start/</description><language>en</language>'
             f'<lastBuildDate>{last}</lastBuildDate><atom:link href="{SITE}/changelog/rss.xml" rel="self" type="application/rss+xml"/>\n{items}</channel></rss>\n')
 
 
@@ -1053,12 +1071,13 @@ def main():
     index = []
     for p in docs:
         heads = []
-        h = md(p["body"], shift=0, heads=heads)
-        hd = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wdd[m.group(1)], h)
+        h = md(p["body"], shift=0, heads=[] if p["dbody"] else heads)
+        hd = md(p["dbody"], shift=0, heads=heads) if p["dbody"] else h
+        hd = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wdd[m.group(1)], hd)
         hd = check_links(hd, urls, p["name"], dc=True)
         h = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wd[m.group(1)], h)
         h = check_links(h, urls, p["name"])
-        dp = dict(p, url=p["durl"])
+        dp = dict(p, url=p["durl"], **({"title": "blocks documentation", "desc": "How to set up and use blocks: setup, principles, skills and reference."} if p["dbody"] else {}))
         if p["name"] == "changelog":
             body = changelog_body(p, urls)
             hd = h
@@ -1074,7 +1093,7 @@ def main():
         if p["name"] in SITE_PAGES:
             w(p["url"], web_page(p, body if body is not None else bands(h, p["name"]), docs, skills))
         if p["name"] != "start":  # /start.md is the assistant version
-            raw = re.sub(r"^\{\{skills\}\}\n?", "\n".join(f"- [{title(s)}]({SITE}/docs/skills/{s['name']}.md): {s['plain']}" for s in skills) + "\n", p["body"], flags=re.M)
+            raw = re.sub(r"^\{\{skills\}\}\n?", "\n".join(f"- [{title(s)}]({SITE}/docs/skills/{s['name']}.md): {s['plain']}" for s in skills) + "\n", p["dbody"] or p["body"], flags=re.M)
             w(f"docs/{p['name']}.md", strip_tokens(raw) + "\n")
         index.append(dict(u=clean_url("/" + p["durl"]), t=p["label"], d=p["desc"], x=text_of(hd)[:3000]))
     for s in skills:

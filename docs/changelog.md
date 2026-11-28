@@ -5,7 +5,7 @@ order: 11
 ---
 # Changelog
 
-Every version that ships, newest first. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
+What is new in each version of blocks, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
 
 ## 1.0.0 · 2026-11-28
 
@@ -23,5 +23,4 @@ First public version.
 
 ### Changed
 
-- Pages load faster: the styles and script are bundled into three cached files.
 - The site follows your device's light or dark setting until you choose one.
