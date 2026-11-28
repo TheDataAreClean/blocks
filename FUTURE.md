@@ -64,6 +64,14 @@ How to use it:
 - `localhost.sh` warns when the served copy is older than `site/` `[idea]`
 
 ## Skills 2.0.0 candidate
-- Tidy the skills to the rules: add the missing `In short`, `Done when` and `Avoid` sections (22 of 30 lack one), and trim `setup` (about 1,100 words) and `working-style` (about 900), which is pasted into everyone's instructions. Wait for real lessons in the learnings logs first `[idea]`
+A tidy-up pass over the skills, to do once real lessons show which ones fail in use. Found by reading all 30 skills on 2026-11-28; the rules are in `AGENTS.md`, rule 6.
+- Add the missing `## In short` (three to five bullets, which `setup` pastes) to: `proposal-reviews`, `improve-skill`, `learn`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup` `[idea]`
+- Add the missing `Done when` to: `working-style`, `document-formats`, `meeting-notes`, `proposal-reviews`, `edit-text`, `explain`, `improve-skill`, `learn`, `setup`, `tidy-docs`, `notes-maintenance`, `plugins-and-themes`, `artist`, `researcher`, `writer` `[idea]`
+- Add the missing `Avoid` to: `document-formats`, `meeting-notes`, `proposal-reviews`, `explain`, `improve-skill`, `learn`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`, `writer` `[idea]`
+- Trim `setup` (about 1,100 words) to under a page, moving detail into `examples.md` `[idea]`
+- Trim `working-style` (about 900 words), since its `In short` is pasted into everyone's instructions `[idea]`
+- Cut seven skills over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `move-notes`, `notes-maintenance`, `backup-and-sync`, `feedback` (590) `[idea]`
+- Then turn on the build check for missing sections (see "Build and tooling"), which fails today for 22 skills `[idea]`
+- Release as 2.0.0, with each edit bumping the skill's `version` and `reviewed` and getting a `CHANGELOG.md` line `[idea]`
 
 ## Parked
