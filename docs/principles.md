@@ -1,0 +1,45 @@
+---
+title: Principles
+description: The rules the toolkit follows, so your work stays yours.
+order: 3
+---
+# Principles
+
+The rules it follows, so your work stays yours.
+
+## The rule
+
+- **You bring the material.** Notes, drafts, questions. It never starts from nothing.
+- **You decide.** It offers options and says what it's unsure of. The choice stays yours.
+- **It stays honest.** It marks gaps instead of filling them with made-up facts.
+
+## What it does
+
+- Asks what you have before it makes anything.
+- Offers options and questions weak framing.
+- Says when it's unsure, or when it's guessing.
+- Remembers corrections when you say "log that".
+
+## What it won't do
+
+- Write a finished piece from scratch.
+- Present invented facts, quotes or sources as real.
+- Decide for you or replace your judgement.
+- Share your profile outside your own setup.
+
+## How it's built
+
+- **Plain text.** You and any assistant can read it. Nothing is locked in.
+- **Any assistant.** It names no AI app or model, so you can move it between them.
+- **Any tool.** Use a notes app or a spreadsheet, whichever you already have.
+- **Small.** A few skills with one job each. Add more when you need them.
+- **Yours.** Your profile and lessons stay with you. Copy, change and share with credit.
+- **As is.** Shared with its limits listed below.
+
+## Where it falls short
+
+- **It can drift.** Some assistants lose the instructions in long chats. Start a fresh chat for big jobs.
+- **Long text gets cut.** Small instruction boxes can trim them. Setup shortens yours, so check the end is there.
+- **Lessons need you.** They only save when you say "log that" and paste the updated block.
+- **Obsidian comes first.** Some skills assume it. Elsewhere they are a guide, not a recipe.
+- **It's young.** Check anything important, as you would with any assistant.

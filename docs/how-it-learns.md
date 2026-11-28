@@ -1,0 +1,30 @@
+---
+title: How it improves
+description: Say "log that" when something misses, and the setup gets better. How it works, and where it stops.
+order: 6
+---
+# How it improves
+
+Nothing here changes by itself. You say when something missed, and you decide what changes.
+
+## The loop
+
+1. **Notice.** An answer was too long, too formal, or wrong for you.
+2. **Log it.** Say "log that". It writes one line saying what to do differently, and shows you. After the second lesson in a chat it reminds you to save them.
+3. **Fold it in.** Say "update my instructions". It merges the lessons into the rules, drops duplicates, and gives you the whole block again to paste. After your third lesson it also suggests "export my setup", so nothing rests on one chat.
+4. **Reset when it drifts.** In a long chat, say "reset" to make it reread your instructions. A fresh chat in the same project works too.
+
+If you keep the skills as files, the same loop runs on `learnings.md` beside each skill. After three open lessons, or 90 days, the assistant mentions it once and offers to run `improve-skill`. It shows you the change and waits for your yes.
+
+## Growing
+
+- A request you keep making can become a skill. Show two examples you liked and say "turn that into a skill".
+- A skill you stop using can be retired. Nothing is deleted.
+- A lesson that applies everywhere moves into the working style.
+
+## Where it stops
+
+- It only learns what you log. It doesn't watch you.
+- In a chat app, lessons live in your pasted block. If you forget to paste the updated one, they're lost.
+- A box that is too small cuts the end off, often without saying so. Setup keeps the block under about 800 words and asks you to check the last line is there.
+- It isn't tested on every assistant. Treat drift as normal, and check anything that matters.

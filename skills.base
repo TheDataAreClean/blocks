@@ -1,0 +1,66 @@
+filters:
+  and:
+    - file.name == "SKILL"
+    - '!file.path.startsWith("_templates/")'
+formulas:
+  category: note.metadata.category
+  status: note.metadata.status
+  version: note.metadata.version
+  reviewed: note.metadata.reviewed
+properties:
+  note.name:
+    displayName: Skill
+  formula.category:
+    displayName: Category
+  formula.status:
+    displayName: Status
+  formula.version:
+    displayName: Version
+  formula.reviewed:
+    displayName: Reviewed
+  note.description:
+    displayName: Use when
+views:
+  - type: table
+    name: By category
+    filters:
+      and:
+        - note.metadata.status != "retired"
+    groupBy:
+      property: formula.category
+      direction: ASC
+    order:
+      - file.name
+      - name
+      - formula.status
+      - formula.version
+      - formula.reviewed
+      - description
+    sort:
+      - property: name
+        direction: ASC
+  - type: table
+    name: Needs review
+    filters:
+      and:
+        - note.metadata.status == "active"
+        - date(note.metadata.reviewed) < today() - "90d"
+    order:
+      - file.name
+      - name
+      - formula.category
+      - formula.reviewed
+    sort:
+      - property: formula.reviewed
+        direction: ASC
+  - type: table
+    name: Drafts and retired
+    filters:
+      or:
+        - note.metadata.status == "draft"
+        - note.metadata.status == "retired"
+    order:
+      - file.name
+      - name
+      - formula.status
+      - formula.category

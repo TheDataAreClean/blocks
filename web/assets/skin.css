@@ -1,0 +1,64 @@
+/* Skin: bricks. Every brick is a 16px grid: studs 10x5 on a 16px pitch, a lit top edge and a shaded base. Studs are never cut: strips use whole-stud tiles (background-repeat: space) and SVG bricks use whole numbers of studs. Standard stud sizes: S 10 on a 16 pitch, M 12 on 20, L 20 on 32. Swap this file to change the look. */
+.article::before{content:"";display:block;height:12px;margin:0 0 var(--s5);background:linear-gradient(90deg,transparent 0px 3px,var(--red) 3px 13px,transparent 13px 16px,transparent 16px 19px,var(--orange) 19px 29px,transparent 29px 32px,transparent 32px 35px,var(--yellow) 35px 45px,transparent 45px 48px,transparent 48px 51px,var(--green) 51px 61px,transparent 61px 64px,transparent 64px 67px,var(--blue) 67px 77px,transparent 77px 80px) 0 0/80px 100% space}
+.brand .logo{display:block;overflow:visible}
+.logo-o{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(5px)}}
+/* 3D: lit edge on top, shade underneath */
+.brick,.card{--lit:inset 0 3px 0 rgb(255 255 255/.22),inset 0 -5px 0 rgb(0 0 0/.16)}
+.brick:before,.card:before{content:"";position:absolute;left:var(--s4);right:var(--s4);top:-8px;height:8px;background:linear-gradient(90deg,transparent 0 4px,var(--c) 4px 16px,transparent 16px 20px) 0 0/20px 100% space;box-shadow:none}
+.wall{margin:var(--s6) 0 var(--s4)}
+.brick{position:relative;display:flex;align-items:center;width:80%;height:64px;margin-top:var(--s4);padding:0 var(--s5);font-weight:700;font-size:var(--fs-lg);background:var(--c);color:var(--on);box-shadow:var(--lit)}
+.brick:nth-child(even){margin-left:20%}
+.cards{gap:var(--s6) var(--s4);margin-top:var(--s5)}
+.card{position:relative;background:var(--c);border:0;color:var(--on);padding:var(--s4) var(--s4) var(--s5);box-shadow:var(--lit)}
+.card span,.card small{color:var(--on)}
+/* live bits */
+.scene{display:block;width:100%;max-width:520px;height:auto;margin:var(--s2) 0 var(--s5)}
+/* Falling bricks: gravity (ease-in), a hard landing with a small squash, one short rebound, then still. */
+.b,.yard.fall .pc{animation:thud .85s both;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:50% 100%}
+.yard.pre .pc{opacity:0}
+@keyframes thud{
+0%{transform:translateY(-220px);opacity:0;animation-timing-function:cubic-bezier(.55,0,.9,.5)}
+10%{opacity:1}
+58%{transform:translateY(0);animation-timing-function:ease-out}
+62%{transform:scale(1.05,.88);animation-timing-function:ease-out}
+72%{transform:translateY(-7px);animation-timing-function:cubic-bezier(.5,0,1,.6)}
+82%{transform:translateY(0) scale(1.02,.96);animation-timing-function:ease-out}
+100%{transform:none;opacity:1}}
+.float{animation:bob 3s ease-in-out 1.2s infinite both}
+@keyframes bob{50%{transform:translateY(10px)}}
+@keyframes wave{40%{transform:translateY(-9px) rotate(calc((var(--i) - 2.5) * 4deg))}70%{transform:translateY(1px)}}
+.card,.brick{transition:transform .15s}.card:hover{transform:translateY(-4px) rotate(-.6deg)}.brick:hover{transform:translateX(8px)}
+@media(prefers-reduced-motion:reduce){.logo-o,.b,.yard .pc,.yard .fa,.yard .fing,.float,.brand:hover .logo{animation:none}.card,.brick{transition:none}.card:hover,.brick:hover{transform:none}}
+.ds-studs{display:grid;gap:var(--s3);margin:var(--s3) 0 var(--s5)}.ds-studs i{display:block}
+.ds-studs .s{height:10px;background:linear-gradient(90deg,var(--blue) 0 10px,transparent 10px) 0 0/16px 100% space}
+.ds-studs .m{height:12px;background:linear-gradient(90deg,var(--red) 0 12px,transparent 12px) 0 0/20px 100% space}
+.ds-studs .l{height:16px;background:linear-gradient(90deg,var(--green) 0 20px,transparent 20px) 0 0/32px 100% space}
+
+/* The finger and the tower: the top bricks fall off with a thud, then new ones drop back on */
+.yard.fall .fa{animation:topple 6s 0s infinite both;animation-delay:var(--l,0s);transform-box:fill-box;transform-origin:50% 100%}
+.yard.fall .fr{animation:pokeR 6s 0s infinite both}
+@keyframes pokeR{0%,14%{transform:translate(340px,0)}34%{transform:translate(34px,0);animation-timing-function:ease-out}39.5%{transform:none;animation-timing-function:ease-out}42%{transform:translate(-22px,0)}54%,100%{transform:translate(340px,0)}}
+.yard.fall .fl{animation:pokeL 6s 3s infinite both}
+@keyframes pokeL{0%,14%{transform:translate(-340px,0)}34%{transform:translate(-34px,0);animation-timing-function:ease-out}39.5%{transform:none;animation-timing-function:ease-out}42%{transform:translate(22px,0)}54%,100%{transform:translate(-340px,0)}}
+@keyframes topple{
+0%,40%{transform:none;opacity:1;animation-timing-function:ease-in}
+42%{transform:translate(0,-1px) rotate(calc(var(--r)*.1));animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+50%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));animation-timing-function:ease-out}
+52.5%{transform:translate(var(--dx),calc(var(--dy) - 8px)) rotate(var(--r));animation-timing-function:ease-in}
+55%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
+86%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}
+87%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}
+87.1%{transform:translateY(-140px);opacity:0;animation-timing-function:cubic-bezier(.55,0,.9,.5)}
+92%{transform:none;opacity:1;animation-timing-function:ease-out}
+94%{transform:scale(1.05,.9)}
+100%{transform:none;opacity:1}}
+
+/* the logo plays letter by letter. The hit area stays still and the block inside moves, so hovering never flickers */
+.lt .hit{fill:transparent;pointer-events:all}
+.lt{cursor:pointer}
+.lb{pointer-events:none;transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
+.lt:hover .lb{transform:translateY(-9px) rotate(calc((var(--i) - 2.5) * 3deg))}
+.lt:active .lb{transform:scale(1.08,.82);transition-duration:.08s}
+.brand:hover .lb{animation:wave .55s calc(var(--i) * 55ms)}
+@media(prefers-reduced-motion:reduce){.lb,.brand:hover .lb{animation:none;transition:none}.lt:hover .lb,.lt:active .lb{transform:none}}

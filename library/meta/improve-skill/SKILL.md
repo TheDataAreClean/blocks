@@ -1,0 +1,25 @@
+---
+name: improve-skill
+description: "Use when a skill has three open learnings or hasn't been reviewed in 90 days. Folds the learnings in and records the new version."
+license: CC-BY-4.0
+metadata:
+  category: meta
+  status: active
+  version: 5
+  reviewed: 2026-11-28
+  plain: "Folds what it learned back in."
+  try: "Update my instructions."
+---
+
+# improve-skill
+
+Turn a skill's open learnings into a better `SKILL.md`. The loop is in `AGENTS.md`.
+
+In a chat app with no files, do the same on the instructions block: read My lessons, fold each into the rule it changes (or drop it as a one-off), merge duplicates, keep the block short, and give the whole block back for them to paste.
+
+1. Read the skill, its `learnings.md` and `working-style`.
+2. Decide each `open` row: **apply** (smallest edit to `SKILL.md` that covers it), **promote** (it fits most skills, so it goes in `working-style`) or **decline** (a one-off, or it conflicts with a stronger rule; say why).
+3. Edit `SKILL.md`. Cut what the model does unprompted, merge overlapping rules, keep `description` accurate.
+4. Bump `metadata.version`, set `metadata.reviewed` to today, and mark each row `applied (vN)`, `promoted` or `declined`.
+5. If there is a changelog, add a line: "Changed `<skill>` to vN: <what changed>."
+6. Show the diff and a one-line summary and get my yes before saving. Don't change a skill on your own.

@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+._*
+.Icon?
+
+# iCloud placeholders
+*.icloud
+
+# Obsidian: per-device state and caches
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/data.json.bak
+.trash/
+
+# QuickAdd keeps API keys in its settings when AI is used; keep it local
+.obsidian/plugins/quickadd/data.json
+
+# Editors and tools
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# Obsidian settings stay local
+.obsidian/
+
+# Private: personal profiles, the private-words list, anything in private/
+profile.md
+scripts/private-words.txt
+private/
+
+# Python
+__pycache__/
+
+# Build output
+site/

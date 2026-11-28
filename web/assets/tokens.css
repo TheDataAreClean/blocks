@@ -1,0 +1,10 @@
+/* Flexoki (stephango.com/flexoki). Light uses the 600 accents, dark the 400s. */
+:root{--bg:#FFFFFF;--bg2:#F5F5F4;--ui:#E9E9E7;--ui3:#CFCFCC;--tx:#100F0F;--tx2:#6F6E69;
+--red:#AF3029;--orange:#BC5215;--yellow:#D0A215;--green:#536907;--cyan:#1C6C66;--blue:#205EA6;--purple:#5E409D;--magenta:#A02F6F;
+--fs-xs:.8rem;--fs-sm:.92rem;--fs-md:1rem;--fs-lg:1.15rem;--fs-xl:1.45rem;--fs-2xl:2rem;--fs-3xl:clamp(2rem,6vw,2.6rem);--fs-display:clamp(2.5rem,6vw,4rem);
+--lh-tight:1.1;--lh-snug:1.3;--lh-text:1.5;--lh-body:1.65;--w-web:1080px;--w-docs:1280px;--w-read:68ch;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--accent:var(--magenta);--on-accent:#FFFFFF;--on-red:#FFFFFF;--on-orange:#FFFFFF;--on-yellow:#100F0F;--on-green:#FFFFFF;--on-cyan:#FFFFFF;--on-blue:#FFFFFF;--on-purple:#FFFFFF;--on-magenta:#FFFFFF}
+[data-theme=dark]{--bg:#100F0F;--bg2:#1C1B1A;--ui:#282726;--ui3:#403E3C;--tx:#CECDC3;--tx2:#878580;
+--red:#E8705F;--orange:#DA702C;--yellow:#D0A215;--green:#879A39;--cyan:#3AA99F;--blue:#4385BE;--purple:#8B7EC8;--magenta:#CE5D97;--on-accent:#100F0F;--on-red:#100F0F;--on-orange:#100F0F;--on-yellow:#100F0F;--on-green:#100F0F;--on-cyan:#100F0F;--on-blue:#100F0F;--on-purple:#100F0F;--on-magenta:#100F0F}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100F0F;--bg2:#1C1B1A;--ui:#282726;--ui3:#403E3C;--tx:#CECDC3;--tx2:#878580;
+--red:#E8705F;--orange:#DA702C;--yellow:#D0A215;--green:#879A39;--cyan:#3AA99F;--blue:#4385BE;--purple:#8B7EC8;--magenta:#CE5D97;--on-accent:#100F0F;--on-red:#100F0F;--on-orange:#100F0F;--on-yellow:#100F0F;--on-green:#100F0F;--on-cyan:#100F0F;--on-blue:#100F0F;--on-purple:#100F0F;--on-magenta:#100F0F}}

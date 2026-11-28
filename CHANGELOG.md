@@ -1,0 +1,41 @@
+# changelog
+
+What changed in the skills and the site, newest first.
+
+## Rules
+1. **One line per change that matters:** skills added, changed, retired or renamed; rules; site structure or design. Not typo fixes.
+2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased`.
+3. **Start with a verb:** Added, Changed, Renamed, Retired, Removed, Fixed. Name the skill or file, and its new version.
+4. **Write it in the same commit as the change.** Never edit a released entry; add a new line that corrects it.
+5. **Cutting a release** renames `Unreleased` to the version and date, and adds the same summary to `docs/changelog.md`, which feeds the site and its RSS feed.
+
+## Unreleased
+
+## v1.0.0 (2026-11-28)
+
+First public version. Everything before it was built and reworked the same day, so it is written up as one release.
+
+### Skills
+- 30 skills in six folders: `core` (`working-style`, always on), `roles` (`artist`, `researcher`, `writer`, `teacher`, `analyst`), `edits` (`edit-text`, `explain`, `summarise`, `plan`, `decide`, `adapt`, `feedback`), `documents` (`document-formats`, `meeting-notes`, `status-update`, `agenda`, `reading-notes`), `notes` (`notes-practice`, `vault-setup`, `data-and-views`, `plugins-and-themes`, `notes-maintenance`, `backup-and-sync`, `move-notes`) and `meta` (`setup`, `learn`, `improve-skill`, `new-skill`, `tidy-docs`).
+- Every skill starts from the person's own work, asks before changing anything, and stops where they take over. Each has `## In short`, steps, an example, "Done when" and "Avoid", and most have an `examples.md`.
+- Tool-agnostic: Obsidian is the recommended home, and the notes skills build on `notes-practice`, which maps each habit to Obsidian, Notion, a spreadsheet or a plain notes app. No skill names an AI app.
+- Skills that were too specific to one person were generalised or replaced: `proposal-reviews` retired for `feedback`, `notion-migration` is now `move-notes`, `sync-and-git` is now `backup-and-sync`, and `writer` has no built-in voice.
+- `working-style` carries a labelled sample profile. It flags any SAMPLE line and never treats it as a fact; `setup` never saves or hands it over.
+- `setup` pastes each skill's key rules into the person's block, keeps it under about 800 words with a stated cut order, checks the end wasn't cut off, and reminds them to save lessons and export their setup.
+
+### Learning loop
+- "log that", "update my instructions", "export my setup", "continue setup" and "reset" work in a chat app and on files. `learn` and `improve-skill` run in both, and an assistant mentions three open lessons or a 90-day review once.
+
+### Docs
+- Pages: Home, How to start, Set it up yourself, Principles, Examples, Skills, How it improves, Other tools, Questions, Style, Reference and this changelog, with plain-text copies of each and `llms.txt` for assistants.
+- `start.md` is the full setup for assistants. `start-lite.md` (about 2,200 words) is the short text behind "copy the setup text".
+- `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and `DESIGN.md` describe the standard, the tool-agnostic stance and the design rules.
+
+### Site and build
+- Two layouts: website pages (home, start, principles, examples, skills) and docs pages under `/docs/`, with clean URLs. Header, footer and links come from `docs/_site.md`.
+- The skills page has a "Start with these" strip and one filter chip for each folder. Examples are filterable conversation cards.
+- Brick design on tokens (`web/assets/tokens.css`): every font size, line height, width and space is a token. Light and dark follow the system until the visitor chooses, and the build stops if text contrast falls under 4.5:1.
+- `web/build.py` builds into a temporary folder and only replaces `site/` when it succeeds, checks every link, and bundles the CSS and JS into hashed files cached for a year. A page makes three requests instead of eight.
+- `web/dev.sh` previews with rebuild on change; `web/localhost.sh` keeps it running on macOS.
+- `scripts/check.sh` flags private files and AI app names before a commit, and a GitHub check runs it with the build.
+- Fixed: the docs menu button showing on wide screens, the 404 page's old `.html` links, overlapping text in the Style page's spacing and type tables, and tighter spacing at the top of the phone home page.

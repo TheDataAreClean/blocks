@@ -1,0 +1,50 @@
+# blocks
+
+> Plain-text instructions that make any AI assistant work the way its user does, for the user's own work. To set someone up, read https://blocks.thedataareclean.com/start.md and follow it.
+
+## Pages
+
+- [Overview](https://blocks.thedataareclean.com/docs/index.md): Small skills that keep AI in a supporting role, so you stay the one doing the thinking.
+- [Set it up yourself](https://blocks.thedataareclean.com/docs/set-up-yourself.md): Use the skills without the guided setup: copy what you want, fill in a profile, keep your own lessons.
+- [Principles](https://blocks.thedataareclean.com/docs/principles.md): The rules the toolkit follows, so your work stays yours.
+- [Examples](https://blocks.thedataareclean.com/docs/examples.md): What using it looks like, with sentences you can copy.
+- [Skills](https://blocks.thedataareclean.com/docs/skills.md): Everything in the toolkit.
+- [How it improves](https://blocks.thedataareclean.com/docs/how-it-learns.md): Say "log that" when something misses, and the setup gets better. How it works, and where it stops.
+- [Using it with other tools](https://blocks.thedataareclean.com/docs/other-tools.md): It runs best in Obsidian, but the same system works in a spreadsheet or any notes app, with some adapting.
+- [Questions](https://blocks.thedataareclean.com/docs/faq.md): Privacy, cost, which app, and what if it goes wrong.
+- [Style](https://blocks.thedataareclean.com/docs/style.md): The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
+- [Reference](https://blocks.thedataareclean.com/docs/reference.md): Every element a page on this site can use, and how to write it.
+- [Changelog](https://blocks.thedataareclean.com/docs/changelog.md): What changed in each version of blocks.
+
+## Skills
+
+- [working-style](https://blocks.thedataareclean.com/docs/skills/working-style.md): Use for every task as the base working style, shaped by the person's profile: how to answer, edit and review, and what to avoid. Other skills build on it.
+- [analyst](https://blocks.thedataareclean.com/docs/skills/analyst.md): Use when I have data, results or findings and want help reading them honestly: what they show, what they don't, and what to check.
+- [artist](https://blocks.thedataareclean.com/docs/skills/artist.md): Use when developing my own ideas into something (drafts, formats, prototypes, campaigns, workshops) and options should open up before one is shaped.
+- [researcher](https://blocks.thedataareclean.com/docs/skills/researcher.md): Use when investigating, sourcing or synthesising evidence where being right matters. Sets a high bar for claims and cites every source.
+- [teacher](https://blocks.thedataareclean.com/docs/skills/teacher.md): Use when I teach, train or explain something to others and want my own lesson, material or explanation checked and sharpened from the learner's side.
+- [writer](https://blocks.thedataareclean.com/docs/skills/writer.md): Use when shaping my own notes into a blog post or essay, or reviewing and proofreading one, in my own voice. Includes named editor commands.
+- [agenda](https://blocks.thedataareclean.com/docs/skills/agenda.md): Use when preparing a meeting from my own goals and topics: turns them into a tight agenda with outcomes, times and owners.
+- [document-formats](https://blocks.thedataareclean.com/docs/skills/document-formats.md): Use when putting my own notes into the shape of a brief, memo, recommendation, research summary or QA test case. Gives the section structure for each.
+- [meeting-notes](https://blocks.thedataareclean.com/docs/skills/meeting-notes.md): Use when preparing a meeting from my agenda or notes, or turning a transcript or rough notes into meeting notes: discovery, alignment and decision, planning and progress, review and retrospective, or quarterly planning.
+- [reading-notes](https://blocks.thedataareclean.com/docs/skills/reading-notes.md): Use when I've read something and want my highlights, reactions and questions organised into notes I can find again.
+- [status-update](https://blocks.thedataareclean.com/docs/skills/status-update.md): Use when I want my own notes on progress turned into a short update for a manager, team or client.
+- [adapt](https://blocks.thedataareclean.com/docs/skills/adapt.md): Use when I want my own text reworked for a different reader, tone, length or language, keeping my meaning and voice.
+- [decide](https://blocks.thedataareclean.com/docs/skills/decide.md): Use when I'm choosing between options and want the choice laid out clearly, with trade-offs and what would change the answer, so I can decide.
+- [edit-text](https://blocks.thedataareclean.com/docs/skills/edit-text.md): Use when asked to improve, proofread, simplify or reformat selected text in place.
+- [explain](https://blocks.thedataareclean.com/docs/skills/explain.md): Use when asked to explain a selected word, phrase or concept simply, in chat, without editing the page.
+- [feedback](https://blocks.thedataareclean.com/docs/skills/feedback.md): Use when I want a piece of my own work (a proposal, essay, application, plan or draft) reviewed against criteria, with a rating and reason for each and what to change.
+- [plan](https://blocks.thedataareclean.com/docs/skills/plan.md): Use when I have a goal and some notes and want them organised into steps, an order and a timeline I can commit to.
+- [summarise](https://blocks.thedataareclean.com/docs/skills/summarise.md): Use when I want a long text, thread, article or set of notes cut down to what matters, without changing my meaning or adding anything.
+- [improve-skill](https://blocks.thedataareclean.com/docs/skills/improve-skill.md): Use when a skill has three open learnings or hasn't been reviewed in 90 days. Folds the learnings in and records the new version.
+- [learn](https://blocks.thedataareclean.com/docs/skills/learn.md): Use at the end of a task when a skill missed, the user corrected the output, or a better approach showed up. Logs the lesson for review.
+- [new-skill](https://blocks.thedataareclean.com/docs/skills/new-skill.md): Use when the same kind of request has come up three times, or an inbox idea is ready, to write it down as a new skill from my own examples.
+- [setup](https://blocks.thedataareclean.com/docs/skills/setup.md): Use when someone is new to these skills, asks to be set up, says "continue setup", or wants to update their profile. Guides them one question at a time, in a chat app or with files.
+- [tidy-docs](https://blocks.thedataareclean.com/docs/skills/tidy-docs.md): Use when I say "tidy the docs", "clean up the documentation" or similar: trim and reorganise written documentation (READMEs, guides, notes, instructions) to remove what isn't needed.
+- [backup-and-sync](https://blocks.thedataareclean.com/docs/skills/backup-and-sync.md): Use when I want my own notes or files kept safe: synced across devices, backed up, with a way to go back. Covers cloud sync pitfalls, version history and git, for Obsidian, a spreadsheet or any folder of files.
+- [data-and-views](https://blocks.thedataareclean.com/docs/skills/data-and-views.md): Use when keeping my records as Obsidian notes and showing them with Bases tables or Datacore dashboards, or doing the same in a spreadsheet.
+- [move-notes](https://blocks.thedataareclean.com/docs/skills/move-notes.md): Use when moving my own notes, pages or databases from one tool to another, such as from Notion to Obsidian or from a notes app to a spreadsheet, one area at a time.
+- [notes-maintenance](https://blocks.thedataareclean.com/docs/skills/notes-maintenance.md): Use when checking, tidying or keeping up my own notes or records on a regular rhythm, in Obsidian or in any other tool (a spreadsheet, a notes app, a folder of files).
+- [notes-practice](https://blocks.thedataareclean.com/docs/skills/notes-practice.md): Use whenever I keep notes or records, in any tool (Obsidian, Notion, a spreadsheet, a notes app or plain files): the habits that keep them findable and trustworthy, and how to adapt them to the tool I use.
+- [plugins-and-themes](https://blocks.thedataareclean.com/docs/skills/plugins-and-themes.md): Use when choosing, installing, configuring or copying Obsidian plugins and themes, with or without the app, or deciding which add-ons are worth having in another tool.
+- [vault-setup](https://blocks.thedataareclean.com/docs/skills/vault-setup.md): Use when organising my notes: setting up a new Obsidian vault or bringing one up to standard (layout, root docs, naming, fields, settings), or applying the same ideas in a spreadsheet or another notes app.

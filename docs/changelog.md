@@ -1,0 +1,27 @@
+---
+title: Changelog
+description: What changed in each version of blocks.
+order: 11
+---
+# Changelog
+
+Every version that ships, newest first. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
+
+## 1.0.0 · 2026-11-28
+
+First public version.
+
+### Added
+
+- A guided setup that works in any AI chat app, from one link or a short text you can paste.
+- Skills for notes, writing, research, editing, meetings and records, in groups: roles, tasks, templates, notes and behind the scenes.
+- A working style that is always on. It organises, checks and asks first, and leaves the work to you.
+- Lessons: say "log that" and it remembers, then "update my instructions" folds them in.
+- A website with how to start, principles, examples and skills, and full documentation behind it.
+- Plain-text copies of every page, and an `llms.txt` so any assistant can read the setup.
+- This changelog, with its own feed.
+
+### Changed
+
+- Pages load faster: the styles and script are bundled into three cached files.
+- The site follows your device's light or dark setting until you choose one.
