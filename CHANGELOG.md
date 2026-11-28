@@ -13,8 +13,10 @@ What changed in the skills and the site, newest first.
 
 ## v1.2.0 (2026-11-28)
 
+Groundwork, not announced: no public changelog entry and nothing linked from the site until the plugin and server are tested.
+
 - Added an installable plugin (`plugin/blocks/`, with `.claude-plugin/marketplace.json`) and a read-only MCP server (`mcp/`, tools `list_skills`, `get_skill`, `get_setup`), both generated from `library/` by `scripts/build-packs.py`. They never include `profile.md` or `learnings.md`. CI fails if they are out of date.
-- Added `blocks-skills.zip` and `skills.json` to the site, built by `web/build.py` from the same pack.
+- Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, but only when `BLOCKS_PUBLISH_PACKS=1` (off, so the site does not publish them yet).
 - Added `wrangler.jsonc` (site folder as assets, empty `previews` block) so Cloudflare branch preview builds stop failing with a missing `previews` block.
 - Added `FUTURE.md`, a running log of possible features (it may name AI apps, so `scripts/check.sh` skips it like this file).
 - Changed the docs header: a "Docs" link beside the logo, and search is now a button that opens the input and results in a panel (keyboard: `/` opens, arrows move, Escape closes). Tested on phone and desktop widths.

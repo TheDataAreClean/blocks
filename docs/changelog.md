@@ -7,14 +7,6 @@ order: 11
 
 What is new in each version of blocks, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
 
-## 1.2.0 · 2026-11-28
-
-### Added
-
-- An installable skills pack, so an assistant app can load blocks without visiting the site.
-- A read-only connector at `mcp.blocks.thedataareclean.com/mcp`: any assistant app that supports connectors can list skills, read one, or fetch the setup. It never includes anyone's profile.
-- A downloadable zip of all skills, and a `skills.json` list with each skill's version and review date.
-
 ## 1.0.0 · 2026-11-28
 
 First public version.
