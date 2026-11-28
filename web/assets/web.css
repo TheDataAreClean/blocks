@@ -223,8 +223,6 @@ ul.limits{grid-template-columns:repeat(6,minmax(0,1fr))}ul.limits li{grid-column
 .skgroup .skrows{border-top:1px solid var(--ui3)}
 
 /* Prompt block: one tidy shape on small screens */
-.prompt code{overflow-wrap:anywhere;word-break:normal;line-height:1.5}
-@media(max-width:640px){.prompt{flex-direction:column;align-items:stretch}.prompt code{flex:none;padding:var(--s4)}.prompt .btn{width:100%;justify-content:center}}
 /* Examples on phones: number beside the title, everything else full width */
 @media(max-width:640px){
 .exlist{gap:var(--s6);padding-top:var(--s4)}

@@ -24,6 +24,7 @@ Made by: [TheDataAreClean](https://thedataareclean.com)
 - [Examples](examples.md)
 - [Skills](skills.md)
 - [FAQ](faq.md)
+- [Future ideas](roadmap.md)
 - [Changelog](changelog.md)
 
 ### Elsewhere

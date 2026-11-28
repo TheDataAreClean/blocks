@@ -89,3 +89,9 @@ details[open]>summary::before{transform:rotate(90deg)}
 .ds-row small{display:block;margin-top:var(--s1)}.ds-row code{margin-right:var(--s2)}
 .ds-parts>p{margin:0 0 var(--s3)}
 .syn{font-size:var(--fs-xs);font-weight:600;white-space:nowrap}
+
+/* shared by the website and the docs: the copy box, tap sizes and wrapping on a phone */
+.prompt code{overflow-wrap:anywhere;word-break:normal;line-height:1.5}
+@media(max-width:640px){.prompt{flex-direction:column;align-items:stretch}.prompt code{flex:none;padding:var(--s4)}.prompt .btn{width:100%;justify-content:center}}
+@media(max-width:800px){.side a{padding:var(--s3) var(--s3)}.side h2{margin-top:var(--s6)}summary{min-height:44px}.toc a{padding:var(--s2) 0}.pager a{min-height:48px}.table th,.table td{padding:var(--s2)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
