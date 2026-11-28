@@ -3,5 +3,7 @@
   // Run `python3 scripts/build-packs.py` first to refresh src/data.json.
   "name": "blocks-mcp",
   "main": "src/index.js",
-  "compatibility_date": "2026-11-28"
+  "compatibility_date": "2026-11-28",
+  // Serve at https://mcp.blocks.thedataareclean.com (Cloudflare creates the DNS record on deploy).
+  "routes": [{ "pattern": "mcp.blocks.thedataareclean.com", "custom_domain": true }]
 }

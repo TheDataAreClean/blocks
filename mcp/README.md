@@ -14,7 +14,7 @@ curl -s localhost:8787/mcp -H 'content-type: application/json' -H 'accept: appli
 Or point MCP Inspector (`npx @modelcontextprotocol/inspector`) at `http://localhost:8787/mcp`.
 
 ## Deploy
-`npx wrangler deploy` publishes a separate Worker, `blocks-mcp`, on a workers.dev address. It does not touch the site Worker.
+`npx wrangler deploy` publishes a separate Worker, `blocks-mcp`, at `mcp.blocks.thedataareclean.com`. It does not touch the site Worker.
 Serving it from the site's own host (for example `blocks.thedataareclean.com/mcp`) means changing the root `wrangler.jsonc`, so that is a separate decision.
 
 ## Connect it

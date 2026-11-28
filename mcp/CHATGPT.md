@@ -11,7 +11,7 @@ OpenAI's current docs call this a "plugin" built on an "MCP server". Checked 202
 ```sh
 cd mcp && npm install && npx wrangler login && npx wrangler deploy
 ```
-It prints `https://blocks-mcp.<your-subdomain>.workers.dev`. The endpoint is that address plus `/mcp`. A custom `mcp.` subdomain can be added later in the Cloudflare dashboard.
+It serves at `https://mcp.blocks.thedataareclean.com` (set in `mcp/wrangler.jsonc`; Cloudflare adds the DNS record on deploy, and the domain must be in the same Cloudflare account). The endpoint is `https://mcp.blocks.thedataareclean.com/mcp`.
 
 ## Try it in ChatGPT
 1. Open chatgpt.com/plugins, press the plus button, choose "Add custom MCP server".
