@@ -14,3 +14,7 @@ jobs:
         run: python3 web/build.py
       - name: Check for private or tool-specific words
         run: sh scripts/check.sh
+      - name: Packs are up to date (plugin and MCP data match library/)
+        run: |
+          python3 scripts/build-packs.py
+          git diff --exit-code -- plugin .claude-plugin mcp/src/data.json

@@ -1,0 +1,7 @@
+{
+  // Read-only MCP server for blocks. Deployed on its own, separate from the site Worker in ../wrangler.jsonc.
+  // Run `python3 scripts/build-packs.py` first to refresh src/data.json.
+  "name": "blocks-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-28"
+}

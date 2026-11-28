@@ -38,3 +38,6 @@ __pycache__/
 
 # Build output
 site/
+
+# Cloudflare Wrangler local state
+.wrangler/
