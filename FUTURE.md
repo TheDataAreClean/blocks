@@ -8,8 +8,8 @@ How to use it:
 - **When it ships,** note the version here and add a line to `CHANGELOG.md`.
 
 ## Use it without visiting the site
-- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, served from the site's host, so any assistant that supports connectors can pull skills directly. One build, many apps. Likely the best first step `[next]`
-- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack `[idea]`
+- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, served from the site's host, so any assistant that supports connectors can pull skills directly. One build, many apps. Broadest reach, but needs hosting `[idea]`
+- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[next]`
 - Custom GPT or app listing for ChatGPT, pointing at the same MCP server or the plain-text URLs `[idea]`
 - Gem or equivalent for Gemini, loaded from `start-lite.md` `[idea]`
 - Editor and agent integrations (for example Cursor or VS Code) that read `library/` from a folder or from `llms.txt` `[idea]`
