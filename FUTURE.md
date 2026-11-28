@@ -8,15 +8,15 @@ How to use it:
 - **When it ships,** note the version here and add a line to `CHANGELOG.md`.
 
 ## Use it without visiting the site
-- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[built v1.2.0, untested, not public]`
-- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[built v1.2.0, untested, not public]`
+- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[built, untested, public at 2.0.0]`
+- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[built, untested, public at 2.0.0]`
 - Custom GPT or app listing for ChatGPT, pointing at the same MCP server or the plain-text URLs `[building]`
 - Gem or equivalent for Gemini, loaded from `start-lite.md` `[idea]`
 - Editor and agent integrations (for example Cursor or VS Code) that read `library/` from a folder or from `llms.txt` `[idea]`
 - Keep the plain-text route working everywhere: `start.md`, `start-lite.md`, `llms.txt` and per-page `.md` stay the fallback for any assistant `[idea]`
-- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[built v1.2.0, untested, not public]` for Claude (plugin) and any connector-capable app (MCP); a ChatGPT listing is still `[building]`
+- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[built, untested, public at 2.0.0]` for Claude (plugin) and any connector-capable app (MCP); a ChatGPT listing is still `[building]`
 - Command-line helper to fetch the setup, list skills and update them `[idea]`
-- One-file installable bundle in the open Agent Skills format: `blocks-skills.zip`, published only when `BLOCKS_PUBLISH_PACKS=1` `[built v1.2.0, untested, not public]`
+- One-file installable bundle in the open Agent Skills format: `blocks-skills.zip`, published only when `BLOCKS_PUBLISH_PACKS=1` `[built, untested, public at 2.0.0]`
 
 ## Keep it up to date
 - Update notice, once, when a skill in use has a new version `[idea]`
@@ -46,7 +46,7 @@ How to use it:
 
 ## Learning loop
 - Learnings digest: one command that shows skills with the most open lessons or overdue reviews `[idea]`
-- `skills.json` (same switch) lists each skill's version and reviewed date `[built v1.2.0, untested, not public]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
+- `skills.json` (same switch) lists each skill's version and reviewed date `[built, untested, public at 2.0.0]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
 - Weekly review prompt that turns logged lessons into "what to change next" `[idea]`
 - Skill dependencies: a skill states which others it builds on, so setup pastes only what is needed and stays under the word limit `[idea]`
 
@@ -63,6 +63,15 @@ How to use it:
 - Build checks beyond links: fail on skills over a page, missing `In short` sections, or skills missing from the catalogue `[idea]`
 - `localhost.sh` warns when the served copy is older than `site/` `[idea]`
 
+## 2.0.0 release plan
+The first public entry is 2.0.0, released together with the website page. Nothing below is announced before then. Already built and kept off the site: the plugin (`plugin/blocks/`), the MCP server (`mcp/`, live at `mcp.blocks.thedataareclean.com`), `blocks-skills.zip` and `skills.json` (off unless `BLOCKS_PUBLISH_PACKS=1`).
+- Test the plugin in Claude Code and the server in Claude and ChatGPT `[next]`
+- Finish the skills tidy-up below `[idea]`
+- Turn on `BLOCKS_PUBLISH_PACKS=1` in the site build `[idea]`
+- Write the web page: how to connect (plugin, connector URL, zip), with the setup steps per app `[idea]`
+- Add the public 1.0-style changelog entry for 2.0.0, cut the release, and tag it `[idea]`
+- Submit the ChatGPT listing if wanted: needs privacy, terms and support pages, and a domain token (see `mcp/CHATGPT.md`) `[idea]`
+
 ## Skills 2.0.0 candidate
 A tidy-up pass over the skills, to do once real lessons show which ones fail in use. Found by reading all 30 skills on 2026-11-28; the rules are in `AGENTS.md`, rule 6.
 - Add the missing `## In short` (three to five bullets, which `setup` pastes) to: `proposal-reviews`, `improve-skill`, `learn`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup` `[idea]`
@@ -73,6 +82,6 @@ A tidy-up pass over the skills, to do once real lessons show which ones fail in 
 - Cut seven skills over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `move-notes`, `notes-maintenance`, `backup-and-sync`, `feedback` (590) `[idea]`
 - Then turn on the build check for missing sections (see "Build and tooling"), which fails today for 22 skills `[idea]`
 - Gather evidence first: on 2026-11-28 `inbox.md` was empty and the two learnings logs (`working-style`, `writer`) held only a few rows, so nothing yet showed which skills fail in use. Use `learn` for a while, then run `improve-skill` where lessons pile up `[idea]`
-- Release as 2.0.0, with each edit bumping the skill's `version` and `reviewed` and getting a `CHANGELOG.md` line `[idea]`
+- Release as 2.0.0 together with the plan above, with each edit bumping the skill's `version` and `reviewed` and getting a `CHANGELOG.md` line `[idea]`
 
 ## Parked

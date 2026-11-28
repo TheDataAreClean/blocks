@@ -11,9 +11,9 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
-## v1.2.0 (2026-11-28)
+## Unreleased
 
-Groundwork, not announced: no public changelog entry and nothing linked from the site until the plugin and server are tested.
+Groundwork for 2.0.0, not announced: no public changelog entry and nothing linked from the site. The first public entry is 2.0.0, with everything below released together.
 
 - Added an installable plugin (`plugin/blocks/`, with `.claude-plugin/marketplace.json`) and a read-only MCP server (`mcp/`, tools `list_skills`, `get_skill`, `get_setup`), both generated from `library/` by `scripts/build-packs.py`. They never include `profile.md` or `learnings.md`. CI fails if they are out of date.
 - Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, but only when `BLOCKS_PUBLISH_PACKS=1` (off, so the site does not publish them yet).
