@@ -7,6 +7,48 @@ How to use it:
 - **Status in brackets:** `[idea]`, `[next]`, `[building]`, `[shipped vX.Y.Z]`, `[dropped]`.
 - **When it ships,** note the version here and add a line to `CHANGELOG.md`.
 
+## Release roadmap
+Every idea below is placed in a release. Dates are not promised, and a bundle can move. The rule: a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes.
+
+**2.0.0: first public release, "use it anywhere"**
+- Claude plugin, hosted MCP server, `blocks-skills.zip`, `skills.json`, website page on how to connect, and the skills tidy-up (see "2.0.0 release plan" and "Skills 2.0.0 candidate")
+- Keep the plain-text route working everywhere, as the fallback
+- Per-page "copy as plain text" button
+- ChatGPT listing, if wanted
+
+**2.1.0: stay current**
+- Update notice, once, when a skill in use has a new version (builds on `skills.json`)
+- A feed per skill
+- Tag `CHANGELOG.md` entries as public
+- Skill health page built from frontmatter, and the learnings digest
+- Build check for missing sections (turned on at 2.0.0, extended here), and `localhost.sh` stale-copy warning
+
+**2.2.0: easier to start**
+- Shorter phone setup: three questions, then one paste
+- Skill finder: two or three questions that point to a skill
+- Starter profiles and role bundles
+- "Try it" with sample input, and before and after examples on each skill's page
+- Skill dependencies, so setup pastes only what is needed
+
+**2.3.0: more assistants**
+- Gem or equivalent for Gemini, from `start-lite.md`
+- Editor and agent integrations (Cursor, VS Code) reading `library/` or `llms.txt`
+- Command-line helper to fetch the setup, list skills and update them
+- Embeddable setup button, offline docs bundle, profile import and export
+- Search results that show the matching line
+
+**2.4.0: new skills and a tighter loop**
+- Weekly review skill and the weekly review prompt that turns lessons into "what to change next"
+- Source checker skill
+- Skill chaining
+- Accessibility statement and contrast report page
+- Decide on AI crawlers
+
+**3.0.0: shared by others**
+- Community skills, kept apart from the core set, with a check that a draft follows the rules
+- Opt-in anonymous lessons, with no personal details
+- Translated pages and skills
+
 ## Use it without visiting the site
 - Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[built, untested, public at 2.0.0]`
 - Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[built, untested, public at 2.0.0]`
