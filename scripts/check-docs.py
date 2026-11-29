@@ -88,6 +88,8 @@ else:
     public = re.findall(r"^## (\d+\.\d+\.\d+) · (\d{4}-\d\d-\d\d)", read("docs/changelog.md"), re.M)
     internal_map = dict(internal)
     for v, d in public:
+        if v.split(".")[2] != "0":
+            bad("docs/changelog.md", f"release {v} is a patch; patches stay in CHANGELOG.md only (CHANGELOG.md rule 6)")
         if v not in internal_map:
             bad("docs/changelog.md", f"release {v} has no matching entry in CHANGELOG.md")
         elif internal_map[v] != d:

@@ -7,18 +7,6 @@ order: 13
 
 What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
-## 0.2.1 · 2026-11-29
-
-Every skill now follows the same rules, so none is looser than the others.
-
-### Changed
-
-- **Equally strict everywhere.** Every skill that touches your writing now says it plainly: it never writes the rewrite, summary or draft for you, even if you ask.
-- **Roles are fuller.** Writer, analyst, artist, researcher and teacher each have named commands, questions they ask, and a voice, plus setup questions for your profile.
-- **Documents, edits, notes and meta skills** gained the questions they ask and a worked example, a "done when" and an "avoid" list where they lacked one.
-- **Stricter "Try saying" prompts**, which leave the writing to you.
-- **A simpler docs footer**, and links to other sites open in a new tab.
-
 ## 0.2.0 · 2026-11-29
 
 *blocks* now keeps the work strictly yours, and installs where you already work.

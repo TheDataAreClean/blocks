@@ -13,6 +13,7 @@ step "site: build (links, contrast)" python3 web/build.py
 step "private words and app names" sh scripts/check.sh
 step "docs agree (counts, versions, URLs, roadmap, order, share images)" python3 scripts/check-docs.py
 if command -v node >/dev/null 2>&1; then step "tests: MCP server" node --test mcp/test.mjs; else echo "skipped: node is not installed (CI runs the MCP tests)"; fi
+if command -v node >/dev/null 2>&1; then step "mobile: no page wider than a phone screen" node scripts/check-mobile.js; fi
 step "tests: packs and docs navigation" python3 scripts/test-packs.py
 step "tests: whole repo" python3 scripts/test-repo.py
 if [ -n "$(git status --porcelain -- plugin .claude-plugin mcp/src/data.json 2>/dev/null)" ]; then

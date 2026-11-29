@@ -174,7 +174,10 @@ class Site(unittest.TestCase):
 
     def test_public_changelog_has_an_entry_matching_the_pack_version(self):
         v = load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"]
-        self.assertRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## " + re.escape(v) + " · ")
+        public = read(ROOT, "docs", "changelog.md")
+        major_minor = v.rsplit(".", 1)[0] + ".0"  # patches (0.2.1) never appear publicly; their minor (0.2.0) does
+        self.assertRegex(public, r"(?m)^## " + re.escape(major_minor) + " · ")
+        self.assertNotRegex(public, r"(?m)^## \d+\.\d+\.[1-9]\d* · ")
         self.assertRegex(read(ROOT, "CHANGELOG.md"), r"(?m)^## v" + re.escape(v) + r" \(")
         self.assertEqual(load_json(ROOT, ".claude-plugin", "marketplace.json")["plugins"][0]["version"], v)
 

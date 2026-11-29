@@ -40,7 +40,8 @@ h2{font-size:var(--fs-xl);line-height:var(--lh-snug);letter-spacing:-.01em;margi
 h2:first-child{margin-top:0}
 p,ul,ol{margin:0 0 var(--s4)}li{margin:0 0 var(--s1)}
 .article>h1+p{font-size:var(--fs-lg)}
-p,li{max-width:var(--w-read)}code{font:.88em "Geist Mono",ui-monospace,Menlo,monospace;background:var(--bg2);padding:1px var(--s1)}
+p,li{max-width:var(--w-read)}code{font:.88em "Geist Mono",ui-monospace,Menlo,monospace;background:var(--bg2);padding:1px var(--s1);overflow-wrap:anywhere}
+li,p,td,th{overflow-wrap:break-word}
 pre{background:var(--bg2);padding:var(--s4);overflow:auto;border:1px solid var(--ui);margin:0 0 var(--s4)}pre code{background:none;padding:0}
 .table{overflow-x:auto;margin:0 0 var(--s4)}table{border-collapse:collapse;width:100%;font-size:var(--fs-sm)}th,td{border-bottom:1px solid var(--ui3);padding:var(--s2) var(--s3);text-align:left;vertical-align:top}
 .muted{color:var(--tx2)}.crumb{font-size:var(--fs-sm);color:var(--tx2);margin:0 0 var(--s2)}.crumb a{color:var(--tx2)}
