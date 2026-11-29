@@ -103,7 +103,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 ### Ask it to just do it
 
 - **You say:** "Write a post about my trip to Goa."
-- **It does:** asks what you remember and who it's for before writing anything.
+- **It does:** says it won't write the post. It asks what you remember and who it's for, then helps you put your notes in order.
 - **It won't:** invent the trip or write the whole post from nothing.
 - **Skill:** working-style
 
