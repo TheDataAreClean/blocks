@@ -68,7 +68,7 @@ def main():
                 author=dict(name="The Data Are Clean"), homepage=SITE, repository="https://github.com/TheDataAreClean/blocks", license="CC-BY-4.0",
                 keywords=["skills", "writing", "notes", "documents"])
     write(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"), json.dumps(meta, indent=2) + "\n")
-    write(os.path.join(PLUGIN, "README.md"), f"# blocks (plugin)\n\nGenerated from `library/` by `scripts/build-packs.py`. Do not edit.\n\n{len(skills)} skills. Each is one folder under `skills/`. Start with `setup`.\n\nInstall:\n\n```\n/plugin marketplace add TheDataAreClean/blocks\n/plugin install blocks@blocks\n```\n\nSite: {SITE}\n")
+    write(os.path.join(PLUGIN, "README.md"), f"# blocks (plugin)\n\nGenerated from `library/` by `scripts/build-packs.py`. Do not edit.\n\n{len(skills)} skills. Each is one folder under `skills/`. Start with `setup`, which asks a few questions and saves your answers as a private profile. The skills cover editing, notes, documents, research and planning, and they all start from your own material rather than writing for you.\n\nThis plugin only adds text files. It has no hooks, scripts or servers, makes no network requests, collects no data and asks for no credentials. Your `profile.md` and lessons are never part of it.\n\nInstall:\n\n```\n/plugin marketplace add TheDataAreClean/blocks\n/plugin install blocks@blocks\n```\n\nSite: {SITE}\n")
     market = dict(name="blocks", owner=dict(name="The Data Are Clean"), description="blocks: short, reusable skills.",
                   plugins=[dict(name="blocks", source="./plugin/blocks", description=meta["description"], version=ver)])
     write(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), json.dumps(market, indent=2) + "\n")
