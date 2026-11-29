@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 6
-  reviewed: 2026-11-28
+  version: 7
+  reviewed: 2026-11-29
   plain: "Writes down something you keep asking for as a skill, using your own examples."
   try: "Turn how I plan workshops, from these two examples, into a skill."
 ---
@@ -15,6 +15,14 @@ metadata:
 
 Write down something I keep asking for as a new skill that fits this repo. The rules are in `AGENTS.md`. Start from my examples: outputs I was happy with, and my notes on what I want. Ask for them if I haven't given any, and don't invent rules I didn't ask for.
 
+## In short
+- Start from my examples and notes. Ask for them if I haven't given any, and don't invent rules I didn't ask for.
+- Check the catalogue first. If an existing skill nearly fits, improve it or add a mode instead of making a new one.
+- Copy `_templates/skill/SKILL.md`, name it in lowercase words with hyphens, write `description` as "Use when…", and start it as `draft`.
+- Keep the body under a page, with an In short of three to five rules. Put thorough examples in `examples.md`.
+- Add it to the `README.md` catalogue and the changelog, and make it `active` once it has worked once or twice.
+
+## Steps
 1. Check the catalogue in `README.md`. If an existing skill nearly fits, improve it or add a mode to it instead.
 2. Pick a category: `core`, `roles`, `documents`, `edits`, `notes` or `meta`. Add a new one only if none fits.
 3. Copy `_templates/skill/SKILL.md` to `<category>/<name>/SKILL.md`. Leave out `learnings.md` until there's a lesson.

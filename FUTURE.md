@@ -108,10 +108,10 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 ## 2.0.0 release plan
 The first public entry is 2.0.0, released together with the website page. Nothing below is announced before then. Already built and kept off the site: the plugin (`plugin/blocks/`), the MCP server (`mcp/`, live at `mcp.blocks.thedataareclean.com`), `blocks-skills.zip` and `skills.json` (off unless `BLOCKS_PUBLISH_PACKS=1`).
 - Test the plugin in Claude Code and the server in Claude and ChatGPT `[next]`
-- Finish the skills tidy-up below `[idea]`
-- Turn on `BLOCKS_PUBLISH_PACKS=1` in the site build `[idea]`
-- Write the web page: how to connect (plugin, connector URL, zip), with the setup steps per app `[idea]`
-- Add the public 1.0-style changelog entry for 2.0.0, cut the release, and tag it `[idea]`
+- Finish the skills tidy-up below `[built, awaiting your tests and tag]`
+- Turn on `BLOCKS_PUBLISH_PACKS=1` in the site build `[built, awaiting your tests and tag]`
+- Write the web page: how to connect (plugin, connector URL, zip), with the setup steps per app `[built, awaiting your tests and tag]`
+- Add the public 1.0-style changelog entry for 2.0.0, cut the release, and tag it `[built, awaiting your tests and tag]`
 - Submit the ChatGPT listing if wanted: needs privacy, terms and support pages, and a domain token (see `mcp/CHATGPT.md`) `[idea]`
 
 ## Skills 2.0.0 candidate

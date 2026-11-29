@@ -7,6 +7,27 @@ order: 11
 
 What is new in each version of blocks, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
 
+## 2.0.0 · 2026-11-29
+
+blocks now connects to the tools you already use.
+
+### Added
+
+- A plugin for assistants that read the open Agent Skills format: add the library, install `blocks`, and every skill is available by name.
+- A read-only connector for chat apps, at `https://mcp.blocks.thedataareclean.com/mcp`. It can list skills, return one in full and return the setup guide. No sign-in, and it never sees your files or profile.
+- `blocks-skills.zip` and `skills.json`: every skill as one download, and a list with versions and review dates.
+- A page on how to connect each of these: [Connect your tools](/docs/connect/).
+- Docs navigation: a breadcrumb on every page, related skills at the end of each skill, a "Skills by job" map, a folding sidebar grouped by topic, and a back-to-top button.
+
+### Changed
+
+- Every skill now opens with a short "In short" list, so the key rules are easy to read and to paste into your own instructions.
+
+### Fixed
+
+- On phones, tapping a block no longer leaves white lines between the studs.
+- The contents links on the Examples page now scroll to the right example.
+
 ## 1.0.0 · 2026-11-28
 
 First public version.

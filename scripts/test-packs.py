@@ -11,7 +11,6 @@ PRIVATE = {"profile.md", "learnings.md"}
 
 def run(*args, env=None):
     e = dict(os.environ)
-    e.pop("BLOCKS_PUBLISH_PACKS", None)
     e.update(env or {})
     subprocess.run([sys.executable, *args], cwd=ROOT, env=e, check=True, capture_output=True)
 
@@ -100,13 +99,8 @@ class Packs(unittest.TestCase):
 
 
 class Site(unittest.TestCase):
-    def test_packs_are_not_published_by_default(self):
+    def test_packs_are_published_and_hold_nothing_private(self):
         run("web/build.py")
-        self.assertFalse(os.path.exists(os.path.join(SITE, "blocks-skills.zip")))
-        self.assertFalse(os.path.exists(os.path.join(SITE, "skills.json")))
-
-    def test_packs_are_published_when_switched_on_and_hold_nothing_private(self):
-        run("web/build.py", env={"BLOCKS_PUBLISH_PACKS": "1"})
         with zipfile.ZipFile(os.path.join(SITE, "blocks-skills.zip")) as z:
             names = z.namelist()
         self.assertTrue(all(n.split("/")[-1] not in PRIVATE for n in names))
@@ -115,7 +109,6 @@ class Site(unittest.TestCase):
         listing = load_json(SITE, "skills.json")
         self.assertEqual(len(listing["skills"]), len(library_skills()))
         self.assertTrue(all(s["url"].startswith("https://") and s["reviewed"] for s in listing["skills"]))
-        run("web/build.py")  # leave site/ as a normal build
 
     def test_docs_navigation(self):
         run("web/build.py")
@@ -173,8 +166,15 @@ class Site(unittest.TestCase):
             self.assertEqual(moving, [], f"{css}: a hover rule moves things on touch screens")
         self.assertIn("@media(hover:hover){", read(ROOT, "web", "assets", "skin.css"))
 
-    def test_no_public_changelog_entry_for_unreleased_work(self):
-        self.assertNotRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## 1\.2\.0")
+    def test_connect_page_names_the_live_endpoint_and_downloads(self):
+        t = read(SITE, "docs", "connect", "index.html")
+        for needle in ("https://mcp.blocks.thedataareclean.com/mcp", "/plugin marketplace add TheDataAreClean/blocks", "blocks-skills.zip", "skills.json"):
+            self.assertIn(needle, t)
+        self.assertTrue(os.path.exists(os.path.join(SITE, "docs", "connect.md")))
+
+    def test_public_changelog_has_a_2_0_0_entry_matching_the_pack_version(self):
+        self.assertRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## 2\.0\.0 · ")
+        self.assertEqual(load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"], "2.0.0")
 
 
 if __name__ == "__main__":

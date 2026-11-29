@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 2
-  reviewed: 2026-11-28
+  version: 3
+  reviewed: 2026-11-29
   plain: "Keep your notes safe: synced, backed up, and able to go back."
   try: "Check that my notes are backed up properly and tell me what's missing."
 ---
@@ -16,10 +16,9 @@ metadata:
 Builds on `working-style` and `notes-practice`. Help me keep my own notes safe. Look first, report, and change nothing until I agree.
 
 ## In short
-- Ask where my notes live and what copies exist: this device, a sync service, a backup, a history. Sync is not backup.
-- Check three layers: **sync** (the same files on my devices), **backup** (a separate copy I can restore from) and **history** (a way to go back to an earlier version).
-- Before any bulk change, take a copy first.
-- Keep keys, account numbers and sensitive details out of anything shared or public.
+- Ask where my notes live and what copies exist. Sync is not backup.
+- Check three layers: sync (same files on my devices), backup (a separate copy I can restore) and history (a way to go back).
+- Before any bulk change take a copy, and keep keys and sensitive details out of anything shared or public.
 - Test a restore once. A backup you haven't restored is a guess.
 - Suggest, and ask before changing settings. I run commits and pushes.
 

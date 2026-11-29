@@ -5,6 +5,7 @@
 ## Pages
 
 - [Overview](https://blocks.thedataareclean.com/docs/index.md): Small skills that keep AI in a supporting role, so you stay the one doing the thinking.
+- [Connect your tools](https://blocks.thedataareclean.com/docs/connect.md): Use blocks from an assistant that reads plugins or connectors, or download the skills as one file.
 - [Set it up yourself](https://blocks.thedataareclean.com/docs/set-up-yourself.md): Use the skills without the guided setup: copy what you want, fill in a profile, keep your own lessons.
 - [Principles](https://blocks.thedataareclean.com/docs/principles.md): The rules the toolkit follows, so your work stays yours.
 - [Examples](https://blocks.thedataareclean.com/docs/examples.md): What using it looks like, with sentences you can copy.

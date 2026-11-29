@@ -38,7 +38,7 @@ def active():
     return [s for s in skills() if s[4]]
 
 
-KNOWN_RULE_6_GAPS = 12
+KNOWN_RULE_6_GAPS = 0
 
 
 class Links(HTMLParser):
@@ -54,8 +54,7 @@ class Links(HTMLParser):
 class Repo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        env = {k: v for k, v in os.environ.items() if k != "BLOCKS_PUBLISH_PACKS"}
-        subprocess.run([sys.executable, "web/build.py"], cwd=ROOT, env=env, check=True, capture_output=True)
+        subprocess.run([sys.executable, "web/build.py"], cwd=ROOT, check=True, capture_output=True)
 
     # --- the library -------------------------------------------------
     def test_there_are_skills(self):

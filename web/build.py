@@ -327,7 +327,7 @@ def site_href(target):
 
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
-    ("Start", ["index", "start", "set-up-yourself", "examples"]),
+    ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
     ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
     ("Help and reference", ["faq", "reference", "style"]),
     ("Project", ["changelog", "roadmap"]),
@@ -1189,9 +1189,9 @@ def main():
     w("llms.txt", f"# blocks\n\n> Plain-text instructions that make any AI assistant work the way its user does, for the user's own work. To set someone up, read {SITE}/start.md and follow it.\n\n## Pages\n\n"
       + "\n".join(f"- [{p['label']}]({SITE}/docs/{p['name']}.md): {p['desc']}" for p in docs if p["name"] != "start")
       + "\n\n## Skills\n\n" + "\n".join(f"- [{s['name']}]({SITE}/docs/skills/{s['name']}.md): {s['desc']}" for s in skills) + "\n")
-    # Downloads for assistants and tools (not published unless BLOCKS_PUBLISH_PACKS=1), from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
+    # Downloads for assistants and tools, from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
     pack = os.path.join(ROOT, "plugin", "blocks", "skills")
-    if os.path.isdir(pack) and os.environ.get("BLOCKS_PUBLISH_PACKS") == "1":  # off until the plugin and server are tested
+    if os.path.isdir(pack):
         import zipfile
         os.makedirs(out, exist_ok=True)
         with zipfile.ZipFile(os.path.join(out, "blocks-skills.zip"), "w", zipfile.ZIP_DEFLATED) as z:  # fixed timestamps: same bytes every build

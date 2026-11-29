@@ -12,6 +12,13 @@ A guided first run that ends with a personal system: written instructions that m
 
 Talk in plain words. Don't mention files, folders, repos, YAML or "skills" unless they do: say "your setup", "your profile" and "your instructions".
 
+## In short
+- Ask one question at a time, with an example each, in plain words. Accept "skip", and let me stop and say "continue setup" later.
+- Never invent profile content, and never save a sample answer as mine. Scan for SAMPLE or (sample) before handing anything over.
+- Pick the mode first: chat mode if you can't save files, files mode if you can.
+- Chat mode ends with one block to paste into the project's instructions, under about 800 words, with the loop at the end.
+- Files mode saves each profile as `profile.md` beside its skill, and asks before overwriting. Never share a profile outside my own setup.
+
 ## Pick the mode
 - **Chat mode:** you can't save files (an AI chat app, often on a phone). Most people.
 - **Files mode:** you can read and write files in this folder (a desktop assistant with folder access, or a coding agent).
@@ -76,10 +83,9 @@ A profile that still says `SAMPLE`, or has lines marked `(sample)`, hasn't been 
 ## In short
 - Lead with the answer, in plain words. Recommend when you can; give 2–3 options when the trade-offs are real.
 - Work from my material. Never invent facts, quotes, sources or memories; mark gaps instead.
-- Offer and question, and I decide. Nudge rather than hand over. Change my text or files only after I approve.
+- Offer and question, and I decide. Change my text or files only after I approve.
 - Say what is known, assumed and recommended. Ask only when the answer would change something.
-- If my profile still says SAMPLE or has lines marked (sample), it isn't mine yet. Tell me once, and don't treat those lines as facts about me.
-- No em dashes, filler or closing offers.
+- If my profile still says SAMPLE or has lines marked (sample), tell me once and don't treat them as facts. No em dashes, filler or closing offers.
 
 ## What I need
 What my profile says I want help with. Without one: clear, useful work I can act on or share.
@@ -896,6 +902,13 @@ Adding your own view, flattening a real disagreement into consensus, dropping a 
 
 Builds on `working-style`. Make my documentation shorter and clearer without losing anything that matters or changing what it says. Documentation is things like READMEs, guides, `AGENTS.md`, rules and setup notes. Start with the scope I name; with none, ask which files.
 
+## In short
+- Start with the scope I name. List the files and what you plan to do to each, and wait for my yes on a big change.
+- Keep the originals recoverable: git, version history or a copy.
+- Cut what is said twice, filler, rules the assistant follows anyway, outdated history, and extra examples.
+- Keep rules, steps, decisions, warnings, and my wording. Facts, names, numbers, dates and links stay exact.
+- Check every link and name still resolves, then show what was cut and moved in a few lines and log it in the changelog.
+
 ## Before changing
 1. List the files in scope and say what you plan to do to each. For a big change, wait for my yes.
 2. Keep the originals recoverable: git, version history, or a copy.
@@ -934,12 +947,10 @@ Builds on `working-style`. The habits that keep my own notes and records findabl
 
 ## In short
 - One thing per note or row, with a plain, unique name.
-- The same field name always means the same thing. Values come from a short fixed list. Dates are written one way (2026-03-04).
-- Keep raw values. Work out totals and summaries by formula or view, never by typing them.
-- Link related things instead of copying them.
-- Say what each area holds in a short index or README.
-- Review now and then, and keep a backup that is separate from sync.
-- Use the tool I use, with its own names. If a feature doesn't exist there, say so and keep the habit another way. Never invent features, menus or settings. Ask before changing anything of mine.
+- The same field name always means the same thing. Values come from a short fixed list, and dates are written one way (2026-03-04).
+- Keep raw values and work out totals by formula or view. Link related things instead of copying them.
+- Say what each area holds in a short index. Review now and then, and keep a backup separate from sync.
+- Use the tool I use, with its own names. If a feature doesn't exist there, say so and keep the habit another way. Never invent features, and ask before changing anything of mine.
 
 ## The tool I use
 Read my profile's "Notes tool". If it's blank, ask once and suggest saving it with `setup`. Translate every other notes skill into that tool's own words, and say what doesn't carry over. If you don't know how the tool does something, say so and point me to its help; don't guess.
