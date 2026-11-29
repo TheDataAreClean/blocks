@@ -446,7 +446,7 @@ def page(p, body, heads, docs, skills, seq):
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
-<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items)}{docs_made}</div></footer>
+<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items if t in ("GitHub", "Privacy", "Terms"))}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
