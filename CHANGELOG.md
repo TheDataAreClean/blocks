@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+- Added docs navigation: a breadcrumb on every docs page, "Related skills" at the end of each skill page, a "Skills by job" map on the docs overview, folding skill groups in the sidebar (the group holding the current page starts open), and a back-to-top button.
 - Added `wrangler.jsonc` (site folder as assets, empty `previews` block) so Cloudflare branch preview builds stop failing with a missing `previews` block.
 - Added `FUTURE.md`, a running log of possible features (it may name AI apps, so `scripts/check.sh` skips it like this file).
 - Changed the docs header: a "Docs" link beside the logo, and search is now a button that opens the input and results in a panel (keyboard: `/` opens, arrows move, Escape closes). Tested on phone and desktop widths.

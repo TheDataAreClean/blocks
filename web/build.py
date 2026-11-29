@@ -202,6 +202,14 @@ def group_of(s):
     return "Always on" if s["cat"] == "core" else next(l for l, _, t in GROUPS if t(s))
 
 
+def skill_map(skills):
+    out = ""
+    for label, intro in [("Always on", "Applies to every task.")] + [(g[0], g[1]) for g in GROUPS]:
+        items = [s for s in skills if group_of(s) == label]
+        out += f"<h3>{label}</h3><p class=muted>{E_(intro)}</p><ul class=skmap>" + "".join(f'<li><a href="/{skill_url(s)}">{title(s)}</a></li>' for s in items) + "</ul>"
+    return out
+
+
 def card(s):
     extra = "<small>Asks a few questions</small>" if s["profile"] else ""
     c = CATCOL.get(s["cat"], "magenta")
@@ -325,7 +333,12 @@ def nav_html(docs, skills, cur):
     out = "<h2>Guide</h2>" + "".join(a(p["durl"], p["label"]) for p in docs)
     for label in ["Always on"] + [g[0] for g in GROUPS]:
         items = [s for s in skills if group_of(s) == label]
-        out += f"<h2>{label}</h2>" + "".join(a(skill_url(s), title(s)) for s in items)
+        links = "".join(a(skill_url(s), title(s)) for s in items)
+        if label == "Always on":
+            out += f"<h2>{label}</h2>" + links
+        else:  # a group folds away; the one holding the current page starts open (works without JavaScript)
+            opened = " open" if any(skill_url(s) == cur for s in items) else ""
+            out += f"<details class=grp{opened}><summary>{label}<small>{len(items)}</small></summary>{links}</details>"
     return out
 
 
@@ -359,6 +372,20 @@ def head_meta(p, cur_url, web=False):
             f'<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">{jsonld}' + ('<link rel="alternate" type="application/rss+xml" title="blocks changelog" href="/changelog/rss.xml">' if name == "changelog" else ""))
 
 
+def crumbs(p, skills):
+    """Where this page sits: Docs / Skills / Group / Skill, or Docs / Page. None on the docs overview."""
+    cur, name = p["url"], p.get("name", "")
+    if not cur.startswith("docs/") or cur == "docs/index.html":
+        return ""
+    trail = [("Docs", "/docs/")]
+    if name.startswith("skill-"):
+        sk = next((x for x in skills if x["name"] == name[6:]), None)
+        trail += [("Skills", "/docs/skills.html")] + ([(group_of(sk), None)] if sk else [])
+    trail.append((p["title"], None))
+    parts = [f'<a href="{h}">{E_(t)}</a>' if h else (f'<span aria-current="page">{E_(t)}</span>' if i == len(trail) - 1 else f"<span>{E_(t)}</span>") for i, (t, h) in enumerate(trail)]
+    return '<nav class=crumb aria-label="Breadcrumb">' + " / ".join(parts) + "</nav>"
+
+
 def page(p, body, heads, docs, skills, seq):
     cur = p["url"]
     cfg = site_config()
@@ -388,7 +415,8 @@ def page(p, body, heads, docs, skills, seq):
 <div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
-<main class=article id=main>{body}{pager}</main>{toc}</div>
+<main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
+<button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
 <footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for t, h in cfg["elsewhere"])}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
@@ -959,8 +987,23 @@ def text_of(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|textarea)[\s\S]*?</\1>", "", h)))).strip()
 
 
-def build_skill_body(s, heads):
-    b = f'<p class=crumb><a href="/docs/skills.html">Skills</a> / {group_of(s)}</p><h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
+def related_of(s, skills):
+    """Skills this one names in backticks, then neighbours in its group. Never itself or working-style (every skill builds on it)."""
+    names = {x["name"]: x for x in skills}
+    out = []
+    for n in re.findall(r"`([a-z]+(?:-[a-z]+)*)`", s["body"]):
+        if n in names and n not in (s["name"], "working-style") and names[n] not in out:
+            out.append(names[n])
+    for x in skills:
+        if len(out) >= 4:
+            break
+        if x is not s and x["name"] != "working-style" and group_of(x) == group_of(s) and x not in out:
+            out.append(x)
+    return out[:6]
+
+
+def build_skill_body(s, heads, skills):
+    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
     if s["tryit"]:
         b += f'<div class=try><span class=k>Try saying</span><p>“{E_(s["tryit"])}”</p></div>'
     when = re.sub(r"^Use when ", "", s["desc"])
@@ -974,6 +1017,10 @@ def build_skill_body(s, heads):
     b += '<div class=doc>' + md(re.sub(r"^# .*\n", "", s["body"], count=1)) + "</div>"
     if s["examples"]:
         b += '<h2 id=examples>More examples</h2><div class=doc>' + md(s["examples"]) + "</div>"
+    rel = related_of(s, skills)
+    if rel:
+        heads.append((2, "related", "Related skills"))
+        b += '<h2 id=related>Related skills</h2><ul class=related>' + "".join(f'<li><a href="/{skill_url(x)}">{title(x)}</a>: {E_(x["plain"])}</li>' for x in rel) + "</ul>"
     b += f'<p class=muted>Plain text for assistants: <a href="/docs/skills/{s["name"]}.md">{s["name"]}.md</a></p>'
     return b
 
@@ -1073,6 +1120,9 @@ def main():
         heads = []
         h = md(p["body"], shift=0, heads=[] if p["dbody"] else heads)
         hd = md(p["dbody"], shift=0, heads=heads) if p["dbody"] else h
+        if p["dbody"]:  # the overview ends with a map of every skill, by job
+            heads.append((2, "skills-by-job", "Skills by job"))
+            hd += '<h2 id=skills-by-job>Skills by job</h2><p class=muted>Every skill, one tap away.</p>' + skill_map(skills)
         hd = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wdd[m.group(1)], hd)
         hd = check_links(hd, urls, p["name"], dc=True)
         h = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wd[m.group(1)], h)
@@ -1098,7 +1148,7 @@ def main():
         index.append(dict(u=clean_url("/" + p["durl"]), t=p["label"], d=p["desc"], x=text_of(hd)[:3000]))
     for s in skills:
         heads = []
-        body = build_skill_body(s, heads)
+        body = build_skill_body(s, heads, skills)
         pg = dict(url=skill_url(s), title=title(s), desc=s["plain"], name="skill-" + s["name"])
         w(skill_url(s), page(pg, body, heads, docs, skills, seq))
         raw = f"# {s['name']}\n\nUse when: {s['desc']}\n\n" + re.sub(r"^# .*\n+", "", s["body"], count=1)
