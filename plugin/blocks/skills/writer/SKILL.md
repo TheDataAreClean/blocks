@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 13
+  version: 14
   reviewed: 2026-11-29
   plain: "Sort your notes into an outline for a post, and mark edits so it still sounds like you."
-  try: "Here are my notes about Sunday mornings. Help me sort them into an outline for a post."
+  try: "Here are my notes about Sunday mornings. Sort them into an outline and mark the gaps. I'll write the post."
 ---
 
 # writer

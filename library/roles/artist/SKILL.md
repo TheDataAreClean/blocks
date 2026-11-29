@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 11
+  version: 12
   reviewed: 2026-11-29
   plain: "Develop an idea you've started into directions, concepts and workshops. Opens options before picking one."
-  try: "I have a rough idea for a birthday zine. Give me three directions."
+  try: "I have a rough idea for a birthday zine. Ask me what pulls me, then give me three directions. I'll make it."
 ---
 
 # artist

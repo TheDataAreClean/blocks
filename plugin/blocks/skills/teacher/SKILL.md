@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Check your lesson or explanation from the learner's side."
-  try: "Here is my lesson plan on fractions. Where might a ten-year-old get lost?"
+  try: "Here is my lesson plan on fractions. Mark where a ten-year-old might get lost, and ask me questions. Don't rewrite it."
 ---
 
 # teacher

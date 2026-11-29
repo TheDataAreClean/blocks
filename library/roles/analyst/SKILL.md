@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Read your data honestly: what it shows, what it doesn't, and what to check."
-  try: "Here are my survey results. What do they show, and what should I be careful about?"
+  try: "Here are my survey results. Check the data and point out what to be careful about. I'll write the findings."
 ---
 
 # analyst
