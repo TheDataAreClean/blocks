@@ -262,7 +262,10 @@ def docs_cta():
             f'<span class=go-d>Every skill in detail, how setup works, and the reference for each part.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a>')
 
 
-def examples_widget(h):
+WEB_EXAMPLES = ["meeting-notes", "writer", "explain", "researcher", "decide", "working-style"]  # the six shown on the website; the docs page lists them all
+
+
+def examples_widget(h, only=None):
     """The examples page as one numbered list: a title, the sentence to say, what it does, and a link to the skill's guide."""
     parts = re.split(r'(?=<h3 id=")', h)
     pre, items = parts[0], parts[1:]
@@ -272,6 +275,8 @@ def examples_widget(h):
         tail = "<h2" + tail
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
+    if only:
+        items = [it for it in items if re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it) and re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it).group(1) in only]
     for n, it in enumerate(items, 1):
         hm = re.match(r'<h3 id="([^"]+)">(.*?)</h3>(.*)', it, re.S)
         if not hm:
@@ -1157,8 +1162,10 @@ def main():
         elif p["name"] == "examples":
             pre, widget = examples_widget(hd)
             hd = pre + widget
-            pre, widget = examples_widget(h)
-            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}</div></section>'
+            pre, widget = examples_widget(h, WEB_EXAMPLES)
+            more = (f'<p class=exmore><a class="go go-docs" href="/docs/examples.html"><span class=go-n>Docs</span><b>More examples</b>'
+                    f'<span class=go-d>All {len(re.findall("<h3 id=", hd))} examples, with the skill behind each one.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a></p>')
+            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}{more}</div></section>'
         else:
             body = None
         w(p["durl"], page(dp, hd, heads, docs, skills, seq))
