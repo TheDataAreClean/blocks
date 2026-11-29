@@ -11,6 +11,14 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
+## Unreleased
+
+- Added `scripts/preflight.sh`, which runs every check in one go (packs, site build, private words, docs consistency, all tests), and `scripts/check-docs.py`, which fails when the docs disagree: skill count, versions across plugin, marketplace, server and changelogs, release dates, roadmap sections against `FUTURE.md`, docs page order and sidebar, share images, install lines and the connector address, and a changed skill with no version bump or changelog line. CI runs it, `.githooks/pre-push` can block a push on it, and `AGENTS.md` rule 13 and `CONTRIBUTING.md` say to run it before every commit, push and pull request.
+- Changed `docs/roadmap.md` to mirror `FUTURE.md` by release (0.3.0 to 1.0.0), without app names, and removed the shipped plugin, connector and bundle ideas.
+- Fixed the docs: `web/README.md` (skill groups, page lists, hosting, pre-commit steps), the folder tables in `README.md` and `CONTRIBUTING.md`, `AGENTS.md` (file-name list, build-packs step), and the `FUTURE.md` list of skills over 600 words.
+- Fixed share images: added `connect`, `privacy`, `roadmap`, `terms` and `skill-notes-practice`, removed the three for retired or renamed skills, and `web/og/render.js` now skips retired skills and takes names to render only those.
+- Fixed docs page order so every page has its own number.
+
 ## v0.2.1 (2026-11-29)
 
 - Changed the plugin, marketplace and server version to 0.2.1.

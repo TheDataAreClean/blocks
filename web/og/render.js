@@ -1,5 +1,5 @@
 // Makes the share images (1200 x 630) in web/assets/og/ from web/og/template.html and each page's front matter.
-// Run from the repository folder:  node web/og/render.js
+// Run from the repository folder:  node web/og/render.js [name ...]   (no names: every image; names: only those)
 // Needs Playwright (npm i playwright). Commit the PNGs; the site build only copies them.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -72,6 +72,7 @@ if (fs.existsSync(lib)) for (const cat of fs.readdirSync(lib)) {
   for (const sk of fs.readdirSync(cd)) {
     const f = path.join(cd, sk, 'SKILL.md'); if (!fs.existsSync(f)) continue;
     const t = fs.readFileSync(f, 'utf8');
+    if (/^\s*status:\s*retired/m.test(t)) continue; // retired skills get no image
     pages['skill-' + sk] = [sk.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()), fmget(t, 'plain')];
   }
 }
@@ -83,7 +84,9 @@ for (let i = 1; i <= 10; i++) pages['variant-' + String(i).padStart(2, '0')] = [
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  const only = process.argv.slice(2);
   for (const [name, [title, sub]] of Object.entries(pages)) {
+    if (only.length && !only.includes(name)) continue;
     const size = title.length > 28 ? 76 : 104;
     const subtop = title.length > 28 ? 190 + 76 * 1.05 * (title.length > 56 ? 3 : 2) + 24 : 190 + 104 * 1.05 + 24;
     const html = tpl.replace('{{fonts}}', fonts).replace('{{bricks}}', bricks(name)).replace('{{title}}', esc(title)).replace('{{sub}}', esc(sub)).replace('{{size}}', size).replace('{{subtop}}', Math.round(subtop));

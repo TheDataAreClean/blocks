@@ -21,6 +21,8 @@ jobs:
         run: |
           python3 scripts/build-packs.py
           test -z "$(git status --porcelain -- plugin .claude-plugin mcp/src/data.json)" || { git status --short -- plugin .claude-plugin mcp/src/data.json; echo 'Packs are stale: run python3 scripts/build-packs.py and commit'; exit 1; }
+      - name: Docs agree with each other (counts, versions, URLs, roadmap, share images)
+        run: python3 scripts/check-docs.py
       - name: Test the MCP server
         run: node --test mcp/test.mjs
       - name: Test the packs and the docs navigation

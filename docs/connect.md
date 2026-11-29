@@ -1,7 +1,7 @@
 ---
 title: Connect your tools
 description: Use blocks from an assistant that reads plugins or connectors, or download the skills as one file.
-order: 2
+order: 3
 ---
 # Connect your tools
 

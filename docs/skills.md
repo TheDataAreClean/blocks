@@ -1,7 +1,7 @@
 ---
 title: Skills
 description: Everything in the toolkit.
-order: 5
+order: 6
 ---
 # Skills
 

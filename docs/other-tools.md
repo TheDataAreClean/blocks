@@ -1,7 +1,7 @@
 ---
 title: Other tools
 description: It runs best in Obsidian, but the same system works in a spreadsheet or any notes app, with some adapting.
-order: 7
+order: 8
 ---
 # Using it with other tools
 

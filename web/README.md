@@ -1,6 +1,6 @@
 # Editing the site
 
-How to change the blocks site. You never edit `site/`: it is built from the files below and replaced every time.
+How to change the blocks site. You never edit `site/`: it is built from the files below and replaced every time (run `python3 web/build.py`; the build also refreshes the four files of `site/` that are committed).
 
 ## Where things live
 
@@ -30,8 +30,8 @@ Open http://localhost:8000. It builds the site, serves it, and rebuilds when you
 | | Website pages | Docs pages |
 |---|---|---|
 | Look | Header, big hero, coloured bands, footer. No sidebar. | Sidebar, "On this page" contents, search, previous and next. |
-| Where they live | `/` `/start/` `/principles/` `/examples/` `/skills/` `/style/` `/reference/` | everything under `/docs/` |
-| Pages | Home, How to start, Principles, Examples, Skills, Style, Reference | Overview, How to start, Principles, Examples, Skills, Other tools, Questions, Style, Reference, and one page for every skill |
+| Where they live | `/` `/start/` `/principles/` `/examples/` `/skills/` `/changelog/` `/style/` `/reference/` | everything under `/docs/` |
+| Pages | Home, How to start, Principles, Examples, Skills, Changelog, Style, Reference | Every page in `docs/` (overview, set it up yourself, connect, other tools, questions, future ideas, privacy, terms and the rest), and one page for every skill |
 
 The website pages also exist as docs pages, built from the same file. Edit the text once and both change.
 
@@ -67,7 +67,7 @@ metadata:
   try: "A phrase to say, shown on the card with a Copy button."
 ```
 
-A skill's group (Always on, Everyday, Behind the scenes, Specialist) comes from its category and the `GROUPS` and `SPECIALIST` lists in `web/build.py`.
+A skill's group (Always on, Roles, Tasks, Templates, Notes, Behind the scenes) comes from its category and the `GROUPS` list in `web/build.py`. The `SPECIALIST` list only marks the notes skills that lean on Obsidian.
 
 ## Add a page
 
@@ -89,6 +89,7 @@ Everything visual is in `web/assets/`. Never type a colour or a size directly in
 | `skin.css` | The brick look: studs, lit edges, falling bricks, the finger. |
 | `site.js` | Theme toggle, mobile menu, copy buttons, filter chips, search. |
 | `fonts/` | Geist and Geist Mono, self-hosted. |
+| `og/` | Share images (`node web/og/render.js [name]`). Every docs page and active skill needs one. |
 
 The text colour on each brick colour is calculated when the site is built. If a colour change makes any text pair fall below 4.5:1 contrast, the build stops and says which one.
 
@@ -101,11 +102,11 @@ The logo, the pile of bricks, the footer yard and the favicon are drawn in `web/
 ## Before you commit
 
 1. `sh web/dev.sh` and look through the pages, in light and dark and on a narrow window.
-2. `sh scripts/check.sh` to make sure nothing private or tool-specific is included.
+2. `sh scripts/preflight.sh`: runs every check below in one go (build, packs, privacy, docs consistency and all tests).
 3. Add a line to `CHANGELOG.md`.
 
 A push also runs these checks on GitHub (`.github/workflows/check.yml`).
 
 ## Publishing
 
-The site is built and served by Cloudflare Pages from this repository: build command `python3 web/build.py`, output folder `site`. Nothing is built by hand and `site/` is never committed.
+The site is built and served by Cloudflare (Workers Builds) from this repository: build command `python3 web/build.py`, output folder `site` (see `wrangler.jsonc`). Nothing is built by hand. `site/` is not committed except four files (`index.html`, `start.md`, `llms.txt`, `_headers`), kept so changes to the setup text show in a pull request. A build refreshes them, and a repo test fails if they are stale.

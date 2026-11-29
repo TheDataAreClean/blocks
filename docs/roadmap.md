@@ -1,38 +1,55 @@
 ---
 title: Future ideas
 description: Ideas for where blocks could go next. None are promised.
-order: 9
+order: 10
 ---
 # Future ideas
 
-Things that might come next. These are ideas, not promises, and they will change as people use *blocks*.
+Things that might come next, grouped by the version they could land in. These are ideas, not promises, and dates can move. Anything that ships is removed from this list and appears in the [changelog](changelog.md).
 
-## Use it without visiting the site
+## Next
 
-- **A plugin or connector for each major assistant app.** Install once, then ask for a skill by name. No need to open the site and copy text.
-- **A command-line helper.** One command to fetch the setup, list skills and update them.
-- **An installable bundle.** A single file you drop into any assistant that reads the open Agent Skills format.
+- **Test the plugin and the connector** in more assistant apps, then submit them to the app directories.
+- **Shorter skills.** The longest skills and the setup are being cut toward a page each.
+- **A "copy as plain text" button** on every page. The plain-text pages stay available everywhere.
 
-## Keep it up to date
+## 0.3.0: stay current
 
 - **Update notices.** Your assistant tells you, once, when a skill you use has a new version.
 - **A changelog feed per skill**, so you can follow only the skills you use.
+- **A skill health page** showing each skill's version, review date and open lessons.
+- **Stronger build checks** for skills that are too long or missing a section.
 
-## Make it easier to start
+## 0.4.0: easier to start
 
 - **A shorter setup for phones.** Three questions, then one paste.
-- **Starter profiles** for common kinds of work, so setup begins from a close match.
-- **More languages.** Translated pages and skills, with plain words kept plain.
+- **A skill finder.** Two or three questions that point to the skill you need.
+- **Starter profiles and role bundles**, so setup begins from a close match.
+- **"Try it" with sample input**, and before and after examples on each skill's page.
+- **Skill dependencies**, so setup pastes only what is needed.
 
-## Stay in bounds
+## 0.5.0: more assistants
+
+- **More assistant apps and editors**, using the same plain-text setup.
+- **A command-line helper.** One command to fetch the setup, list skills and update them.
+- **An embeddable setup button** and an offline copy of the docs.
+- **Profile import and export.** One file to move your setup between assistant apps, with a diff.
+- **Multiple profiles**, such as work and personal, switched by name. Each stays a plain file you own and edit. Nothing is shared between them or sent anywhere, and your assistant never picks one for you.
+
+## 0.6.0: new skills and a tighter loop
 
 - **A relaxed mode.** Skills are strict by default: your assistant marks, asks and points, and never writes a rewrite, summary or draft for you. An opt-in setting in your profile could let it give a short, labelled version if you want one.
+- **A weekly review.** It reads your own notes from the week and lists open loops, stale items and what moved, and helps turn your logged lessons into "what to change next".
+- **A periodic deep review.** A guided check-in every few months, or when you ask, across your profile, skills and preferences. You re-decide each item. Your assistant only lays out what is there, with dates and lessons, and never changes anything on its own.
+- **A source checker** that flags claims in your draft with no source, and quotes that don't match, without adding facts.
+- **Skill chaining.** Named sequences, such as meeting notes then editing.
+- **An accessibility statement** and a contrast report page.
 
-## Share what works
+## 1.0.0: shared by others
 
-- **Community skills**, kept clearly apart from the core set, with the same short format.
-- **A check for new skills** that tests whether a draft follows the rules before it is shared.
+- **Community skills**, kept clearly apart from the core set, with a check that a draft follows the rules.
 - **Anonymous lessons.** An opt-in way to send back what went wrong, with no personal details.
+- **More languages.** Translated pages and skills, with plain words kept plain.
 
 ## Have an idea?
 
