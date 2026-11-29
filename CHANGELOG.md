@@ -14,6 +14,7 @@ What changed in the skills and the site, newest first.
 ## v2.0.0 (2026-11-29)
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.
+- Changed the website footer to a brand column and three link columns, Guide, Project and Legal (privacy and terms are in Legal); they are the `###` sections of `docs/_site.md`.
 - Added `docs/privacy.md` and `docs/terms.md`, and `mcp/LISTING.md` (how to submit to the official plugin directories, moved to FUTURE.md as a later step).
 - Changed twelve skills to meet rule 6: each now opens with an `## In short` of three to five bullets (new on `learn`, `improve-skill`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`; trimmed on `working-style`, `backup-and-sync`, `notes-practice`). Each bumped one version and reviewed 2026-11-29. A test now fails if any skill loses its In short.
 - Changed `web/build.py` to publish `blocks-skills.zip` and `skills.json` on every build; the `BLOCKS_PUBLISH_PACKS` switch is gone.

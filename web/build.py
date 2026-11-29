@@ -313,7 +313,7 @@ def site_config():
     made = re.search(r"^Made by: \[([^\]]+)\]\(([^)]+)\)", foot, re.M)
     tag = re.search(r"^Tagline: (.*)$", foot, re.M)
     return dict(header=links(sec("Header")), tagline=tag.group(1).strip() if tag else "", made=(made.group(1), made.group(2)) if made else None,
-                pages=links(sec("Pages")), elsewhere=links(sec("Elsewhere")))
+                cols=[(t, links(b)) for t, b in re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", text[text.index("## Footer"):], re.M | re.S)])
 
 
 def site_href(target):
@@ -433,7 +433,7 @@ def page(p, body, heads, docs, skills, seq):
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
-<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for t, h in cfg["elsewhere"])}{docs_made}</div></footer>
+<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items)}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
@@ -900,8 +900,7 @@ def web_page(p, body, docs, skills):
 {theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
 <main id=main>{body}</main>
 <footer class=webfoot><div class=in><div><b>blocks</b><p>{cfg["tagline"]}</p>{made}</div>
-<div class=fl>{fl(cfg["pages"])}</div>
-<div class=fl>{fl(cfg["elsewhere"])}</div></div>{yard_svg()}</footer>
+{"".join(f'<nav class=fc aria-label="{t}"><h2>{t}</h2><div class=fl>{fl(items)}</div></nav>' for t, items in cfg["cols"])}</div>{yard_svg()}</footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
