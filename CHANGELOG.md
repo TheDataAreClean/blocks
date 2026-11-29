@@ -15,6 +15,7 @@ What changed in the skills and the site, newest first.
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.
 - Changed the website footer to a brand column and three link columns, Guide, Project and Legal (privacy and terms are in Legal); they are the `###` sections of `docs/_site.md`.
+- Changed the footer's licence link to read "CC BY", and added an "Or install it" section (plugin, connector, zip) to `docs/start.md`.
 - Changed the docs to write the brand as *blocks* (italics) in running text, with a rule in `DESIGN.md`.
 - Added a "Reusing blocks" section to `docs/terms.md` (what CC BY 4.0 lets people do, how to credit, an example line), an FAQ answer, and a footer link to it in place of the bare licence link.
 - Added `docs/privacy.md` and `docs/terms.md`, and `mcp/LISTING.md` (how to submit to the official plugin directories, moved to FUTURE.md as a later step).

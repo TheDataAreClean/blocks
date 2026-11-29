@@ -17,6 +17,7 @@ What is new in each version of *blocks*, newest first. This page lists changes y
 - A read-only connector for chat apps, at `https://mcp.blocks.thedataareclean.com/mcp`. It can list skills, return one in full and return the setup guide. No sign-in, and it never sees your files or profile.
 - `blocks-skills.zip` and `skills.json`: every skill as one download, and a list with versions and review dates.
 - A page on how to connect each of these: [Connect your tools](/docs/connect/).
+- An "Or install it" section on How to start, with the plugin, connector and download.
 - Privacy and terms pages, under Project in the sidebar.
 - Docs navigation: a breadcrumb on every page, related skills at the end of each skill, a "Skills by job" map, a folding sidebar grouped by topic, and a back-to-top button.
 
