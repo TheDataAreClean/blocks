@@ -65,3 +65,12 @@ ol.steps li:before{content:counter(list-item);position:absolute;left:0;top:0;wid
 .exd .ex-more{display:flex;margin:var(--s2) 0 0}
 }
 .band ol.exlist,ol.exlist{padding-left:0;margin-left:0}
+
+.exr{grid-column:1/-1;display:flex;gap:var(--s3);align-items:flex-start;margin:0;padding:var(--s3) var(--s4);line-height:1.5;border-left:4px solid var(--green);background:var(--bg2)}
+.exr b{flex:none;display:inline-flex;gap:var(--s1);align-items:center;min-width:6.5rem;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase}
+.exr b .ic{width:1.25em;height:1.25em;flex:none}
+.exr-do b{color:var(--green)}
+.exr-no{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--bg))}.exr-no b{color:var(--red)}.exr-no span{font-weight:600}
+.exturn{max-width:820px;margin-top:var(--s7);padding:var(--s5);border:1px solid var(--ui3);border-top:4px solid var(--red)}
+.exturn h2{margin-top:0}.exturn ul{margin:0;padding-left:var(--s5)}.exturn li{margin:var(--s2) 0}
+@media(max-width:640px){.exr{flex-direction:column;gap:var(--s1)}}

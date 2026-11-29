@@ -266,6 +266,10 @@ def examples_widget(h):
     """The examples page as one numbered list: a title, the sentence to say, what it does, and a link to the skill's guide."""
     parts = re.split(r'(?=<h3 id=")', h)
     pre, items = parts[0], parts[1:]
+    tail = ""
+    if items and "<h2" in items[-1]:  # a closing section after the last example
+        items[-1], tail = items[-1].split("<h2", 1)
+        tail = "<h2" + tail
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
     for n, it in enumerate(items, 1):
@@ -277,12 +281,15 @@ def examples_widget(h):
         sm = re.match(r'^&quot;(.*?)&quot;|^"(.*?)"', f.get("you say", ""), re.S)
         say = (sm.group(1) or sm.group(2)) if sm else f.get("you say", "")
         sk = re.sub(r"<[^>]+>", "", f.get("skill", "")).strip()
+        no = f.get("it won" + chr(39) + "t", "")
         c = cols[(n - 1) % len(cols)]
         more = f'<a class=ex-more href="/docs/skills/{sk}.html">Skill guide{icon("arrow_forward")}</a>' if sk else ""
         out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3 id="{hid}">{ttl}</h3>'
                 f'<div class=exq><p id=ex-{n}>&ldquo;{say}&rdquo;</p>{copy_btn("Copy", f"ex-{n}", "ghost")}</div>'
-                f'<p class=exd>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]} {more}</p></div></li>')
-    return pre, f'<ol class=exlist>{out}</ol>'
+                f'<p class="exr exr-do"><b>{icon("check")}It will</b><span>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]}</span></p>'
+                + (f'<p class="exr exr-no"><b>{icon("close")}It won&rsquo;t</b><span>{no[:1].upper() + no[1:]}</span></p>' if no else "")
+                + f'<p class=exd>{more}</p></div></li>')
+    return pre, f'<ol class=exlist>{out}</ol>' + (f'<div class=exturn>{tail}</div>' if tail else "")
 
 
 def load_docs():
