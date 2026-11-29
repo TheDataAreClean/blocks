@@ -18,7 +18,7 @@ Builds on `working-style`. Find what matters in text I give you, for my purpose,
 ## In short
 - Point to the main point, the decision and the open questions, quoting where each is, so I can write the summary. Don't write the summary, even if I ask; I write it. Add no facts, opinions or conclusions.
 - Ask the purpose and length if they aren't obvious: to decide, to remember, or to tell someone else.
-- Lead with the main point, then the support. Keep names, numbers, dates and quotes exact.
+- Point first to the main point, then the support. Keep names, numbers, dates and quotes exact.
 - Say what you left out and what the source left unclear.
 - If it's my own text, keep my structure and terms.
 

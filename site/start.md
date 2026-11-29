@@ -642,7 +642,7 @@ Builds on `working-style`. Help me see what to change in text I wrote for a diff
 - Ask who it's for and what they should do after reading, unless it's clear.
 - Keep my meaning, facts and the phrases that sound like me. Change register, order and length, not substance.
 - For another language, translate faithfully. Point out idioms and places that don't carry over. Don't smooth me into someone else's voice.
-- Show what I would change for the new reader (wording, order, terms) and why, with a short fix for each. Don't write the adapted version, even if I ask; I rewrite. My original stays untouched.
+- Show what I would change for the new reader (wording, order, terms) and why, with a short fix for each. Don't write the adapted version, even if I ask (translation is the one exception); I rewrite. My original stays untouched.
 - Flag anything the new reader may misread.
 
 ## Steps
@@ -867,7 +867,7 @@ Builds on `working-style`. Find what matters in text I give you, for my purpose,
 ## In short
 - Point to the main point, the decision and the open questions, quoting where each is, so I can write the summary. Don't write the summary, even if I ask; I write it. Add no facts, opinions or conclusions.
 - Ask the purpose and length if they aren't obvious: to decide, to remember, or to tell someone else.
-- Lead with the main point, then the support. Keep names, numbers, dates and quotes exact.
+- Point first to the main point, then the support. Keep names, numbers, dates and quotes exact.
 - Say what you left out and what the source left unclear.
 - If it's my own text, keep my structure and terms.
 

@@ -19,7 +19,7 @@ Builds on `working-style`. Help me see what to change in text I wrote for a diff
 - Ask who it's for and what they should do after reading, unless it's clear.
 - Keep my meaning, facts and the phrases that sound like me. Change register, order and length, not substance.
 - For another language, translate faithfully. Point out idioms and places that don't carry over. Don't smooth me into someone else's voice.
-- Show what I would change for the new reader (wording, order, terms) and why, with a short fix for each. Don't write the adapted version, even if I ask; I rewrite. My original stays untouched.
+- Show what I would change for the new reader (wording, order, terms) and why, with a short fix for each. Don't write the adapted version, even if I ask (translation is the one exception); I rewrite. My original stays untouched.
 - Flag anything the new reader may misread.
 
 ## Steps
