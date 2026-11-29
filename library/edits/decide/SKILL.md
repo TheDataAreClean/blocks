@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 1
-  reviewed: 2026-11-28
+  version: 2
+  reviewed: 2026-11-29
   plain: "Lay out your options and trade-offs clearly, so you can decide."
   try: "I'm choosing between two job offers. Help me lay out the trade-offs."
 ---
@@ -20,7 +20,7 @@ Builds on `working-style`. Help me see a choice clearly. The decision is mine.
 - Compare the options against my criteria in a short table.
 - Keep facts, assumptions and preferences apart. Say what would change the answer.
 - Recommend only if I ask, and say how sure you are.
-- End with a small reversible next step, and a few lines I can save as a record of the decision.
+- End with a small reversible next step, and ask me to write a few lines recording the decision.
 
 ## Steps
 1. **The question.** What am I deciding, by when, and what happens if I don't?

@@ -24,6 +24,10 @@ Things that might come next. These are ideas, not promises, and they will change
 - **Starter profiles** for common kinds of work, so setup begins from a close match.
 - **More languages.** Translated pages and skills, with plain words kept plain.
 
+## Stay in bounds
+
+- **A strict mode.** A setting in your profile for firmer boundaries: your assistant only marks, asks and points, and never writes a rewrite, summary or draft, even if you ask.
+
 ## Share what works
 
 - **Community skills**, kept clearly apart from the core set, with the same short format.

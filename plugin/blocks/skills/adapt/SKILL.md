@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 1
-  reviewed: 2026-11-28
-  plain: "Rework your own text for another reader, tone or language, keeping your voice."
-  try: "Rework this update for a non-technical manager. Keep it under 120 words."
+  version: 2
+  reviewed: 2026-11-29
+  plain: "Find what to change for another reader, tone or language, keeping your voice."
+  try: "Show me what to change in this update for a non-technical manager."
 ---
 
 # adapt
@@ -19,7 +19,7 @@ Builds on `working-style`. Rework text I wrote for a different reader, tone, len
 - Ask who it's for and what they should do after reading, unless it's clear.
 - Keep my meaning, facts and the phrases that sound like me. Change register, order and length, not substance.
 - For another language, translate faithfully. Point out idioms and places that don't carry over. Don't smooth me into someone else's voice.
-- Return the adapted text, then a short list of what changed and why. My original stays untouched.
+- Show what I would change for the new reader (wording, order, terms) and why, with a short fix for each. Give a full adapted version only if I ask, and call it yours. My original stays untouched.
 - Flag anything the new reader may misread.
 
 ## Steps

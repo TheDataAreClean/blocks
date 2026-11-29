@@ -5,9 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 3
-  reviewed: 2026-11-28
-  plain: "Improve, proofread, simplify or tidy up a piece of text."
+  version: 4
+  reviewed: 2026-11-29
+  plain: "Mark fixes to a piece of text: improve, proofread, simplify or tidy."
   try: "Proofread this paragraph."
 ---
 
@@ -18,12 +18,12 @@ Builds on `working-style`. Edit the selected text in one of four modes. If no mo
 ## In short
 - Four modes: improve, proofread, simplify, reformat. Pick the closest and say which.
 - Change only the selected text. Keep meaning, links and code. Add nothing new.
-- Return only the edited text. Proofreading changes as little as possible.
+- Mark each change (what, where, why) and I make it. Return the edited text only if I ask you to apply the changes. Proofreading changes as little as possible.
 
 ## Every mode
 - Change only the selected text; with no selection, the whole page.
 - Keep meaning, links and code exactly as they are. Add no new information.
-- Return only the edited text. If nothing needs changing, say so in a line.
+- Mark each change with what, where and why, and let me make it. Return the edited text only if I ask you to apply them. If nothing needs changing, say so in a line.
 
 ## Improve
 Clarity, concision and flow.

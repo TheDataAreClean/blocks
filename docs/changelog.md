@@ -25,6 +25,7 @@ What is new in each version of *blocks*, newest first. This page lists changes y
 
 - The Examples page shows what each example will and won't do, with a short list of requests it turns down. The website shows six examples; the docs list all of them.
 - A clearer website footer, with the guide, project and legal links in three columns.
+- Skills now mark and ask by default: they point out fixes, gaps and questions, and you write the text. A rewrite, summary or draft comes only when you ask for one in so many words.
 - Every skill now opens with a short "In short" list, so the key rules are easy to read and to paste into your own instructions.
 
 ### Fixed

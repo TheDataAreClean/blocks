@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 4
-  reviewed: 2026-11-28
-  plain: "Turn your transcript or rough notes into clear notes, or tidy your own agenda."
-  try: "Turn this transcript into meeting notes."
+  version: 5
+  reviewed: 2026-11-29
+  plain: "Sort your transcript or rough notes into clear notes, or tidy your own agenda."
+  try: "Sort this transcript into meeting notes, using my words."
 ---
 
 # meeting notes
@@ -18,6 +18,7 @@ Builds on `working-style`. Pick the meeting type below, then use it to tighten m
 ## In short
 - Pick the meeting type. Open with the purpose, then use that type's headings only where the meeting covered them.
 - Synthesise, don't transcribe.
+- Sort and group what I wrote into the headings, using my words. Mark what's missing and ask; don't write new sentences.
 - Never invent owners, dates or decisions. Call a decision final only if it clearly was.
 
 ## Writing notes

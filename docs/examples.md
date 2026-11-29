@@ -12,7 +12,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 ### Sort my meeting notes
 
 - **You say:** "Here are my notes from today's call. Sort them into decisions, next steps and owners. Don't add anything I didn't write."
-- **It does:** sorts what you wrote, and flags what's missing.
+- **It does:** sorts what you wrote into groups, using your words, and flags what's missing.
 - **It won't:** add decisions, owners or next steps you didn't write.
 - **Skill:** meeting-notes
 
@@ -26,8 +26,8 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 ### Check my wording
 
 - **You say:** "Mark the typos and punctuation in this message. Don't change my wording."
-- **It does:** marks the fixes. You decide which to keep.
-- **It won't:** change your wording or tone when you ask for a proofread.
+- **It does:** marks each fix, with where and why. You make the ones you want.
+- **It won't:** change your text for you unless you ask it to apply the fixes.
 - **Skill:** edit-text
 
 ### Test my understanding
@@ -46,16 +46,16 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 ### Think an idea through
 
-- **You say:** "I want to make a small birthday zine for a friend who loves maps. Ask me questions until it's clear, then give me five directions."
-- **It does:** asks first, then offers options, from safe to strange. You choose.
+- **You say:** "I want to make a small birthday zine for a friend who loves maps. Ask me questions until it's clear, then give me three directions."
+- **It does:** asks first, then offers three one-line directions, from safe to strange. You choose and make it.
 - **It won't:** pick a direction for you or make the thing itself.
 - **Skill:** artist
 
 ### Cut a long thread down
 
-- **You say:** "Summarise this email thread in five lines for someone who wasn't in it. Say what's still unclear."
-- **It does:** gives the point, the decision and the open question, using only what the thread says.
-- **It won't:** add anything the thread doesn't say.
+- **You say:** "Find the main point, the decision and the open question in this email thread. Quote where each is."
+- **It does:** points to each one in the thread, so you can write the summary yourself.
+- **It won't:** write the summary for you unless you ask for one.
 - **Skill:** summarise
 
 ### Order my plan
@@ -79,11 +79,11 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 - **It won't:** rewrite your proposal for you.
 - **Skill:** feedback
 
-### Rework it for another reader
+### Fit it to another reader
 
-- **You say:** "Rework this update for a non-technical manager. Keep my meaning and tell me what you changed."
-- **It does:** adapts the wording, lists the changes, and flags anything the new reader might misread.
-- **It won't:** change your meaning without telling you.
+- **You say:** "Show me what to change in this update for a non-technical manager. Keep my meaning."
+- **It does:** points to the jargon and the order that would lose them, with a short fix for each. You rewrite.
+- **It won't:** rewrite it for you unless you ask for a version.
 - **Skill:** adapt
 
 ### Check my lesson from the learner's side
@@ -109,9 +109,9 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 ## Things it will turn down
 
-Some requests ask it to do your work for you. It says so, then offers a way to do it yourself.
+Some requests ask it to do your work for you. It says so, then marks, asks or points, and leaves the writing to you. Ask for a version in so many words and it gives a short one, labelled as its own.
 
 - "Write my essay." It asks what you want to say, then helps you order it.
-- "Just give me the answer." It checks what you think first.
+- "Summarise this for me." It points to the main point, the decision and the open question. You write the summary.
+- "Rewrite this for me." It marks what to change and why. You rewrite.
 - "Make the decision for me." It lays out the trade-offs. You choose.
-- "Fill in the gaps." It marks the gaps. You fill them.
