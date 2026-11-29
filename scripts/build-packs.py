@@ -20,7 +20,7 @@ PLUGIN = os.path.join(ROOT, "plugin", "blocks")
 
 def version():
     m = re.search(r"^## \[?v?(\d+\.\d+\.\d+)", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read(), re.M)
-    return m.group(1) if m else "1.0.0"
+    return m.group(1) if m else "0.1.0"
 
 
 def load():

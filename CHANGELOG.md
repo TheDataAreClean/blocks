@@ -11,7 +11,7 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
-## v2.0.0 (2026-11-29)
+## v0.1.3 (2026-11-29)
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.
 - Changed the website footer to a brand column and three link columns, Guide, Project and Legal (privacy and terms are in Legal); they are the `###` sections of `docs/_site.md`.
@@ -26,15 +26,16 @@ What changed in the skills and the site, newest first.
 - Changed `explain` (version 5): when I give my own understanding, it says what I got right and wrong first, which the Examples page promises.
 - Changed the skills to strict by default (`working-style`, `edit-text`, `adapt`, `summarise`, `plan`, `decide`, `meeting-notes`, `artist`, `writer`, `feedback`, `researcher`, `status-update`, `agenda`, `document-formats`, `reading-notes`; each one version up, reviewed 2026-11-29): they mark fixes, gaps and questions, or sort the person's own notes under headings, and the person writes the text. They never write a rewrite, summary, edit or draft, even on request. Translation is the one stated exception, in `adapt`. `writer` has an outline command in place of draft, and the document skills now sort notes under headings instead of writing documents. Updated their `plain` and `try` lines, the README catalogue, the FAQ, the principles page and the matching Examples.
 - Added a "Relaxed mode" idea to `FUTURE.md` and `docs/roadmap.md` (an opt-in setting for a short labelled version on request).
-- Changed the plugin, marketplace and server version to 2.0.0.
+- Changed the release numbers: what was 1.0.0 is now 0.1.0, 1.1.0 is 0.1.1, 1.2.0 is 0.1.2 and the release before this one, 2.0.0, is 0.1.3. Version 1.0.0 is kept for a later release, and the roadmap in `FUTURE.md` is renumbered to match.
+- Changed the plugin, marketplace and server version to 0.1.3.
 
-## v1.2.0 (2026-11-29)
+## v0.1.2 (2026-11-29)
 
-The plugin, the MCP server and the docs navigation (these lines were under Unreleased until the 2.0.0 cut).
+The plugin, the MCP server and the docs navigation (these lines were under Unreleased until the 0.1.3 cut).
 
 - Added an installable plugin (`plugin/blocks/`, with `.claude-plugin/marketplace.json`) and a read-only MCP server (`mcp/`, tools `list_skills`, `get_skill`, `get_setup`), both generated from `library/` by `scripts/build-packs.py`. They never include `profile.md` or `learnings.md`. CI fails if they are out of date.
-- Added tests: `mcp/test.mjs` (19 checks of the MCP server) and `scripts/test-packs.py` (15 checks of the packs, the zip switch and the docs navigation), both run in CI. Tapping no longer leaves the scroll cue or skill-list arrows moved on touch screens. Added `scripts/test-repo.py` (28 repo-wide checks of every skill, doc and built page: names, versions, links and anchors, feeds, sitemap, search, private files). It found and fixed a real bug: the contents links on the Examples page did not scroll to their cards. Rule 6 (the In short section) is still missing or off in 12 skills; a test stops that from growing until the 2.0.0 tidy-up.
-- Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, (published from v2.0.0).
+- Added tests: `mcp/test.mjs` (19 checks of the MCP server) and `scripts/test-packs.py` (15 checks of the packs, the zip switch and the docs navigation), both run in CI. Tapping no longer leaves the scroll cue or skill-list arrows moved on touch screens. Added `scripts/test-repo.py` (28 repo-wide checks of every skill, doc and built page: names, versions, links and anchors, feeds, sitemap, search, private files). It found and fixed a real bug: the contents links on the Examples page did not scroll to their cards. Rule 6 (the In short section) is still missing or off in 12 skills; a test stops that from growing until the 0.1.3 tidy-up.
+- Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, (published from v0.1.3).
 - Added docs navigation: a breadcrumb on every docs page, "Related skills" at the end of each skill page, a "Skills by job" map on the docs overview, guide pages grouped in the sidebar (Start, How it works, Help and reference, Project) with previous/next following the same order, folding skill groups (the group holding the current page starts open), and a back-to-top button.
 - Added `wrangler.jsonc` (site folder as assets, empty `previews` block) so Cloudflare branch preview builds stop failing with a missing `previews` block.
 - Added `FUTURE.md`, a running log of possible features (it may name AI apps, so `scripts/check.sh` skips it like this file).
@@ -44,7 +45,7 @@ The plugin, the MCP server and the docs navigation (these lines were under Unrel
 - Changed the changelog feed to show each release as a bulleted list with links to set up and browse, and added the public-only rule above.
 - Fixed the docs on a phone: the copy box and its button now stack as on the website, and menu links are larger to tap.
 
-## v1.0.0 (2026-11-28)
+## v0.1.0 (2026-11-28)
 
 First public version. Everything before it was built and reworked the same day, so it is written up as one release.
 

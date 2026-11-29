@@ -937,7 +937,7 @@ def clean_links(h):
 
 
 def releases_of(body):
-    """docs/changelog.md: '## 1.0.0 · 2026-11-28' sections, newest first. Returns (intro, [(version, date, markdown)])."""
+    """docs/changelog.md: '## 0.1.0 · 2026-11-28' sections, newest first. Returns (intro, [(version, date, markdown)])."""
     parts = re.split(r"^## (.+)$", body, flags=re.M)
     out = []
     for head, text in zip(parts[1::2], parts[2::2]):

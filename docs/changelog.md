@@ -5,9 +5,9 @@ order: 11
 ---
 # Changelog
 
-What is new in each version of *blocks*, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
+What is new in each version of *blocks*, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 0.1.3: the first for big changes, the second for new things, the third for fixes. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
-## 2.0.0 · 2026-11-29
+## 0.1.3 · 2026-11-29
 
 *blocks* now connects to the tools you already use.
 
@@ -23,6 +23,7 @@ What is new in each version of *blocks*, newest first. This page lists changes y
 
 ### Changed
 
+- Release numbers now start from 0.1.0. What was called 2.0.0 is 0.1.3, and 1.0.0 is kept for the first full release.
 - The Examples page shows what each example will and won't do, with a short list of requests it turns down. The website shows six examples; the docs list all of them.
 - A clearer website footer, with the guide, project and legal links in three columns.
 - Skills are strict by default: they mark fixes, gaps and questions, and you write the text. They never write a rewrite, summary or draft for you, even if you ask.
@@ -33,7 +34,7 @@ What is new in each version of *blocks*, newest first. This page lists changes y
 - On phones, tapping a block no longer leaves white lines between the studs.
 - The contents links on the Examples page now scroll to the right example.
 
-## 1.0.0 · 2026-11-28
+## 0.1.0 · 2026-11-28
 
 First public version.
 

@@ -174,7 +174,7 @@ class Site(unittest.TestCase):
 
     def test_public_changelog_has_a_2_0_0_entry_matching_the_pack_version(self):
         self.assertRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## 2\.0\.0 · ")
-        self.assertEqual(load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"], "2.0.0")
+        self.assertEqual(load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"], "0.1.3")
 
 
 if __name__ == "__main__":

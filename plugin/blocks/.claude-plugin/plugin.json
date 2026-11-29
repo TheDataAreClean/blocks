@@ -1,6 +1,6 @@
 {
   "name": "blocks",
-  "version": "2.0.0",
+  "version": "0.1.3",
   "description": "Short, reusable skills for working with an AI assistant on your own work: editing, notes, documents, research and more.",
   "author": {
     "name": "The Data Are Clean"
