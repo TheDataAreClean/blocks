@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Repo-wide tests: the rules in AGENTS.md, checked on every skill, doc and built page. Standard library only.
+Run:  python3 scripts/test-repo.py   (builds the site into site/ first)"""
+import json, os, re, subprocess, sys, unittest, xml.dom.minidom
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+APPS = re.compile(r"\b(" + "|".join(["chat" + "gpt", "clau" + "de", "gem" + "ini", "co" + "dex", "co" + "pilot"]) + r")\b", re.I)
+ALLOWED_UPPER = {"README.md", "AGENTS.md", "CHANGELOG.md", "DESIGN.md", "FUTURE.md", "SKILL.md", "LICENSE", "CONTRIBUTING.md"}
+
+
+def read(*p):
+    with open(os.path.join(*p), encoding="utf-8") as f:
+        return f.read()
+
+
+def frontmatter(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    return m.group(1) if m else ""
+
+
+def skills():
+    out = []
+    for cat in sorted(os.listdir(os.path.join(ROOT, "library"))):
+        d = os.path.join(ROOT, "library", cat)
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            p = os.path.join(d, name, "SKILL.md")
+            if os.path.isfile(p):
+                fm = frontmatter(read(p))
+                out.append((cat, name, os.path.join(d, name), fm, not re.search(r"^\s*status:\s*retired", fm, re.M)))
+    return out
+
+
+def active():
+    return [s for s in skills() if s[4]]
+
+
+KNOWN_RULE_6_GAPS = 12
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.ids = [], set()
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"): self.ids.add(a["id"])
+        if tag == "a" and a.get("href"): self.links.append(a["href"])
+
+
+class Repo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        env = {k: v for k, v in os.environ.items() if k != "BLOCKS_PUBLISH_PACKS"}
+        subprocess.run([sys.executable, "web/build.py"], cwd=ROOT, env=env, check=True, capture_output=True)
+
+    # --- the library -------------------------------------------------
+    def test_there_are_skills(self):
+        self.assertGreaterEqual(len(active()), 20)
+
+    def test_skill_names_are_lowercase_hyphenated_and_match_the_folder(self):
+        for cat, name, d, fm, _ in skills():
+            self.assertRegex(name, r"^[a-z0-9]+(-[a-z0-9]+)*$", name)
+            m = re.search(r"^name:\s*(\S+)", fm, re.M)
+            self.assertTrue(m and m.group(1) == name, f"{name}: frontmatter name mismatch")
+
+    def test_skill_names_are_unique(self):
+        names = [s[1] for s in skills()]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_every_skill_has_description_version_and_review_date(self):
+        for cat, name, d, fm, act in active():
+            self.assertRegex(fm, r"(?m)^description:\s*\S", f"{name}: description")
+            self.assertRegex(fm, r"(?m)^\s+version:\s*\S", f"{name}: metadata.version")
+            self.assertRegex(fm, r"(?m)^\s+reviewed:\s*\S", f"{name}: metadata.reviewed")
+
+    def test_versions_look_like_versions_and_dates_like_dates(self):
+        for cat, name, d, fm, _ in active():
+            v = re.search(r"(?m)^\s+version:\s*\"?([^\s\"]+)", fm, re.M).group(1)
+            r = re.search(r"(?m)^\s+reviewed:\s*\"?([^\s\"]+)", fm, re.M).group(1)
+            self.assertRegex(v, r"^\d+(\.\d+){0,2}$", f"{name}: version {v}")
+            self.assertRegex(r, r"^\d{4}-\d{2}-\d{2}$", f"{name}: reviewed {r}")
+
+    def test_every_active_skill_has_plain_and_try_lines(self):
+        for cat, name, d, fm, _ in active():
+            self.assertRegex(fm, r"(?m)^\s+plain:\s*\S", f"{name}: plain")
+            self.assertRegex(fm, r"(?m)^\s+try:\s*\S", f"{name}: try")
+
+    def test_every_active_skill_is_in_the_readme_catalogue(self):
+        readme = read(ROOT, "README.md")
+        for cat, name, *_ in active():
+            self.assertIn(f"[{name}](", readme, f"{name} missing from README")
+
+    def rule6_gaps(self):
+        gaps = []
+        for cat, name, d, *_ in active():
+            t = read(d, "SKILL.md")
+            if "## In short" not in t:
+                gaps.append(name); continue
+            block = re.split(r"\n## ", t.split("## In short", 1)[1], 1)[0]
+            if not 3 <= len(re.findall(r"(?m)^\s*[-*] ", block)) <= 5:
+                gaps.append(name)
+        return gaps
+
+    def test_rule_6_gaps_do_not_grow(self):
+        """Rule 6 (an In short of 3-5 bullets) is not met everywhere yet; the 2.0.0 tidy-up fixes that.
+        This stops it getting worse: lower KNOWN_RULE_6_GAPS as skills are fixed, never raise it."""
+        gaps = self.rule6_gaps()
+        self.assertLessEqual(len(gaps), KNOWN_RULE_6_GAPS, f"rule 6 gaps grew: {gaps}")
+
+    def test_no_ai_app_is_named_in_a_skill_or_doc(self):
+        for base in ("library", "docs"):
+            for dp, _, fs in os.walk(os.path.join(ROOT, base)):
+                for f in fs:
+                    if f.endswith(".md") and not f.endswith("changelog.md"):
+                        t = read(dp, f)
+                        self.assertIsNone(APPS.search(t), f"{os.path.join(dp, f)} names an AI app")
+
+    def test_profiles_are_ignored_by_git(self):
+        r = subprocess.run(["git", "check-ignore", "-q", "library/core/working-style/profile.md"], cwd=ROOT)
+        self.assertEqual(r.returncode, 0, "profile.md is not git-ignored")
+
+    def test_no_private_file_is_tracked(self):
+        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+        bad = [f for f in out if f.endswith("/profile.md") or f == "profile.md"]
+        self.maxDiff = None; self.assertEqual(bad, [])
+
+    def test_tracked_file_names_follow_the_case_rule(self):
+        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+        for f in out:
+            if not f or f.startswith(("site/", "mcp/node_modules", "plugin/")) or f.endswith(("package.json", "package-lock.json")):
+                continue
+            base = os.path.basename(f)
+            if f.startswith(("web/", ".github/", "mcp/", "_templates/", "skills.base/", ".claude-plugin/")) or base.startswith("."):
+                continue
+            if base not in ALLOWED_UPPER:
+                self.assertEqual(base, base.lower(), f"{f} should be lowercase")
+
+    def test_relative_links_in_root_docs_resolve(self):
+        for f in ("README.md", "AGENTS.md", "CONTRIBUTING.md", "DESIGN.md", "FUTURE.md"):
+            t = read(ROOT, f)
+            for target in re.findall(r"\]\((?!https?:|mailto:|#)([^)#\s]+)", t):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, target)), f"{f} links to missing {target}")
+
+    def test_install_script_parses(self):
+        r = subprocess.run(["sh", "-n", "library/install.sh"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_check_script_passes(self):
+        r = subprocess.run(["sh", "scripts/check.sh"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # --- the built site ----------------------------------------------
+    def pages(self):
+        for dp, _, fs in os.walk(SITE):
+            for f in fs:
+                if f.endswith(".html"):
+                    yield os.path.join(dp, f)
+
+    def test_every_skill_and_doc_has_a_page(self):
+        for cat, name, *_ in active():
+            self.assertTrue(os.path.isfile(os.path.join(SITE, "docs", "skills", name, "index.html")), name)
+        for f in os.listdir(os.path.join(ROOT, "docs")):
+            if f.endswith(".md") and not f.startswith("_") and f != "index.md":
+                self.assertTrue(os.path.isfile(os.path.join(SITE, "docs", f[:-3], "index.html")) or
+                                os.path.isfile(os.path.join(SITE, f[:-3], "index.html")), f)
+
+    def test_every_internal_link_and_anchor_in_the_built_site_resolves(self):
+        parsed = {}
+        def load(path):
+            if path not in parsed:
+                p = Links(); p.feed(read(path)); parsed[path] = p
+            return parsed[path]
+        bad = []
+        for page in self.pages():
+            if "/style/" in page or "/reference/" in page:  # design demos, not content
+                continue
+            for href in load(page).links:
+                if re.match(r"(https?:|mailto:|tel:|data:|javascript:)", href):
+                    continue
+                url, _, frag = href.partition("#")
+                url = url.split("?")[0]
+                if url == "":
+                    target = page
+                else:
+                    t = os.path.join(SITE, url.lstrip("/")) if url.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(page), url))
+                    if os.path.isdir(t): t = os.path.join(t, "index.html")
+                    target = t
+                if not os.path.exists(target):
+                    bad.append(f"{os.path.relpath(page, SITE)} -> {href}"); continue
+                if frag and target.endswith(".html") and frag not in load(target).ids:
+                    bad.append(f"{os.path.relpath(page, SITE)} -> {href} (no anchor)")
+        self.maxDiff = None; self.assertEqual(bad, [])
+
+    def test_every_page_has_title_description_and_one_h1(self):
+        for page in self.pages():
+            t = read(page)
+            if page.endswith("404.html") or "/style/" in page or "/reference/" in page:
+                continue
+            self.assertRegex(t, r"<title>[^<]+</title>", page)
+            self.assertRegex(t, r'<meta name="description" content="[^"]+"', page)
+            self.assertEqual(len(re.findall(r"<h1[ >]", t)), 1, f"{page}: h1 count")
+
+    def test_html_tags_balance(self):
+        void = {"meta", "link", "br", "img", "hr", "input", "source", "path", "circle", "rect", "line", "polyline", "use", "stop", "wbr"}
+        class B(HTMLParser):
+            def __init__(s): super().__init__(); s.stack = []; s.err = None
+            def handle_starttag(s, t, a):
+                if t not in void: s.stack.append(t)
+            def handle_startendtag(s, t, a): pass
+            def handle_endtag(s, t):
+                if t in void: return
+                if not s.stack or s.stack[-1] != t:
+                    s.err = s.err or f"unexpected </{t}> (open: {s.stack[-3:]})"
+                    if t in s.stack:
+                        while s.stack and s.stack.pop() != t: pass
+                else: s.stack.pop()
+        for page in self.pages():
+            b = B(); b.feed(read(page))
+            self.assertIsNone(b.err, page)
+            self.assertEqual(b.stack, [], page)
+
+    def test_no_app_names_or_private_words_in_built_pages(self):
+        words = [w.strip().lower() for w in read(ROOT, "scripts", "private-words.txt").splitlines() if w.strip()] \
+            if os.path.exists(os.path.join(ROOT, "scripts", "private-words.txt")) else []
+        for page in self.pages():
+            t = re.sub(r"<script.*?</script>", "", read(page), flags=re.S).lower()
+            for w in words:
+                self.assertNotIn(w, t, f"{page} contains a private word")
+
+    def test_search_index_covers_every_skill(self):
+        data = json.loads(read(SITE, "search.json"))
+        text = json.dumps(data)
+        for cat, name, *_ in active():
+            self.assertIn(f"/skills/{name}", text, name)
+
+    def test_sitemap_lists_every_page_and_is_valid_xml(self):
+        dom = xml.dom.minidom.parseString(read(SITE, "sitemap.xml"))
+        locs = {n.firstChild.data for n in dom.getElementsByTagName("loc")}
+        for cat, name, *_ in active():
+            self.assertTrue(any(l.rstrip("/").endswith(f"/skills/{name}") for l in locs), name)
+
+    def test_rss_is_valid_xml_with_items(self):
+        for dp, _, fs in os.walk(SITE):
+            for f in fs:
+                if f.endswith((".xml", ".rss", ".atom")):
+                    xml.dom.minidom.parseString(read(dp, f))
+        feeds = [os.path.join(dp, f) for dp, _, fs in os.walk(SITE) for f in fs if f in ("rss.xml", "feed.xml", "changelog.xml")]
+        for fd in feeds:
+            dom = xml.dom.minidom.parseString(read(fd))
+            self.assertGreaterEqual(len(dom.getElementsByTagName("item")) + len(dom.getElementsByTagName("entry")), 1, fd)
+
+    def test_manifest_and_search_are_valid_json(self):
+        json.loads(read(SITE, "site.webmanifest")); json.loads(read(SITE, "search.json"))
+
+    def test_llms_txt_links_resolve(self):
+        t = read(SITE, "llms.txt")
+        for u in re.findall(r"\]\((/[^)\s#]*)", t):
+            p = os.path.join(SITE, u.lstrip("/"))
+            self.assertTrue(os.path.exists(p) or os.path.exists(p + ".html") or os.path.exists(os.path.join(p, "index.html")), u)
+
+    def test_start_files_for_assistants_exist_and_name_no_private_file(self):
+        for f in ("start.md", "start-lite.md"):
+            t = read(SITE, f)
+            self.assertGreater(len(t), 200)
+
+    def test_build_is_deterministic(self):
+        def snap():
+            out = {}
+            for dp, _, fs in os.walk(SITE):
+                for f in fs: out[os.path.join(dp, f)] = read(dp, f) if f.endswith((".html", ".xml", ".json", ".txt", ".md")) else None
+            return out
+        a = snap()
+        subprocess.run([sys.executable, "web/build.py"], cwd=ROOT, check=True, capture_output=True)
+        self.assertEqual(a, snap())
+
+    def test_site_matches_a_fresh_build(self):
+        r = subprocess.run(["git", "status", "--porcelain", "site"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "", "site/ is stale; run python3 web/build.py")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

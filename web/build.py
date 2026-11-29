@@ -269,17 +269,17 @@ def examples_widget(h):
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
     for n, it in enumerate(items, 1):
-        hm = re.match(r'<h3 id="[^"]+">(.*?)</h3>(.*)', it, re.S)
+        hm = re.match(r'<h3 id="([^"]+)">(.*?)</h3>(.*)', it, re.S)
         if not hm:
             continue
-        ttl, body = hm.groups()
+        hid, ttl, body = hm.groups()
         f = {re.sub(r"[: ]+$", "", a).lower(): b.strip() for a, b in re.findall(r"<li>\s*<strong>([^<]+)</strong>\s*(.*?)</li>", body, re.S)}
         sm = re.match(r'^&quot;(.*?)&quot;|^"(.*?)"', f.get("you say", ""), re.S)
         say = (sm.group(1) or sm.group(2)) if sm else f.get("you say", "")
         sk = re.sub(r"<[^>]+>", "", f.get("skill", "")).strip()
         c = cols[(n - 1) % len(cols)]
         more = f'<a class=ex-more href="/docs/skills/{sk}.html">Skill guide{icon("arrow_forward")}</a>' if sk else ""
-        out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3>{ttl}</h3>'
+        out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3 id="{hid}">{ttl}</h3>'
                 f'<div class=exq><p id=ex-{n}>&ldquo;{say}&rdquo;</p>{copy_btn("Copy", f"ex-{n}", "ghost")}</div>'
                 f'<p class=exd>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]} {more}</p></div></li>')
     return pre, f'<ol class=exlist>{out}</ol>'

@@ -25,3 +25,5 @@ jobs:
         run: node --test mcp/test.mjs
       - name: Test the packs and the docs navigation
         run: python3 scripts/test-packs.py
+      - name: Test the whole repo (skills, docs, built site)
+        run: python3 scripts/test-repo.py
