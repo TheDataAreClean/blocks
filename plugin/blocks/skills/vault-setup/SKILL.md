@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 9
+  version: 10
   reviewed: 2026-11-29
   plain: "Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet."
   try: "Help me organise my recipe notes, in Obsidian or a spreadsheet."
@@ -21,6 +21,9 @@ Builds on `working-style` and `notes-practice`. Propose the layout, names and fi
 - Names are lowercase and unique, because links resolve by file name. One field name means one thing, values come from a fixed list, dates are `YYYY-MM-DD`.
 - Apply my house settings from `profile.md` if there is one. Install plugins with `plugins-and-themes`.
 - Not using Obsidian: keep the habits and translate the names to tabs, columns and a `fields` tab, and say what has no equivalent.
+
+## Questions
+Ask only what is missing: Who is this vault for? What areas of life or work does it hold? What do you already have? Which tool?
 
 ## Layout
 - One vault per owner or audience. Split only when people or lifecycle differ (shared business, read-only archive). Areas of one person's life stay as folders in one vault.
@@ -53,3 +56,6 @@ The habits matter more than the app. Keep the ideas, and translate the names:
 
 ## Done when
 No uppercase names outside the exceptions, no duplicate note names, no broken links, every frontmatter parses, every top-level folder has a README, `fields.md` matches the notes.
+
+## Avoid
+Creating, moving or renaming before I approve, copying habits that don't exist in my tool, a deep folder tree, and field names that mean two things.

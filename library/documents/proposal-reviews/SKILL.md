@@ -5,13 +5,15 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: retired
-  version: 4
-  reviewed: 2026-11-28
+  version: 5
+  reviewed: 2026-11-29
   plain: "Summarise reviews of talk or workshop proposals with a rubric."
   try: "Summarise our review notes for this workshop proposal."
 ---
 
 # proposal review summaries
+
+Retired. It writes a finished public summary, which blocks doesn't do. To work with review notes, use `feedback` (which also covers reviewers' discussions) and `summarise`.
 
 Turn a review discussion of a dialogue or workshop submission into a summary that can be shared publicly while staying faithful to what was said. Use only what the reviewers said and the submission shows. The ratings are the reviewers' calls: propose them and let me confirm or change them.
 

@@ -446,7 +446,7 @@ def page(p, body, heads, docs, skills, seq):
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
-<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items)}{docs_made}</div></footer>
+<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items if t in ("GitHub", "Privacy", "Terms"))}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
@@ -932,6 +932,16 @@ def clean_url(u):
     return "/" + path + "/" + frag
 
 
+def external_links(html):
+    """Links to other sites open in a new tab (and can't reach back to this page)."""
+    def fix(m):
+        tag = m.group(0)
+        if "target=" in tag or m.group(1).startswith(SITE):
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return re.sub(r'<a\b[^>]*?\bhref="(https?://[^"]*)"[^>]*>', fix, html)
+
+
 def clean_links(h):
     return re.sub(r'href="(/[^"]*?\.html(?:#[^"]*)?)"', lambda m: f'href="{clean_url(m.group(1))}"', h)
 
@@ -1134,6 +1144,7 @@ def main():
     def w(p, t):
         if p.endswith(".html"):  # clean URLs: /start/ not /start.html (the 404 page keeps its file name)
             t = clean_links(t)
+            t = external_links(t)
             if not p.endswith("index.html") and p != "404.html":
                 p = p[:-5] + "/index.html"
         full = os.path.join(out, p)

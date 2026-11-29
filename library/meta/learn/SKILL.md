@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 4
+  version: 5
   reviewed: 2026-11-29
   plain: "Remembers what to do differently when you say \"log that\"."
   try: "That was too long. Log that."
@@ -31,3 +31,12 @@ In a chat app with no files, add the line under My lessons in the instructions b
 4. Keep it reusable. "Don't use em dashes in titles" works; "fix the Tuesday memo" doesn't.
 5. If the same lesson is already open, add the new date to that row.
 6. Say in one line what you logged and where.
+
+## Example
+Correction: "That was too long." Logged on `summarise`: date, `open`, "asked for a summary; the output ran to a page", "keep it to what I named; ask the length first".
+
+## Done when
+One row is in the right place, reusable, and I know where it went.
+
+## Avoid
+Editing the skill here, one-off fixes, a row with no instruction, and logging without telling me.

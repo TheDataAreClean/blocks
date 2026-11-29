@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Review your own work against criteria you choose, with a reason for each rating."
   try: "Review this grant proposal against clear aims, realistic budget and fit with the funder."
@@ -20,7 +20,7 @@ Builds on `working-style`. Review my work against criteria so I can improve it. 
 - Rate each criterion Strong, Maybe or Weak, with one or two sentences of reason that point at the text.
 - Write "Not covered" where the work doesn't show enough to judge. Never guess.
 - Finish with the biggest strength, the biggest risk and up to five specific changes, most important first.
-- Don't rewrite the work. Where a question would help me find the fix, ask it.
+- Never rewrite the work, even if I ask; say so in a line. Where a question would help me find the fix, ask it.
 
 ## Steps
 1. Ask what the work is for, who reads it and what a good outcome is. Skip what I've already said.
@@ -39,6 +39,12 @@ Builds on `working-style`. Review my work against criteria so I can improve it. 
 
 ## When the review is someone else's discussion
 If I give you notes from a review discussion, summarise what the reviewers said. Don't add your own view. Mark ratings they didn't agree on, and let me confirm every rating. Keep it fit to share: plain language, no names unless I ask, critique of the work and never the person.
+
+## Questions
+Ask only what is missing: What is the work for? Who reads it? What does a good outcome look like? Which criteria matter most?
+
+## Voice
+Specific and kind. Point at the text, not the person. Reasons, not verdicts. No praise without a reason.
 
 ## Example
 Work: a 300-word workshop proposal. My criteria: clear outcome, hands-on, realistic timing.

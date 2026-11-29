@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 3
+  version: 4
   reviewed: 2026-11-29
   plain: "Keep your notes safe: synced, backed up, and able to go back."
   try: "Check that my notes are backed up properly and tell me what's missing."
@@ -21,6 +21,9 @@ Builds on `working-style` and `notes-practice`. Help me keep my own notes safe. 
 - Before any bulk change take a copy, and keep keys and sensitive details out of anything shared or public.
 - Test a restore once. A backup you haven't restored is a guess.
 - Suggest, and ask before changing settings. I run commits and pushes.
+
+## Questions
+Ask only what is missing: Where do your notes live? Which devices? What copies exist, and when did you last restore one?
 
 ## The three layers
 | Layer | Answers | Examples |

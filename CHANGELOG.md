@@ -11,6 +11,21 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
+## v0.2.1 (2026-11-29)
+
+- Changed the plugin, marketplace and server version to 0.2.1.
+
+- Changed the five roles to one shape (`writer` 13, `analyst` 2, `artist` 11, `researcher` 7, `teacher` 2; reviewed 2026-11-29): each now has the same strict line in its In short (never write the finished work, even if asked), named Commands, Questions and Voice, and an Example and Done when (new on `artist` and `researcher`).
+- Added `profile.example.md` (setup questions) to `analyst`, `artist`, `researcher` and `teacher`, as `writer` has.
+- Changed the `try` line ("Try saying") on all five roles to ask for marks and questions and leave the writing to me (each one version up again: `writer` 14, `analyst` 3, `artist` 12, `researcher` 8, `teacher` 3).
+- Changed the docs footer to the tagline and three links (GitHub, Privacy, Terms); the full link columns stay on the website footer.
+- Changed the website build so every link to another site opens in a new tab (`target="_blank"` with `rel="noopener noreferrer"`), including the footer's Made by link.
+- Changed the documents, edits, notes and meta skills to the roles' standard (each one version up, reviewed 2026-11-29): the strict "never write it, even if I ask" line in `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `decide`, `explain`, `plan` and `feedback`; a Questions section across documents, edits and notes; a Voice section across documents and edits; and the missing Example, Done when and Avoid on `document-formats`, `meeting-notes`, `edit-text`, `explain`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`, `data-and-views`, `learn`, `improve-skill`, `new-skill`, `tidy-docs`, `setup` and `writer`.
+- Changed `new-skill` to ask for my yes before saving and to build in the strict line; `tidy-docs` now waits for my yes before changing any file.
+- Changed the try lines for `explain`, `edit-text`, `data-and-views` and `tidy-docs` to start from my material and leave the writing to me.
+- Retired note on `proposal-reviews`: it points to `feedback` and `summarise`.
+- Fixed `writer`: the paragraph review no longer offers a suggested version, and "draft" wording now says work from my notes.
+
 ## v0.2.0 (2026-11-29)
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.

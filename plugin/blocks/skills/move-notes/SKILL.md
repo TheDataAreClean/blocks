@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 2
-  reviewed: 2026-11-28
+  version: 3
+  reviewed: 2026-11-29
   plain: "Move your own notes from one tool to another, one area at a time, without losing anything."
   try: "Help me plan moving my reading list from Notion into a spreadsheet."
 ---
@@ -21,6 +21,9 @@ Builds on `working-style` and `notes-practice`. Help me move my own notes from o
 - Agree the mapping first: what each kind of thing becomes in the new tool, and what has no equivalent.
 - Keep a record of what moved, what didn't and why.
 - Check counts, links and attachments after each area. Don't leave links pointing back to the old tool.
+
+## Questions
+Ask only what is missing: Which tool am I moving from and to? Which area first? What must not be lost? What has no equivalent in the new tool?
 
 ## Steps
 1. **Inventory.** What's in the old tool: areas, databases, pages, files, links and templates. Roughly how many of each.

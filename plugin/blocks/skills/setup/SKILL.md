@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 13
+  version: 14
   reviewed: 2026-11-29
   plain: "Gets you set up, one question at a time."
   try: "Set me up."
@@ -64,3 +64,6 @@ After step 4, hand over **one block** to paste into the project's instructions, 
 - Never share a profile anywhere outside their own setup.
 - Never invent profile content.
 - Keep each message short. This is a conversation, not a form.
+
+## Done when
+My profile has only answers I gave, nothing marked SAMPLE is left unasked, I saw the result before it was saved or handed over, and nothing is shared outside my own setup.
