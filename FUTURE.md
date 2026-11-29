@@ -10,11 +10,9 @@ How to use it:
 ## Release roadmap
 Every idea below is placed in a release. Dates are not promised, and a bundle can move. The rule: a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until the first full release, 1.0.0.
 
-**0.2.0: first public release, "use it anywhere"**
-- Claude plugin, hosted MCP server, `blocks-skills.zip`, `skills.json`, website page on how to connect, and the skills tidy-up (see "0.2.0 release plan" and "Skills 0.2.0 candidate")
-- Keep the plain-text route working everywhere, as the fallback
-- Per-page "copy as plain text" button
-- ChatGPT listing, if wanted
+**0.2.0 and 0.2.1: shipped**
+- Claude plugin, hosted MCP server, `blocks-skills.zip`, `skills.json`, the "Connect your tools" page, and the strict skills tidy-up. See `CHANGELOG.md`.
+- Still open from this bundle: the ChatGPT listing, and the "copy as plain text" button on each page (see below)
 
 **0.3.0: stay current**
 - Update notice, once, when a skill in use has a new version (builds on `skills.json`)
@@ -53,15 +51,15 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Translated pages and skills
 
 ## Use it without visiting the site
-- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[built, untested, public at 0.2.0]`
-- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[built, untested, public at 0.2.0]`
+- Hosted MCP server (read-only): tools like `list_skills`, `get_skill`, `get_setup`, so any assistant that supports connectors can pull skills directly. Shipped as its own Worker at `mcp.blocks.thedataareclean.com/mcp` `[shipped v0.2.0]`
+- Plugin bundle for Claude: the skills already follow the Agent Skills format, so package `library/` as an installable plugin or skill pack with a manifest. Cheapest route, since it reuses the folder as it is. The package build must exclude every `profile.md`, as `scripts/check.sh` does for commits `[shipped v0.2.0]`
 - Custom GPT or app listing for ChatGPT, pointing at the same MCP server or the plain-text URLs `[building]`
 - Gem or equivalent for Gemini, loaded from `start-lite.md` `[idea]`
 - Editor and agent integrations (for example Cursor or VS Code) that read `library/` from a folder or from `llms.txt` `[idea]`
 - Keep the plain-text route working everywhere: `start.md`, `start-lite.md`, `llms.txt` and per-page `.md` stay the fallback for any assistant `[idea]`
-- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[built, untested, public at 0.2.0]` for Claude (plugin) and any connector-capable app (MCP); a ChatGPT listing is still `[building]`
+- Plugin or connector for Claude, ChatGPT and other assistant apps, so people call a skill by name without copying from the site `[shipped v0.2.0]` for Claude (plugin) and any connector-capable app (MCP); a ChatGPT listing is still `[building]`
 - Command-line helper to fetch the setup, list skills and update them `[idea]`
-- One-file installable bundle in the open Agent Skills format: `blocks-skills.zip`, published only when `BLOCKS_PUBLISH_PACKS=1` `[built, untested, public at 0.2.0]`
+- One-file installable bundle in the open Agent Skills format: `blocks-skills.zip`, `[shipped v0.2.0]`
 
 ## Keep it up to date
 - Update notice, once, when a skill in use has a new version `[idea]`
@@ -92,7 +90,7 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 
 ## Learning loop
 - Learnings digest: one command that shows skills with the most open lessons or overdue reviews `[idea]`
-- `skills.json` (same switch) lists each skill's version and reviewed date `[built, untested, public at 0.2.0]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
+- `skills.json` (same switch) lists each skill's version and reviewed date `[shipped v0.2.0]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
 - Weekly review prompt that turns logged lessons into "what to change next" `[idea]`
 - Periodic deep review: a guided check-in, every few months or when asked, across many things at once: old biases and assumptions in the profile, skills, preferences and the whole setup. The person re-decides each one, so they don't keep over-indexing on a cycle the assistant picked for them. The assistant only lays out what is there, with dates and lessons, and asks; it never changes a profile or skill on its own, and every change stays in the person's own files `[idea]`
 - Skill dependencies: a skill states which others it builds on, so setup pastes only what is needed and stays under the word limit `[idea]`
@@ -111,30 +109,13 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Build checks beyond links: fail on skills over a page, missing `In short` sections, or skills missing from the catalogue `[idea]`
 - `localhost.sh` warns when the served copy is older than `site/` `[idea]`
 
-## 0.2.0 release plan
-The first public entry is 0.2.0, released together with the website page. Nothing below is announced before then. Already built and kept off the site: the plugin (`plugin/blocks/`), the MCP server (`mcp/`, live at `mcp.blocks.thedataareclean.com`), `blocks-skills.zip` and `skills.json` (off unless `BLOCKS_PUBLISH_PACKS=1`).
-- Test the plugin in Claude Code and the server in Claude and ChatGPT `[next]`
-- Finish the skills tidy-up below `[built, awaiting your tests and tag]`
-- Turn on `BLOCKS_PUBLISH_PACKS=1` in the site build `[built, awaiting your tests and tag]`
-- Write the web page: how to connect (plugin, connector URL, zip), with the setup steps per app `[built, awaiting your tests and tag]`
-- Add the public changelog entry for 0.2.0, cut the release, and tag it `[built, awaiting your tests and tag]`
-- (Moved to Directories below.)
-
 ## Directories (later)
-Listing in the official plugin directories, once the plugin and connector have been used in real clients. The steps, checked 2026-11-29, are in `mcp/LISTING.md`.
+Listing in the official plugin directories, once the plugin and connector have been used in real clients. First, test the plugin in Claude Code and the server in Claude and ChatGPT `[next]`. The steps, checked 2026-11-29, are in `mcp/LISTING.md`.
 - Submit the plugin to the Claude plugin directory (`claude.ai/directory/manage`, "Plugin bundle", path `plugin/blocks`); the checklist is already met `[idea]`
 - Submit the connector to the ChatGPT directory: needs OpenAI identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (privacy and terms pages now exist) `[idea]`
 
-## Skills 0.2.0 candidate
-A tidy-up pass over the skills, to do once real lessons show which ones fail in use. Found by reading all 30 skills on 2026-11-28; the rules are in `AGENTS.md`, rule 6.
-- Add the missing `## In short` (three to five bullets, which `setup` pastes) to: `proposal-reviews`, `improve-skill`, `learn`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup` `[idea]`
-- Add the missing `Done when` to: `working-style`, `document-formats`, `meeting-notes`, `proposal-reviews`, `edit-text`, `explain`, `improve-skill`, `learn`, `setup`, `tidy-docs`, `notes-maintenance`, `plugins-and-themes`, `artist`, `researcher`, `writer` `[idea]`
-- Add the missing `Avoid` to: `document-formats`, `meeting-notes`, `proposal-reviews`, `explain`, `improve-skill`, `learn`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`, `writer` `[idea]`
-- Trim `setup` (about 1,100 words) to under a page, moving detail into `examples.md` `[idea]`
-- Trim `working-style` (about 900 words), since its `In short` is pasted into everyone's instructions `[idea]`
-- Cut seven skills over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `move-notes`, `notes-maintenance`, `backup-and-sync`, `feedback` (590) `[idea]`
-- Then turn on the build check for missing sections (see "Build and tooling"), which fails today for 22 skills `[idea]`
-- Gather evidence first: on 2026-11-28 `inbox.md` was empty and the two learnings logs (`working-style`, `writer`) held only a few rows, so nothing yet showed which skills fail in use. Use `learn` for a while, then run `improve-skill` where lessons pile up `[idea]`
-- Release as 0.2.0 together with the plan above, with each edit bumping the skill's `version` and `reviewed` and getting a `CHANGELOG.md` line `[idea]`
-
-## Parked
+## Skills tidy-up (left over)
+What 0.2.0 and 0.2.1 did not finish. Rule 6 in `AGENTS.md` sets a page as the limit; word counts checked 2026-11-29.
+- Trim `setup` (about 1,290 words) and `working-style` (about 960), since the latter's `In short` is pasted into everyone's instructions `[idea]`
+- Cut the skills still over 600 words toward a page: `writer` (910), `meeting-notes` (955), `notes-practice` (835), `notes-maintenance` (835), `move-notes` (640), `backup-and-sync` (650), `feedback` (645) `[idea]`
+- Gather evidence first: use `learn` for a while, then run `improve-skill` where lessons pile up `[idea]`
