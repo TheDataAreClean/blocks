@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+- Fixed a mobile layout break: long inline code (the connector address, install lines) ran off the screen on the changelog, start and other pages; inline `code` now wraps. Checked every built page at 375px wide.
 - Changed the public changelog rules: `docs/changelog.md` no longer lists patch releases (0.2.1 removed; its key items are not announced until the next minor or major entry), `scripts/check-docs.py` and `scripts/test-packs.py` fail if a patch version appears there, and `AGENTS.md` rule 14 and `CONTRIBUTING.md` state both rules.
 - Added `scripts/preflight.sh`, which runs every check in one go (packs, site build, private words, docs consistency, all tests), and `scripts/check-docs.py`, which fails when the docs disagree: skill count, versions across plugin, marketplace, server and changelogs, release dates, roadmap sections against `FUTURE.md`, docs page order and sidebar, share images, install lines and the connector address, and a changed skill with no version bump or changelog line. CI runs it, `.githooks/pre-push` can block a push on it, and `AGENTS.md` rule 13 and `CONTRIBUTING.md` say to run it before every commit, push and pull request.
 - Changed `docs/roadmap.md` to mirror `FUTURE.md` by release (0.3.0 to 1.0.0), without app names, and removed the shipped plugin, connector and bundle ideas.
