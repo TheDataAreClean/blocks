@@ -30,6 +30,8 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 
 13. **Before every commit, push or pull request, run `sh scripts/preflight.sh`** and fix everything it reports. It rebuilds the packs and the site and runs the private-word check, the docs consistency check (`scripts/check-docs.py`) and every test. Never push with it red. When you add a page, skill, release or roadmap item, update every place `scripts/check-docs.py` names, and add a check there for any new fact that must stay in step. Once per clone, run `git config core.hooksPath .githooks` so a push is blocked while preflight fails.
 
+14. **The public changelog (`docs/changelog.md`, the site page and its RSS feed) never lists patch releases** (0.2.1, 0.3.2 and so on). Only minor and major releases appear, and only selected, visitor-facing items from them. Patch detail stays in `CHANGELOG.md`. If a patch has a key change readers should know about, it is folded into the public entry of the next minor or major release, written as a new short line then, never announced under the patch. `scripts/check-docs.py` fails if a patch version shows up in the public changelog.
+
 ## Frontmatter
 ```yaml
 name: edit-text            # matches the folder
