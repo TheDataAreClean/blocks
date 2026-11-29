@@ -105,7 +105,7 @@ class Repo(unittest.TestCase):
         return gaps
 
     def test_rule_6_gaps_do_not_grow(self):
-        """Rule 6 (an In short of 3-5 bullets) is not met everywhere yet; the 0.1.3 tidy-up fixes that.
+        """Rule 6 (an In short of 3-5 bullets) is not met everywhere yet; the 0.2.0 tidy-up fixes that.
         This stops it getting worse: lower KNOWN_RULE_6_GAPS as skills are fixed, never raise it."""
         gaps = self.rule6_gaps()
         self.assertLessEqual(len(gaps), KNOWN_RULE_6_GAPS, f"rule 6 gaps grew: {gaps}")
