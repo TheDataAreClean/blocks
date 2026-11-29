@@ -11,6 +11,11 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
+## Unreleased
+
+- Changed the five roles to one shape (`writer` 13, `analyst` 2, `artist` 11, `researcher` 7, `teacher` 2; reviewed 2026-11-29): each now has the same strict line in its In short (never write the finished work, even if asked), named Commands, Questions and Voice, and an Example and Done when (new on `artist` and `researcher`).
+- Fixed `writer`: the paragraph review no longer offers a suggested version, and "draft" wording now says work from my notes.
+
 ## v0.2.0 (2026-11-29)
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.
