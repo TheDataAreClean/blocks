@@ -330,7 +330,7 @@ GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here la
     ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
     ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
     ("Help and reference", ["faq", "reference", "style"]),
-    ("Project", ["changelog", "roadmap"]),
+    ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
 

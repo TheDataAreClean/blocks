@@ -112,7 +112,12 @@ The first public entry is 2.0.0, released together with the website page. Nothin
 - Turn on `BLOCKS_PUBLISH_PACKS=1` in the site build `[built, awaiting your tests and tag]`
 - Write the web page: how to connect (plugin, connector URL, zip), with the setup steps per app `[built, awaiting your tests and tag]`
 - Add the public 1.0-style changelog entry for 2.0.0, cut the release, and tag it `[built, awaiting your tests and tag]`
-- Submit the ChatGPT listing if wanted: needs privacy, terms and support pages, and a domain token (see `mcp/CHATGPT.md`) `[idea]`
+- (Moved to Directories below.)
+
+## Directories (later)
+Listing in the official plugin directories, once the plugin and connector have been used in real clients. The steps, checked 2026-11-29, are in `mcp/LISTING.md`.
+- Submit the plugin to the Claude plugin directory (`claude.ai/directory/manage`, "Plugin bundle", path `plugin/blocks`); the checklist is already met `[idea]`
+- Submit the connector to the ChatGPT directory: needs OpenAI identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (privacy and terms pages now exist) `[idea]`
 
 ## Skills 2.0.0 candidate
 A tidy-up pass over the skills, to do once real lessons show which ones fail in use. Found by reading all 30 skills on 2026-11-28; the rules are in `AGENTS.md`, rule 6.

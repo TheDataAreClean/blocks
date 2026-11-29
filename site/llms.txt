@@ -17,6 +17,8 @@
 - [Style](https://blocks.thedataareclean.com/docs/style.md): The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
 - [Reference](https://blocks.thedataareclean.com/docs/reference.md): Every element a page on this site can use, and how to write it.
 - [Changelog](https://blocks.thedataareclean.com/docs/changelog.md): What changed in each version of blocks.
+- [Privacy](https://blocks.thedataareclean.com/docs/privacy.md): What blocks collects, which is nothing, and what stays on your own device.
+- [Terms](https://blocks.thedataareclean.com/docs/terms.md): The plain terms for using blocks: free to copy and change, with credit, and no warranty.
 
 ## Skills
 

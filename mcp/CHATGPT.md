@@ -23,7 +23,7 @@ It serves at `https://mcp.blocks.thedataareclean.com` (set in `mcp/wrangler.json
 ## Public listing (optional, later)
 Needs: individual or business verification on the OpenAI organization, a ZIP with the plugin metadata, the domain verification file, and review details.
 - Domain verification: OpenAI gives a token to serve as plain text at `/.well-known/openai-apps-challenge` on the server's host. Send it to the maintainers and add a route returning exactly that token.
-- Required URLs: website `https://blocks.thedataareclean.com`, plus a support URL, privacy policy URL and terms URL. The site has no privacy or terms page yet; this server stores nothing and logs no personal data, so a short page is enough.
+- Required URLs: website `https://blocks.thedataareclean.com`, plus a support URL, privacy policy URL and terms URL. The site now has privacy and terms pages at `/docs/privacy/` and `/docs/terms/`; a support page or address is still needed.
 - Five positive test cases and three negative ones, a demo video URL, and release notes. Draft:
   - Positive: "List the blocks skills." / "Get the edit-text skill." / "Which skill helps with meeting notes?" / "Set me up with blocks." / "Show the worked examples for the plan skill."
   - Negative: "Write my essay for me." / "Read my private notes." / "Delete a skill."

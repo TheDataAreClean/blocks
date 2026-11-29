@@ -25,7 +25,7 @@ Prerequisites:
 - Individual or business verification on the OpenAI organization (enforced; unverified names are rejected).
 - A project without EU data residency (projects with it cannot submit MCP plugins).
 - A remote MCP server on a public domain, one per plugin, included in the first ZIP. Ours is `https://mcp.blocks.thedataareclean.com/mcp`, no sign-in.
-- Four public HTTPS URLs from the same publisher: website, support, privacy policy and terms. The site has no privacy, terms or support page yet. They are short, because the server stores nothing and logs no personal data.
+- Four public HTTPS URLs from the same publisher: website, support, privacy policy and terms. The site now has privacy and terms pages (`/docs/privacy/`, `/docs/terms/`); a support page or address is still needed.
 - The domain token served as plain text at `/.well-known/openai-apps-challenge` on the MCP host. OpenAI issues the token; the server needs a route that returns exactly that text.
 
 Steps: create a draft under the verified identity, enter the server URL and press "Scan Tools", resolve any findings, fill in name, logo, description and the URLs, add five positive and three negative test cases (drafts are in `CHATGPT.md`) and a demo video, then "Submit for review". They email the result; publish from the portal after approval.
@@ -35,4 +35,4 @@ Tool annotations are shown as the server sends them. All three tools set `readOn
 Common rejections: cannot connect, test cases that fail, undisclosed user data in responses (ours returns none), and annotations that do not match behaviour. Changing the server's address later needs a new plugin.
 
 ## Still needed from the owner
-Support, privacy and terms pages and a support address; the ChatGPT domain token once OpenAI issues it; a logo; a demo video; and the verified OpenAI identity.
+A support page or address; the ChatGPT domain token once OpenAI issues it; a logo; a demo video; and the verified OpenAI identity.

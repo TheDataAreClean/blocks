@@ -17,6 +17,7 @@ blocks now connects to the tools you already use.
 - A read-only connector for chat apps, at `https://mcp.blocks.thedataareclean.com/mcp`. It can list skills, return one in full and return the setup guide. No sign-in, and it never sees your files or profile.
 - `blocks-skills.zip` and `skills.json`: every skill as one download, and a list with versions and review dates.
 - A page on how to connect each of these: [Connect your tools](/docs/connect/).
+- Privacy and terms pages, under Project in the sidebar.
 - Docs navigation: a breadcrumb on every page, related skills at the end of each skill, a "Skills by job" map, a folding sidebar grouped by topic, and a back-to-top button.
 
 ### Changed
