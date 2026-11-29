@@ -326,11 +326,27 @@ def site_href(target):
     return f"/{'' if m.group(1) in SITE_PAGES else 'docs/'}{m.group(1)}.html{m.group(2) or ''}"
 
 
+GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
+    ("Start", ["index", "start", "set-up-yourself", "examples"]),
+    ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
+    ("Help and reference", ["faq", "reference", "style"]),
+    ("Project", ["changelog", "roadmap"]),
+]
+
+
+def guide_groups(docs):
+    """[(label, [pages])] for the guide, so the sidebar and the previous/next links share one order."""
+    by = {p["name"]: p for p in docs}
+    groups = [(label, [by[n] for n in names if n in by]) for label, names in GUIDE_GROUPS]
+    rest = [p for p in docs if not any(p["name"] in names for _, names in GUIDE_GROUPS)]
+    return groups + ([("More", rest)] if rest else [])
+
+
 def nav_html(docs, skills, cur):
     def a(href, text):
         c = ' aria-current="page"' if href == cur else ""
         return f'<a href="/{href}"{c}>{E_(text)}</a>'
-    out = "<h2>Guide</h2>" + "".join(a(p["durl"], p["label"]) for p in docs)
+    out = "".join(f"<h2>{label}</h2>" + "".join(a(p["durl"], p["label"]) for p in pages) for label, pages in guide_groups(docs))
     for label in ["Always on"] + [g[0] for g in GROUPS]:
         items = [s for s in skills if group_of(s) == label]
         links = "".join(a(skill_url(s), title(s)) for s in items)
@@ -1113,7 +1129,7 @@ def main():
         open(full, "w", encoding="utf-8").write(t)
 
     order = [s for s in skills if s["cat"] == "core"] + [s for _, _, t in GROUPS for s in skills if t(s) and s["cat"] != "core"]
-    seq = [dict(url=p["durl"], t=p["label"]) for p in docs if p["name"] != "index"] + [dict(url=skill_url(s), t=title(s)) for s in order]
+    seq = [dict(url=p["durl"], t=p["label"]) for _, pages in guide_groups(docs) for p in pages if p["name"] != "index"] + [dict(url=skill_url(s), t=title(s)) for s in order]
     urls = {p["name"] + ".html" for p in docs} | {f"skills/{s['name']}.html" for s in skills}
     index = []
     for p in docs:
