@@ -28,14 +28,11 @@ First public version.
 
 ### Added
 
-- A guided setup that works in any AI chat app, from one link or a short text you can paste.
-- Skills for notes, writing, research, editing, meetings and records, in groups: roles, tasks, templates, notes and behind the scenes.
-- A working style that is always on. It organises, checks and asks first, and leaves the work to you.
-- Lessons: say "log that" and it remembers, then "update my instructions" folds them in.
-- A website with how to start, principles, examples and skills, and full documentation behind it.
-- Plain-text copies of every page, and an `llms.txt` so any assistant can read the setup.
-- This changelog, with its own feed.
-
-### Changed
-
-- The site follows your device's light or dark setting until you choose one.
+- **Guided setup.** Works in any AI chat app, from one link or a short text you can paste.
+- **Skills.** For notes, writing, research, editing, meetings and records, in groups: roles, tasks, templates, notes and behind the scenes.
+- **A working style that is always on.** It organises, checks and asks first, and leaves the work to you.
+- **Lessons.** Say "log that" and it remembers, then "update my instructions" folds them in.
+- **A website.** How to start, principles, examples and skills, with full documentation behind it.
+- **Plain-text copies of every page**, and an `llms.txt` so any assistant can read the setup.
+- **Light and dark.** The site follows your device's setting until you choose one.
+- **A changelog** with its own feed.
