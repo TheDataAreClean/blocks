@@ -10,7 +10,7 @@ if [ -f scripts/private-words.txt ]; then
   hits=$(echo "$files" | grep -v '^scripts/private-words.txt$' | tr '\n' '\0' | xargs -0 grep -IilF -f scripts/private-words.txt 2>/dev/null || true)
   if [ -n "$hits" ]; then echo "Private words found in:"; echo "$hits"; status=1; fi
 fi
-tools=$(echo "$files" | grep -v -e '^CHANGELOG.md$' -e '^FUTURE.md$' -e '^scripts/check.sh$' -e '^scripts/build-packs.py$' -e '^mcp/' -e '^.github/workflows/check.yml$' -e '^plugin/' -e '^.claude-plugin/' -e 'profile.md$' -e '^site/' | tr '\n' '\0' | xargs -0 grep -IilwE 'chatgpt|claude|gemini|codex|copilot' 2>/dev/null || true)
+tools=$(echo "$files" | grep -v -e '^CHANGELOG.md$' -e '^FUTURE.md$' -e '^scripts/check.sh$' -e '^scripts/build-packs.py$' -e '^scripts/test-packs.py$' -e '^mcp/' -e '^.github/workflows/check.yml$' -e '^plugin/' -e '^.claude-plugin/' -e 'profile.md$' -e '^site/' | tr '\n' '\0' | xargs -0 grep -IilwE 'chatgpt|claude|gemini|codex|copilot' 2>/dev/null || true)
 if [ -n "$tools" ]; then echo "AI app names found (DESIGN.md: never name one):"; echo "$tools"; status=1; fi
 [ $status -eq 0 ] && echo "Clean: nothing private, no app names."
 exit $status

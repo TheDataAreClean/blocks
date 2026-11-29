@@ -1,6 +1,6 @@
 // Read-only MCP server for blocks. Stateless Streamable HTTP (JSON responses), no dependencies.
 // Tools: list_skills, get_skill, get_setup. It serves only the public library: no profile.md, no learnings.md.
-import data from "./data.json";
+import data from "./data.json" with { type: "json" };
 
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
