@@ -23,6 +23,7 @@ What changed in the skills and the site, newest first.
 - Changed twelve skills to meet rule 6: each now opens with an `## In short` of three to five bullets (new on `learn`, `improve-skill`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`; trimmed on `working-style`, `backup-and-sync`, `notes-practice`). Each bumped one version and reviewed 2026-11-29. A test now fails if any skill loses its In short.
 - Changed `web/build.py` to publish `blocks-skills.zip` and `skills.json` on every build; the `BLOCKS_PUBLISH_PACKS` switch is gone.
 - Fixed the plugin install lines in the generated plugin README to `/plugin marketplace add TheDataAreClean/blocks` then `/plugin install blocks@blocks`.
+- Changed `explain` (version 5): when I give my own understanding, it says what I got right and wrong first, which the Examples page promises.
 - Changed the plugin, marketplace and server version to 2.0.0.
 
 ## v1.2.0 (2026-11-29)

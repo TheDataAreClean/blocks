@@ -27,14 +27,14 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 - **You say:** "Mark the typos and punctuation in this message. Don't change my wording."
 - **It does:** marks the fixes. You decide which to keep.
-- **It won't:** change your wording or tone.
+- **It won't:** change your wording or tone when you ask for a proofread.
 - **Skill:** edit-text
 
 ### Test my understanding
 
 - **You say:** "I think APR is the yearly cost of borrowing. Am I right? Use a worked number."
 - **It does:** tells you what you got right, and what you didn't.
-- **It won't:** hand you an answer without checking what you think first.
+- **It won't:** ignore your attempt and lecture instead.
 - **Skill:** explain
 
 ### Check a claim

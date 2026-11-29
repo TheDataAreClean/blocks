@@ -760,6 +760,7 @@ Explain the selected word, phrase or concept simply (ELI5). Answer in chat; don'
 ## In short
 - As short and simple as possible. Define any specialised term you must use.
 - Answer in chat; don't edit the page.
+- If I give you my own understanding, say what I got right and what I didn't before adding anything else.
 - Where useful, end with a small check so the understanding is mine.
 
 Break complex ideas into parts. Cite the page when you draw on it.
