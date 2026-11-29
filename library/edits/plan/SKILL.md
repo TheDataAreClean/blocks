@@ -5,9 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 1
-  reviewed: 2026-11-28
-  plain: "Turn your goal and notes into an ordered plan you can commit to."
+  version: 3
+  reviewed: 2026-11-29
+  plain: "Order your goal and notes into a plan you can commit to."
   try: "Here are my notes for moving house in March. Help me order them into a plan."
 ---
 
@@ -18,7 +18,7 @@ Builds on `working-style`. Organise my goal, notes and constraints into a plan. 
 ## In short
 - Start from my goal, my notes and my limits. If I haven't given a goal, ask for it; don't invent one.
 - Keep three things apart: what is decided, what is assumed and what is unknown.
-- Lay out the order and the trade-offs. I choose.
+- Lay out the order and the trade-offs. I choose, and I write the final plan.
 - Make each step startable: a verb, who does it, a rough size, and what it waits on.
 - Name the biggest risk and the first small step. Mark dates I didn't give as TBD.
 

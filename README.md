@@ -43,9 +43,9 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 
 | Skill | What it does |
 |---|---|
-| [artist](library/roles/artist/SKILL.md) | Develop an idea you've started into drafts, concepts and workshops. Opens options before picking one. |
+| [artist](library/roles/artist/SKILL.md) | Develop an idea you've started into directions, concepts and workshops. Opens options before picking one. |
 | [researcher](library/roles/researcher/SKILL.md) | Look into something properly, with sources, and say how sure it is. |
-| [writer](library/roles/writer/SKILL.md) ✎ | Shape your notes into blog posts and essays, and edit them so they still sound like you. |
+| [writer](library/roles/writer/SKILL.md) ✎ | Sort your notes into an outline for a post, and mark edits so it still sounds like you. |
 | [teacher](library/roles/teacher/SKILL.md) | Check your lesson or explanation from the learner's side. |
 | [analyst](library/roles/analyst/SKILL.md) | Read your data honestly: what it shows, what it doesn't, and what to check. |
 
@@ -53,22 +53,22 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 
 | Skill | What it does |
 |---|---|
-| [edit-text](library/edits/edit-text/SKILL.md) | Improve, proofread, simplify or tidy up a piece of text. |
+| [edit-text](library/edits/edit-text/SKILL.md) | Mark fixes to a piece of text: improve, proofread, simplify or tidy. |
 | [explain](library/edits/explain/SKILL.md) | Explain a word or idea simply. |
-| [summarise](library/edits/summarise/SKILL.md) | Cut a long text down to what matters, without adding anything. |
-| [adapt](library/edits/adapt/SKILL.md) | Rework your own text for another reader, tone or language, keeping your voice. |
+| [summarise](library/edits/summarise/SKILL.md) | Find what matters in a long text, so you can write the summary. |
+| [adapt](library/edits/adapt/SKILL.md) | Find what to change for another reader, tone or language, keeping your voice. |
 | [feedback](library/edits/feedback/SKILL.md) | Review your own work against criteria you choose, with a reason for each rating. |
-| [plan](library/edits/plan/SKILL.md) | Turn your goal and notes into an ordered plan you can commit to. |
+| [plan](library/edits/plan/SKILL.md) | Order your goal and notes into a plan you can commit to. |
 | [decide](library/edits/decide/SKILL.md) | Lay out your options and trade-offs clearly, so you can decide. |
 
 **Templates.** Give your own notes a fixed shape.
 
 | Skill | What it does |
 |---|---|
-| [document-formats](library/documents/document-formats/SKILL.md) | Put your notes into the shape of a brief, memo, recommendation, research summary or test case. |
-| [meeting-notes](library/documents/meeting-notes/SKILL.md) | Turn your transcript or rough notes into clear notes, or tidy your own agenda. |
-| [status-update](library/documents/status-update/SKILL.md) | Turn your notes on progress into a short, clear update. |
-| [agenda](library/documents/agenda/SKILL.md) | Turn your goals and topics into a tight meeting agenda. |
+| [document-formats](library/documents/document-formats/SKILL.md) | Sort your notes under the headings of a brief, memo, recommendation, research summary or test case. |
+| [meeting-notes](library/documents/meeting-notes/SKILL.md) | Sort your transcript or rough notes into clear notes, or tidy your own agenda. |
+| [status-update](library/documents/status-update/SKILL.md) | Sort your notes on progress into the headings of a short update. |
+| [agenda](library/documents/agenda/SKILL.md) | Sort your goals and topics into an agenda outline. |
 | [reading-notes](library/documents/reading-notes/SKILL.md) | Organise your highlights and reactions into notes you can find again. |
 
 **Notes.** Keep your notes and records in order. Obsidian is the example; most of these work in any tool.
@@ -119,4 +119,4 @@ Treat it as a starting point. `working-style` takes who you are and what you wan
 When an output misses, say "log that". The lesson goes into the skill's `learnings.md`, or into your chat instructions. After a few lessons, `improve-skill` folds them in. Requests that keep coming back become new skills, written from your own examples. The full loop is in [AGENTS.md](AGENTS.md).
 
 ## Licence
-[CC BY 4.0](LICENSE). Use, adapt and share with credit. © 2026 TheDataAreClean.
+[CC BY 4.0](LICENSE). Use, adapt and share with credit; [how to credit](docs/terms.md#reusing-blocks). © 2026 TheDataAreClean.

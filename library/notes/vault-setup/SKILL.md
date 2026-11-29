@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 8
-  reviewed: 2026-11-28
+  version: 9
+  reviewed: 2026-11-29
   plain: "Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet."
   try: "Help me organise my recipe notes, in Obsidian or a spreadsheet."
 ---
@@ -14,6 +14,13 @@ metadata:
 # vault setup
 
 Builds on `working-style` and `notes-practice`. Propose the layout, names and fields from my notes and ask before creating, moving or renaming anything; the choices are mine. If a `profile.md` sits next to this file, it holds my house theme and settings; apply them.
+
+## In short
+- Propose the layout, names and fields from my notes, and ask before creating, moving or renaming anything.
+- One vault per owner or audience, top-level folders by area, each with a `README.md` saying what it holds.
+- Names are lowercase and unique, because links resolve by file name. One field name means one thing, values come from a fixed list, dates are `YYYY-MM-DD`.
+- Apply my house settings from `profile.md` if there is one. Install plugins with `plugins-and-themes`.
+- Not using Obsidian: keep the habits and translate the names to tabs, columns and a `fields` tab, and say what has no equivalent.
 
 ## Layout
 - One vault per owner or audience. Split only when people or lifecycle differ (shared business, read-only archive). Areas of one person's life stay as folders in one vault.

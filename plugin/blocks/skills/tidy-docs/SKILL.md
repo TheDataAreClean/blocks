@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 1
-  reviewed: 2026-11-28
+  version: 2
+  reviewed: 2026-11-29
   plain: "Trim and reorganise your written documentation so it's shorter and clearer, without losing anything that matters."
   try: "Tidy the docs in this folder. Start with the README."
 ---
@@ -14,6 +14,13 @@ metadata:
 # tidy docs
 
 Builds on `working-style`. Make my documentation shorter and clearer without losing anything that matters or changing what it says. Documentation is things like READMEs, guides, `AGENTS.md`, rules and setup notes. Start with the scope I name; with none, ask which files.
+
+## In short
+- Start with the scope I name. List the files and what you plan to do to each, and wait for my yes on a big change.
+- Keep the originals recoverable: git, version history or a copy.
+- Cut what is said twice, filler, rules the assistant follows anyway, outdated history, and extra examples.
+- Keep rules, steps, decisions, warnings, and my wording. Facts, names, numbers, dates and links stay exact.
+- Check every link and name still resolves, then show what was cut and moved in a few lines and log it in the changelog.
 
 ## Before changing
 1. List the files in scope and say what you plan to do to each. For a big change, wait for my yes.

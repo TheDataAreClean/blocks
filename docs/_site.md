@@ -16,21 +16,27 @@ A link to another page is written as its file name, like `start.md`. `{repo}` st
 Tagline: Use AI to organise your work, not to do it.
 Made by: [TheDataAreClean](https://thedataareclean.com)
 
-### Pages
+### Guide
 
 - [How to start](start.md)
 - [Set it up yourself](set-up-yourself.md)
+- [Connect your tools](connect.md)
 - [Principles](principles.md)
 - [Examples](examples.md)
 - [Skills](skills.md)
 - [FAQ](faq.md)
-- [Future ideas](roadmap.md)
+
+### Project
+
 - [Changelog](changelog.md)
-
-### Elsewhere
-
+- [Future ideas](roadmap.md)
 - [GitHub]({repo})
 - [start.md for assistants](/start.md)
 - [Style](style.md)
 - [Reference](reference.md)
-- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+### Legal
+
+- [Privacy](privacy.md)
+- [Terms](terms.md)
+- [CC BY](terms.md#reusing-blocks)

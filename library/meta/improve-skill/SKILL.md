@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 5
-  reviewed: 2026-11-28
+  version: 6
+  reviewed: 2026-11-29
   plain: "Folds what it learned back in."
   try: "Update my instructions."
 ---
@@ -17,6 +17,14 @@ Turn a skill's open learnings into a better `SKILL.md`. The loop is in `AGENTS.m
 
 In a chat app with no files, do the same on the instructions block: read My lessons, fold each into the rule it changes (or drop it as a one-off), merge duplicates, keep the block short, and give the whole block back for them to paste.
 
+## In short
+- Read the skill, its `learnings.md` and `working-style`, then decide each open lesson: apply, promote to `working-style`, or decline with a reason.
+- Make the smallest edit that covers a lesson. Cut what the model does unprompted and keep `description` accurate.
+- Bump `metadata.version`, set `metadata.reviewed` to today and mark each row `applied (vN)`, `promoted` or `declined`.
+- Show the diff and a one-line summary, and get my yes before saving. Never change a skill on your own.
+- With no files, fold the lessons into the instructions block, drop one-offs and duplicates, and give the whole block back to paste.
+
+## Steps
 1. Read the skill, its `learnings.md` and `working-style`.
 2. Decide each `open` row: **apply** (smallest edit to `SKILL.md` that covers it), **promote** (it fits most skills, so it goes in `working-style`) or **decline** (a one-off, or it conflicts with a stronger rule; say why).
 3. Edit `SKILL.md`. Cut what the model does unprompted, merge overlapping rules, keep `description` accurate.

@@ -262,12 +262,22 @@ def docs_cta():
             f'<span class=go-d>Every skill in detail, how setup works, and the reference for each part.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a>')
 
 
-def examples_widget(h):
+WEB_EXAMPLES = ["meeting-notes", "writer", "explain", "researcher", "decide", "working-style"]  # the six shown on the website; the docs page lists them all
+
+
+def examples_widget(h, only=None):
     """The examples page as one numbered list: a title, the sentence to say, what it does, and a link to the skill's guide."""
     parts = re.split(r'(?=<h3 id=")', h)
     pre, items = parts[0], parts[1:]
+    tail = ""
+    if items and "<h2" in items[-1]:  # a closing section after the last example
+        items[-1], tail = items[-1].split("<h2", 1)
+        tail = "<h2" + tail
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
+    if only:
+        skill_of = lambda it: (re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it) or [0, ""])[1]
+        items = [it for it in items if skill_of(it) in only]
     for n, it in enumerate(items, 1):
         hm = re.match(r'<h3 id="([^"]+)">(.*?)</h3>(.*)', it, re.S)
         if not hm:
@@ -277,12 +287,15 @@ def examples_widget(h):
         sm = re.match(r'^&quot;(.*?)&quot;|^"(.*?)"', f.get("you say", ""), re.S)
         say = (sm.group(1) or sm.group(2)) if sm else f.get("you say", "")
         sk = re.sub(r"<[^>]+>", "", f.get("skill", "")).strip()
+        no = f.get("it won" + chr(39) + "t", "")
         c = cols[(n - 1) % len(cols)]
         more = f'<a class=ex-more href="/docs/skills/{sk}.html">Skill guide{icon("arrow_forward")}</a>' if sk else ""
         out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3 id="{hid}">{ttl}</h3>'
                 f'<div class=exq><p id=ex-{n}>&ldquo;{say}&rdquo;</p>{copy_btn("Copy", f"ex-{n}", "ghost")}</div>'
-                f'<p class=exd>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]} {more}</p></div></li>')
-    return pre, f'<ol class=exlist>{out}</ol>'
+                f'<p class="exr exr-do"><b>{icon("check")}It will</b><span>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]}</span></p>'
+                + (f'<p class="exr exr-no"><b>{icon("close")}It won&rsquo;t</b><span>{no[:1].upper() + no[1:]}</span></p>' if no else "")
+                + f'<p class=exd>{more}</p></div></li>')
+    return pre, f'<ol class=exlist>{out}</ol>' + (f'<div class=exturn>{tail}</div>' if tail else "")
 
 
 def load_docs():
@@ -313,7 +326,7 @@ def site_config():
     made = re.search(r"^Made by: \[([^\]]+)\]\(([^)]+)\)", foot, re.M)
     tag = re.search(r"^Tagline: (.*)$", foot, re.M)
     return dict(header=links(sec("Header")), tagline=tag.group(1).strip() if tag else "", made=(made.group(1), made.group(2)) if made else None,
-                pages=links(sec("Pages")), elsewhere=links(sec("Elsewhere")))
+                cols=[(t, links(b)) for t, b in re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", text[text.index("## Footer"):], re.M | re.S)])
 
 
 def site_href(target):
@@ -327,10 +340,10 @@ def site_href(target):
 
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
-    ("Start", ["index", "start", "set-up-yourself", "examples"]),
+    ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
     ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
     ("Help and reference", ["faq", "reference", "style"]),
-    ("Project", ["changelog", "roadmap"]),
+    ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
 
@@ -433,7 +446,7 @@ def page(p, body, heads, docs, skills, seq):
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
-<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for t, h in cfg["elsewhere"])}{docs_made}</div></footer>
+<footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items)}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
@@ -900,8 +913,7 @@ def web_page(p, body, docs, skills):
 {theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
 <main id=main>{body}</main>
 <footer class=webfoot><div class=in><div><b>blocks</b><p>{cfg["tagline"]}</p>{made}</div>
-<div class=fl>{fl(cfg["pages"])}</div>
-<div class=fl>{fl(cfg["elsewhere"])}</div></div>{yard_svg()}</footer>
+{"".join(f'<nav class=fc aria-label="{t}"><h2>{t}</h2><div class=fl>{fl(items)}</div></nav>' for t, items in cfg["cols"])}</div>{yard_svg()}</footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
 
@@ -925,7 +937,7 @@ def clean_links(h):
 
 
 def releases_of(body):
-    """docs/changelog.md: '## 1.0.0 · 2026-11-28' sections, newest first. Returns (intro, [(version, date, markdown)])."""
+    """docs/changelog.md: '## 0.1.0 · 2026-11-28' sections, newest first. Returns (intro, [(version, date, markdown)])."""
     parts = re.split(r"^## (.+)$", body, flags=re.M)
     out = []
     for head, text in zip(parts[1::2], parts[2::2]):
@@ -1151,8 +1163,10 @@ def main():
         elif p["name"] == "examples":
             pre, widget = examples_widget(hd)
             hd = pre + widget
-            pre, widget = examples_widget(h)
-            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}</div></section>'
+            pre, widget = examples_widget(h, WEB_EXAMPLES)
+            more = (f'<p class=exmore><a class="go go-docs" href="/docs/examples.html"><span class=go-n>Docs</span><b>More examples</b>'
+                    f'<span class=go-d>All {len(re.findall("<h3 id=", hd))} examples, with the skill behind each one.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a></p>')
+            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}{more}</div></section>'
         else:
             body = None
         w(p["durl"], page(dp, hd, heads, docs, skills, seq))
@@ -1189,9 +1203,9 @@ def main():
     w("llms.txt", f"# blocks\n\n> Plain-text instructions that make any AI assistant work the way its user does, for the user's own work. To set someone up, read {SITE}/start.md and follow it.\n\n## Pages\n\n"
       + "\n".join(f"- [{p['label']}]({SITE}/docs/{p['name']}.md): {p['desc']}" for p in docs if p["name"] != "start")
       + "\n\n## Skills\n\n" + "\n".join(f"- [{s['name']}]({SITE}/docs/skills/{s['name']}.md): {s['desc']}" for s in skills) + "\n")
-    # Downloads for assistants and tools (not published unless BLOCKS_PUBLISH_PACKS=1), from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
+    # Downloads for assistants and tools, from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
     pack = os.path.join(ROOT, "plugin", "blocks", "skills")
-    if os.path.isdir(pack) and os.environ.get("BLOCKS_PUBLISH_PACKS") == "1":  # off until the plugin and server are tested
+    if os.path.isdir(pack):
         import zipfile
         os.makedirs(out, exist_ok=True)
         with zipfile.ZipFile(os.path.join(out, "blocks-skills.zip"), "w", zipfile.ZIP_DEFLATED) as z:  # fixed timestamps: same bytes every build

@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 6
-  reviewed: 2026-11-28
+  version: 7
+  reviewed: 2026-11-29
   plain: "Keep your records as notes or rows, with tables and dashboards. Obsidian, or adapt it to a sheet."
   try: "Make a table of my expenses by month."
 ---
@@ -14,6 +14,13 @@ metadata:
 # data and views
 
 Builds on `working-style` and `notes-practice`. Model what my records already are. Propose the fields and views, and ask before creating or changing them; I decide what to track.
+
+## In short
+- One note or row per record, one folder or tab per record type, and the fields are the data.
+- Keep raw values and work out totals by formula, never by hand.
+- Propose the fields and views and ask before creating or changing them. I decide what to track.
+- Use Bases tables first, dashboards only when tables aren't enough. In a spreadsheet, use tabs, lookups, filter views and charts instead.
+- Done when every column has a display name, numbers match a hand check, and each view answers one question.
 
 ## Modelling
 - One note per record (a transaction, a task, an expense line). Its frontmatter is the data; the body is free notes.

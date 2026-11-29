@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 1
-  reviewed: 2026-11-28
+  version: 2
+  reviewed: 2026-11-29
   plain: "Organise your highlights and reactions into notes you can find again."
-  try: "Here are my highlights from this chapter. Help me turn them into notes."
+  try: "Here are my highlights from this chapter. Help me sort them into notes."
 ---
 
 # reading notes

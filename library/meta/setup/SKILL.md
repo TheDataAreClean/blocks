@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 12
-  reviewed: 2026-11-28
+  version: 13
+  reviewed: 2026-11-29
   plain: "Gets you set up, one question at a time."
   try: "Set me up."
 ---
@@ -16,6 +16,13 @@ metadata:
 A guided first run that ends with a personal system: written instructions that make the assistant work the way this person does, while they keep the thinking. The system helps with their own work: it starts from their ideas and material, and never replaces their judgement. Say this plainly in the welcome. About ten minutes. Ask one question at a time, give an example with each, accept "skip", and let them stop and say "continue setup" later.
 
 Talk in plain words. Don't mention files, folders, repos, YAML or "skills" unless they do: say "your setup", "your profile" and "your instructions".
+
+## In short
+- Ask one question at a time, with an example each, in plain words. Accept "skip", and let me stop and say "continue setup" later.
+- Never invent profile content, and never save a sample answer as mine. Scan for SAMPLE or (sample) before handing anything over.
+- Pick the mode first: chat mode if you can't save files, files mode if you can.
+- Chat mode ends with one block to paste into the project's instructions, under about 800 words, with the loop at the end.
+- Files mode saves each profile as `profile.md` beside its skill, and asks before overwriting. Never share a profile outside my own setup.
 
 ## Pick the mode
 - **Chat mode:** you can't save files (an AI chat app, often on a phone). Most people.

@@ -9,7 +9,7 @@
       "name": "blocks",
       "source": "./plugin/blocks",
       "description": "Short, reusable skills for working with an AI assistant on your own work: editing, notes, documents, research and more.",
-      "version": "1.0.0"
+      "version": "0.2.0"
     }
   ]
 }

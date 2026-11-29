@@ -5,9 +5,24 @@ order: 11
 ---
 # Changelog
 
-What is new in each version of blocks, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
+What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
-## 1.0.0 · 2026-11-28
+## 0.2.0 · 2026-11-29
+
+*blocks* now keeps the work strictly yours, and installs where you already work.
+
+### Added
+
+- **Strict by default.** Skills mark fixes, gaps and questions, and you write the text. They never write a rewrite, summary or draft for you, even if you ask.
+- **A plugin** for assistants that read the open Agent Skills format. Install `blocks` and every skill is available by name.
+- **A read-only connector** for chat apps, at `https://mcp.blocks.thedataareclean.com/mcp`. No sign-in, and it never sees your files or profile.
+- **A download:** `blocks-skills.zip` holds every skill, and `skills.json` lists them with versions and review dates.
+- **A page on connecting your tools**, and install options on How to start.
+- **Clearer examples.** Each one says what it will and won't do, with a list of requests it turns down.
+- **Privacy and terms pages**, with a plain explanation of what the CC BY licence lets you do.
+- **Easier docs navigation:** breadcrumbs, related skills, and a map of skills by job.
+
+## 0.1.0 · 2026-11-28
 
 First public version.
 

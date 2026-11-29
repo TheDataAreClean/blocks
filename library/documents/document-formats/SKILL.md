@@ -1,23 +1,23 @@
 ---
 name: document-formats
-description: "Use when putting my own notes into the shape of a brief, memo, recommendation, research summary or QA test case. Gives the section structure for each."
+description: "Use when sorting my own notes under the headings of a brief, memo, recommendation, research summary or QA test case. Gives the section structure for each."
 license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 4
-  reviewed: 2026-11-28
-  plain: "Put your notes into the shape of a brief, memo, recommendation, research summary or test case."
-  try: "Put these notes into a one-page brief for our new menu launch."
+  version: 5
+  reviewed: 2026-11-29
+  plain: "Sort your notes under the headings of a brief, memo, recommendation, research summary or test case."
+  try: "Sort these notes under the headings of a one-page brief for our new menu launch."
 ---
 
 # document formats
 
-Builds on `working-style`. Pick the template that fits and follow it. Fill it from my notes and decisions. Where I haven't said something a section needs, list it as an open question instead of making it up.
+Builds on `working-style`. Pick the template that fits and follow it. Slot my notes and decisions under its headings, in my words. I write the sentences. Where I haven't said something a section needs, list it as an open question instead of making it up.
 
 ## In short
 - Pick the template (brief, memo, recommendation, research summary or test case) and use its sections in order.
-- Fill it from my notes. List what's missing as open questions.
+- Slot my notes under its headings, in my words. List what's missing as open questions. I write the document.
 - Skip a section with nothing real to say. About a page.
 
 ## Templates

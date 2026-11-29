@@ -55,7 +55,7 @@ Which markdown works, and how to write every part, is on the Reference page (`do
 
 ## The header and footer
 
-`docs/_site.md` holds the header links, the footer tagline, the "Made by" link and the two footer columns. Edit it like any markdown file. A link to a page is its file name, like `start.md`.
+`docs/_site.md` holds the header links, the footer tagline, the "Made by" link and the footer link columns (each `###` heading under Footer is one column). Edit it like any markdown file. A link to a page is its file name, like `start.md`.
 
 ## Skills
 

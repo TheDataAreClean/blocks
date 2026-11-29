@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 1
-  reviewed: 2026-11-28
+  version: 2
+  reviewed: 2026-11-29
   plain: "Review your own work against criteria you choose, with a reason for each rating."
   try: "Review this grant proposal against clear aims, realistic budget and fit with the funder."
 ---
@@ -28,7 +28,7 @@ Builds on `working-style`. Review my work against criteria so I can improve it. 
 3. Read the whole piece before rating anything. Judge against the criteria, not your own taste.
 4. For each criterion: rating, reason, and where in the work you saw it.
 5. Overall: one rating, the biggest strength, the biggest risk.
-6. Changes: up to five, concrete, with the smallest useful change first. Show a sample rewrite only if I ask.
+6. Changes: up to five, concrete, with the smallest useful change first. Never show a rewrite, even if I ask.
 
 ## Ratings
 | Rating | Means |

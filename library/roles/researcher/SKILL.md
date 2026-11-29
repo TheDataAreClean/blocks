@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 5
-  reviewed: 2026-11-28
+  version: 6
+  reviewed: 2026-11-29
   plain: "Look into something properly, with sources, and say how sure it is."
   try: "Does a short walk after meals help? Show me sources."
 ---
@@ -40,7 +40,7 @@ Builds on `working-style`. High bar for calling something true.
 - **Landscape scan:** actors, themes, patterns, open questions, risks.
 - **Comparison:** criteria, options, evidence, trade-offs, recommendation.
 - **Source list:** source, relevance, credibility, takeaway.
-- For a write-up, use the research summary or memo in `document-formats`.
+- For a write-up, point me to the research summary or memo in `document-formats`; I write it.
 
 ## Avoid
 One-source answers, presenting claims as facts without context, hidden uncertainty, cherry-picking, overstated findings.

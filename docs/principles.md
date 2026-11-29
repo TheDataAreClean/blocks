@@ -15,13 +15,14 @@ The rules it follows, so your work stays yours.
 
 ## What it does
 
-- Asks what you have before it makes anything.
+- Asks what you have, then marks, asks and points. You write the text.
 - Offers options and questions weak framing.
 - Says when it's unsure, or when it's guessing.
 - Remembers corrections when you say "log that".
 
 ## What it won't do
 
+- Write, rewrite or summarise your work for you, even if you ask. It marks, asks and points, and you write.
 - Write a finished piece from scratch.
 - Present invented facts, quotes or sources as real.
 - Decide for you or replace your judgement.

@@ -4,6 +4,7 @@ The rulebook for the site and every word in this repo. If something isn't here, 
 
 ## Positioning
 - **Name:** blocks, at blocks.thedataareclean.com. The repo is still `skills`; each block is a skill, and you build your own set from them.
+- **Writing the name:** in running text of the docs, write the brand in italics and lowercase, *blocks*. Leave it plain in headings, titles, code, links and addresses, and where it is an ordinary noun (a block is a skill).
 - **What it is:** a small toolkit for working with AI. The instructions I use, shared in case they help others.
 - **For:** non-technical people who want an assistant that's easier to talk to, and technical people who want a simple system to build on.
 - **Stance:** honest and modest. It's a tool set I find useful, not a solution to anyone's problems. You keep doing the thinking.
@@ -30,7 +31,7 @@ Quiet, sharp, legible, and simple enough not to intimidate. It reads like online
 | Spacing | One scale for every margin, padding and gap: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8` in `tokens.css`). Nothing else. |
 | Type | Geist for text, Geist Mono for prompts and code, self-hosted in `web/assets/fonts/` (SIL Open Font License, `ofl.txt`). Body 17px, line height 1.65, up to 68 characters a line. Weights 400, 600, 700. |
 | Layout | Top bar (menu, brand, search, theme), left sidebar (Guide, then skills by group), content, "On this page" contents on wide screens. On a phone the sidebar is a full-screen menu. Previous and next links at the foot of each page. |
-| Components | Button, card, try-saying box, prompt with copy, details, table, pager, search. Add a new one here before using it. |
+| Components | Button, card, try-saying box, prompt with copy, details, table, pager, search, and on the Examples page: the **will / won't rows** (two lines under each prompt: "It will" with a green tick and a grey edge, "It won't" with a red cross and a red edge; quiet small-caps labels, never colour alone), the **turn-down box** (a bordered list of requests it refuses), and the **More examples card**. Add a new one here before using it. |
 | Motion | Only in the skin (above) and the menu sliding in. |
 | Accessibility | Skip link, visible focus outline in the accent, tap targets at least 44px, theme follows the system until toggled, pages read without JavaScript (search and the menu need it). |
 

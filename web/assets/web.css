@@ -44,7 +44,7 @@ body.web .web-top>.in{height:auto;min-height:72px;flex-wrap:wrap;max-width:var(-
 .plate{position:relative;height:8px;background:var(--ui);margin-bottom:var(--s4)}
 .plate:before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:linear-gradient(90deg,transparent 0 3px,var(--ui3) 3px 13px,transparent 13px 16px) 0 0/16px 100% space}
 .webfoot .in{padding-top:var(--s7);padding-bottom:var(--s5)}
-.webfoot .in{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s6)}
+.webfoot .in{display:grid;grid-template-columns:1fr repeat(3,max-content);gap:var(--s8)}.webfoot .fc h2{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--tx2);letter-spacing:0;text-transform:none}
 .webfoot p{margin:var(--s1) 0 0;color:var(--tx2);font-size:var(--fs-sm)}.webfoot .fl{display:flex;flex-direction:column;gap:var(--s2)}.webfoot a{color:var(--tx);font-size:var(--fs-sm)}
 @media(max-width:800px){
 body.web .web-top>.in{padding:var(--s2) var(--s4)}.webnav{order:3;width:100%;margin-left:0;overflow-x:auto;gap:var(--s3)}.webnav a{white-space:nowrap;font-size:var(--fs-sm)}
@@ -110,7 +110,7 @@ ul.bricks3 li:nth-child(1){--c:var(--green);--on:var(--on-green)}ul.bricks3 li:n
 .hero:has(.hero-art) h1{font-size:var(--fs-3xl);white-space:nowrap}
 
 /* phone: footer keeps its top room, its two link lists sit side by side, and the landing art sits closer to the buttons */
-@media(max-width:860px){.web .webfoot .in{padding:var(--s7) var(--s4) var(--s5);grid-template-columns:1fr 1fr}.webfoot .in>div:first-child{grid-column:1/-1}.hero:has(.hero-art)>.in{gap:var(--s5)}.hero:has(.hero-art) .hero-art{margin-top:0}}
+@media(max-width:860px){.web .webfoot .in{padding:var(--s7) var(--s4) var(--s5);grid-template-columns:repeat(3,1fr)}.webfoot .in>div:first-child{grid-column:1/-1}.hero:has(.hero-art)>.in{gap:var(--s5)}.hero:has(.hero-art) .hero-art{margin-top:0}}
 .hero::before{display:none}
 
 /* where to go: plain cards, with one small numbered brick each. Simple, and only the brick has the Lego look. */
@@ -225,3 +225,6 @@ ul.limits{grid-template-columns:repeat(6,minmax(0,1fr))}ul.limits li{grid-column
 
 /* skills page: filter chips sit above the groups */
 .skpick .chips{max-width:820px}
+@media(max-width:560px){.web .webfoot .in{grid-template-columns:1fr 1fr}}
+ul.facts li code{background:rgb(0 0 0/.2);color:inherit;padding:0 var(--s1);border:0;overflow-wrap:anywhere;word-break:break-word;font-size:.85em}
+ul.facts li a code{background:transparent;text-decoration:underline}

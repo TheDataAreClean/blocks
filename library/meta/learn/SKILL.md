@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 3
-  reviewed: 2026-11-28
+  version: 4
+  reviewed: 2026-11-29
   plain: "Remembers what to do differently when you say \"log that\"."
   try: "That was too long. Log that."
 ---
@@ -17,6 +17,14 @@ Capture one lesson so a skill gets better next time. Don't edit the skill here; 
 
 In a chat app with no files, add the line under My lessons in the instructions block, name the skill it belongs to, and show it. The steps below are for files.
 
+## In short
+- Capture one lesson so a skill gets better next time. Don't edit the skill here; that's `improve-skill`.
+- Name the skill it belongs to. If none fits, add a row to `inbox.md` instead.
+- Add a row at the top of that skill's `learnings.md`: date, `open`, what happened (quote the correction), and what should change as an instruction.
+- Keep it reusable. "Don't use em dashes in titles" works; "fix the Tuesday memo" doesn't. If the lesson is already open, add the new date to its row.
+- With no files, add the line under My lessons in the instructions block and show it. Say in one line what you logged and where.
+
+## Steps
 1. Name the skill the lesson belongs to. If none fits, add a row to `inbox.md` instead.
 2. Open that skill's `learnings.md`, or create it from `_templates/skill/learnings.md`.
 3. Add a row at the top: today's date, `open`, what happened (the task, what the output did, what was wanted; quote the correction), and what should change, written as an instruction.

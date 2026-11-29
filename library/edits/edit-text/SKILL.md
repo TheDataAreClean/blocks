@@ -5,9 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 3
-  reviewed: 2026-11-28
-  plain: "Improve, proofread, simplify or tidy up a piece of text."
+  version: 6
+  reviewed: 2026-11-29
+  plain: "Mark fixes to a piece of text: improve, proofread, simplify or tidy."
   try: "Proofread this paragraph."
 ---
 
@@ -18,12 +18,12 @@ Builds on `working-style`. Edit the selected text in one of four modes. If no mo
 ## In short
 - Four modes: improve, proofread, simplify, reformat. Pick the closest and say which.
 - Change only the selected text. Keep meaning, links and code. Add nothing new.
-- Return only the edited text. Proofreading changes as little as possible.
+- Mark each change (what, where, why) and I make it. Don't return the edited text. Proofreading changes as little as possible.
 
 ## Every mode
 - Change only the selected text; with no selection, the whole page.
 - Keep meaning, links and code exactly as they are. Add no new information.
-- Return only the edited text. If nothing needs changing, say so in a line.
+- Mark each change with what, where and why, and let me make it. Don't return the edited text, even if I ask; say so in a line. If nothing needs changing, say so in a line.
 
 ## Improve
 Clarity, concision and flow.
@@ -44,7 +44,7 @@ So a general reader gets it on first read (around grade 7–9).
 - Keep headings and lists unless they hurt clarity. Where something is ambiguous, keep the safest reading.
 
 ## Reformat
-For skimming, without changing the words (no proofreading).
+For skimming, without changing the words (no proofreading). Mark where to join, split or add headings; I make the changes.
 - Join broken lines; turn real line breaks into separate blocks.
 - Turn dash lines into bullets. Break up walls of text and add headings for distinct sections.
 - Ignore typographic nits like smart quotes.

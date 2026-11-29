@@ -5,7 +5,7 @@ order: 9
 ---
 # Future ideas
 
-Things that might come next. These are ideas, not promises, and they will change as people use blocks.
+Things that might come next. These are ideas, not promises, and they will change as people use *blocks*.
 
 ## Use it without visiting the site
 
@@ -23,6 +23,10 @@ Things that might come next. These are ideas, not promises, and they will change
 - **A shorter setup for phones.** Three questions, then one paste.
 - **Starter profiles** for common kinds of work, so setup begins from a close match.
 - **More languages.** Translated pages and skills, with plain words kept plain.
+
+## Stay in bounds
+
+- **A relaxed mode.** Skills are strict by default: your assistant marks, asks and points, and never writes a rewrite, summary or draft for you. An opt-in setting in your profile could let it give a short, labelled version if you want one.
 
 ## Share what works
 

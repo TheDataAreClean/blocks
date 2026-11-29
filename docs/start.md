@@ -21,6 +21,16 @@ If it can't open the link, copy the short setup text and send that instead. It c
 
 {{copyall}}
 
+## Or install it
+
+The steps above need nothing installed. If your assistant can add a plugin or a connector, you can have the skills available that way instead, and still say "set me up" to build your profile.
+
+- **A plugin.** For an assistant that reads the open Agent Skills format. Run `/plugin marketplace add TheDataAreClean/blocks`, then `/plugin install blocks@blocks`.
+- **A connector.** For a chat app that supports them. Add `https://mcp.blocks.thedataareclean.com/mcp` as a custom connector, with no sign-in.
+- **A download.** [`blocks-skills.zip`](/blocks-skills.zip) holds every skill in one file.
+
+Details, and what each one can and can't see, are on [Connect your tools](connect.md).
+
 ## Words to remember
 
 | Say | It does |
