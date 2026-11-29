@@ -44,7 +44,7 @@ body.web .web-top>.in{height:auto;min-height:72px;flex-wrap:wrap;max-width:var(-
 .plate{position:relative;height:8px;background:var(--ui);margin-bottom:var(--s4)}
 .plate:before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:linear-gradient(90deg,transparent 0 3px,var(--ui3) 3px 13px,transparent 13px 16px) 0 0/16px 100% space}
 .webfoot .in{padding-top:var(--s7);padding-bottom:var(--s5)}
-.webfoot .in{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s6)}.webfoot .fc h2{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--tx2);letter-spacing:0;text-transform:none}
+.webfoot .in{display:grid;grid-template-columns:1fr repeat(3,max-content);gap:var(--s8)}.webfoot .fc h2{margin:0 0 var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--tx2);letter-spacing:0;text-transform:none}
 .webfoot p{margin:var(--s1) 0 0;color:var(--tx2);font-size:var(--fs-sm)}.webfoot .fl{display:flex;flex-direction:column;gap:var(--s2)}.webfoot a{color:var(--tx);font-size:var(--fs-sm)}
 @media(max-width:800px){
 body.web .web-top>.in{padding:var(--s2) var(--s4)}.webnav{order:3;width:100%;margin-left:0;overflow-x:auto;gap:var(--s3)}.webnav a{white-space:nowrap;font-size:var(--fs-sm)}
