@@ -1,0 +1,17 @@
+{
+  "name": "blocks",
+  "version": "1.0.0",
+  "description": "Short, reusable skills for working with an AI assistant on your own work: editing, notes, documents, research and more.",
+  "author": {
+    "name": "The Data Are Clean"
+  },
+  "homepage": "https://blocks.thedataareclean.com",
+  "repository": "https://github.com/TheDataAreClean/blocks",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "skills",
+    "writing",
+    "notes",
+    "documents"
+  ]
+}

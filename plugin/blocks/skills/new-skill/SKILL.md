@@ -1,0 +1,24 @@
+---
+name: new-skill
+description: "Use when the same kind of request has come up three times, or an inbox idea is ready, to write it down as a new skill from my own examples."
+license: CC-BY-4.0
+metadata:
+  category: meta
+  status: active
+  version: 6
+  reviewed: 2026-11-28
+  plain: "Writes down something you keep asking for as a skill, using your own examples."
+  try: "Turn how I plan workshops, from these two examples, into a skill."
+---
+
+# new-skill
+
+Write down something I keep asking for as a new skill that fits this repo. The rules are in `AGENTS.md`. Start from my examples: outputs I was happy with, and my notes on what I want. Ask for them if I haven't given any, and don't invent rules I didn't ask for.
+
+1. Check the catalogue in `README.md`. If an existing skill nearly fits, improve it or add a mode to it instead.
+2. Pick a category: `core`, `roles`, `documents`, `edits`, `notes` or `meta`. Add a new one only if none fits.
+3. Copy `_templates/skill/SKILL.md` to `<category>/<name>/SKILL.md`. Leave out `learnings.md` until there's a lesson.
+4. Write `description` as "Use when…", in one or two sentences: it is what an assistant reads to decide whether to load the skill. Set `status: draft`, `version: 1`, `reviewed` to today.
+5. Write the body from the template: the goal in one line, `## In short` (three to five rules that stand alone), steps, one short example, "Done when" and "Avoid", under a page. Put thorough examples in an `examples.md` beside it, from `_templates/skill/examples.md`. If it needs personal context, add a `profile.example.md` with one prompt per detail; the person's answers go in a private `profile.md`.
+6. Add it to the catalogue in `README.md`, remove it from `inbox.md` if it came from there, and log it in the changelog.
+7. Set `status: active` once it has been used once or twice without problems.

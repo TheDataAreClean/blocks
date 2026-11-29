@@ -13,6 +13,12 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+Groundwork for 2.0.0, not announced: no public changelog entry, and the plugin, server, zip and skills list are not linked from the site. The docs navigation below is visible as soon as this merges. The first public entry is 2.0.0.
+
+- Added an installable plugin (`plugin/blocks/`, with `.claude-plugin/marketplace.json`) and a read-only MCP server (`mcp/`, tools `list_skills`, `get_skill`, `get_setup`), both generated from `library/` by `scripts/build-packs.py`. They never include `profile.md` or `learnings.md`. CI fails if they are out of date.
+- Added tests: `mcp/test.mjs` (19 checks of the MCP server) and `scripts/test-packs.py` (15 checks of the packs, the zip switch and the docs navigation), both run in CI. Tapping no longer leaves the scroll cue or skill-list arrows moved on touch screens. Added `scripts/test-repo.py` (28 repo-wide checks of every skill, doc and built page: names, versions, links and anchors, feeds, sitemap, search, private files). It found and fixed a real bug: the contents links on the Examples page did not scroll to their cards. Rule 6 (the In short section) is still missing or off in 12 skills; a test stops that from growing until the 2.0.0 tidy-up.
+- Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, but only when `BLOCKS_PUBLISH_PACKS=1` (off, so the site does not publish them yet).
+- Added docs navigation: a breadcrumb on every docs page, "Related skills" at the end of each skill page, a "Skills by job" map on the docs overview, guide pages grouped in the sidebar (Start, How it works, Help and reference, Project) with previous/next following the same order, folding skill groups (the group holding the current page starts open), and a back-to-top button.
 - Added `wrangler.jsonc` (site folder as assets, empty `previews` block) so Cloudflare branch preview builds stop failing with a missing `previews` block.
 - Added `FUTURE.md`, a running log of possible features (it may name AI apps, so `scripts/check.sh` skips it like this file).
 - Changed the docs header: a "Docs" link beside the logo, and search is now a button that opens the input and results in a panel (keyboard: `/` opens, arrows move, Escape closes). Tested on phone and desktop widths.

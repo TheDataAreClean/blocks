@@ -202,6 +202,14 @@ def group_of(s):
     return "Always on" if s["cat"] == "core" else next(l for l, _, t in GROUPS if t(s))
 
 
+def skill_map(skills):
+    out = ""
+    for label, intro in [("Always on", "Applies to every task.")] + [(g[0], g[1]) for g in GROUPS]:
+        items = [s for s in skills if group_of(s) == label]
+        out += f"<h3>{label}</h3><p class=muted>{E_(intro)}</p><ul class=skmap>" + "".join(f'<li><a href="/{skill_url(s)}">{title(s)}</a></li>' for s in items) + "</ul>"
+    return out
+
+
 def card(s):
     extra = "<small>Asks a few questions</small>" if s["profile"] else ""
     c = CATCOL.get(s["cat"], "magenta")
@@ -261,17 +269,17 @@ def examples_widget(h):
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
     for n, it in enumerate(items, 1):
-        hm = re.match(r'<h3 id="[^"]+">(.*?)</h3>(.*)', it, re.S)
+        hm = re.match(r'<h3 id="([^"]+)">(.*?)</h3>(.*)', it, re.S)
         if not hm:
             continue
-        ttl, body = hm.groups()
+        hid, ttl, body = hm.groups()
         f = {re.sub(r"[: ]+$", "", a).lower(): b.strip() for a, b in re.findall(r"<li>\s*<strong>([^<]+)</strong>\s*(.*?)</li>", body, re.S)}
         sm = re.match(r'^&quot;(.*?)&quot;|^"(.*?)"', f.get("you say", ""), re.S)
         say = (sm.group(1) or sm.group(2)) if sm else f.get("you say", "")
         sk = re.sub(r"<[^>]+>", "", f.get("skill", "")).strip()
         c = cols[(n - 1) % len(cols)]
         more = f'<a class=ex-more href="/docs/skills/{sk}.html">Skill guide{icon("arrow_forward")}</a>' if sk else ""
-        out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3>{ttl}</h3>'
+        out += (f'<li class=exi style="--c:var(--{c});--on:var(--on-{c})"><em>{n}</em><div><h3 id="{hid}">{ttl}</h3>'
                 f'<div class=exq><p id=ex-{n}>&ldquo;{say}&rdquo;</p>{copy_btn("Copy", f"ex-{n}", "ghost")}</div>'
                 f'<p class=exd>{f.get("it does", "")[:1].upper() + f.get("it does", "")[1:]} {more}</p></div></li>')
     return pre, f'<ol class=exlist>{out}</ol>'
@@ -318,14 +326,35 @@ def site_href(target):
     return f"/{'' if m.group(1) in SITE_PAGES else 'docs/'}{m.group(1)}.html{m.group(2) or ''}"
 
 
+GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
+    ("Start", ["index", "start", "set-up-yourself", "examples"]),
+    ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
+    ("Help and reference", ["faq", "reference", "style"]),
+    ("Project", ["changelog", "roadmap"]),
+]
+
+
+def guide_groups(docs):
+    """[(label, [pages])] for the guide, so the sidebar and the previous/next links share one order."""
+    by = {p["name"]: p for p in docs}
+    groups = [(label, [by[n] for n in names if n in by]) for label, names in GUIDE_GROUPS]
+    rest = [p for p in docs if not any(p["name"] in names for _, names in GUIDE_GROUPS)]
+    return groups + ([("More", rest)] if rest else [])
+
+
 def nav_html(docs, skills, cur):
     def a(href, text):
         c = ' aria-current="page"' if href == cur else ""
         return f'<a href="/{href}"{c}>{E_(text)}</a>'
-    out = "<h2>Guide</h2>" + "".join(a(p["durl"], p["label"]) for p in docs)
+    out = "".join(f"<h2>{label}</h2>" + "".join(a(p["durl"], p["label"]) for p in pages) for label, pages in guide_groups(docs))
     for label in ["Always on"] + [g[0] for g in GROUPS]:
         items = [s for s in skills if group_of(s) == label]
-        out += f"<h2>{label}</h2>" + "".join(a(skill_url(s), title(s)) for s in items)
+        links = "".join(a(skill_url(s), title(s)) for s in items)
+        if label == "Always on":
+            out += f"<h2>{label}</h2>" + links
+        else:  # a group folds away; the one holding the current page starts open (works without JavaScript)
+            opened = " open" if any(skill_url(s) == cur for s in items) else ""
+            out += f"<details class=grp{opened}><summary>{label}<small>{len(items)}</small></summary>{links}</details>"
     return out
 
 
@@ -359,6 +388,20 @@ def head_meta(p, cur_url, web=False):
             f'<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">{jsonld}' + ('<link rel="alternate" type="application/rss+xml" title="blocks changelog" href="/changelog/rss.xml">' if name == "changelog" else ""))
 
 
+def crumbs(p, skills):
+    """Where this page sits: Docs / Skills / Group / Skill, or Docs / Page. None on the docs overview."""
+    cur, name = p["url"], p.get("name", "")
+    if not cur.startswith("docs/") or cur == "docs/index.html":
+        return ""
+    trail = [("Docs", "/docs/")]
+    if name.startswith("skill-"):
+        sk = next((x for x in skills if x["name"] == name[6:]), None)
+        trail += [("Skills", "/docs/skills.html")] + ([(group_of(sk), None)] if sk else [])
+    trail.append((p["title"], None))
+    parts = [f'<a href="{h}">{E_(t)}</a>' if h else (f'<span aria-current="page">{E_(t)}</span>' if i == len(trail) - 1 else f"<span>{E_(t)}</span>") for i, (t, h) in enumerate(trail)]
+    return '<nav class=crumb aria-label="Breadcrumb">' + " / ".join(parts) + "</nav>"
+
+
 def page(p, body, heads, docs, skills, seq):
     cur = p["url"]
     cfg = site_config()
@@ -388,7 +431,8 @@ def page(p, body, heads, docs, skills, seq):
 <div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
 <div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
-<main class=article id=main>{body}{pager}</main>{toc}</div>
+<main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
+<button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
 <footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for t, h in cfg["elsewhere"])}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
 """
@@ -959,8 +1003,23 @@ def text_of(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|textarea)[\s\S]*?</\1>", "", h)))).strip()
 
 
-def build_skill_body(s, heads):
-    b = f'<p class=crumb><a href="/docs/skills.html">Skills</a> / {group_of(s)}</p><h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
+def related_of(s, skills):
+    """Skills this one names in backticks, then neighbours in its group. Never itself or working-style (every skill builds on it)."""
+    names = {x["name"]: x for x in skills}
+    out = []
+    for n in re.findall(r"`([a-z]+(?:-[a-z]+)*)`", s["body"]):
+        if n in names and n not in (s["name"], "working-style") and names[n] not in out:
+            out.append(names[n])
+    for x in skills:
+        if len(out) >= 4:
+            break
+        if x is not s and x["name"] != "working-style" and group_of(x) == group_of(s) and x not in out:
+            out.append(x)
+    return out[:6]
+
+
+def build_skill_body(s, heads, skills):
+    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
     if s["tryit"]:
         b += f'<div class=try><span class=k>Try saying</span><p>“{E_(s["tryit"])}”</p></div>'
     when = re.sub(r"^Use when ", "", s["desc"])
@@ -974,6 +1033,10 @@ def build_skill_body(s, heads):
     b += '<div class=doc>' + md(re.sub(r"^# .*\n", "", s["body"], count=1)) + "</div>"
     if s["examples"]:
         b += '<h2 id=examples>More examples</h2><div class=doc>' + md(s["examples"]) + "</div>"
+    rel = related_of(s, skills)
+    if rel:
+        heads.append((2, "related", "Related skills"))
+        b += '<h2 id=related>Related skills</h2><ul class=related>' + "".join(f'<li><a href="/{skill_url(x)}">{title(x)}</a>: {E_(x["plain"])}</li>' for x in rel) + "</ul>"
     b += f'<p class=muted>Plain text for assistants: <a href="/docs/skills/{s["name"]}.md">{s["name"]}.md</a></p>'
     return b
 
@@ -1066,13 +1129,16 @@ def main():
         open(full, "w", encoding="utf-8").write(t)
 
     order = [s for s in skills if s["cat"] == "core"] + [s for _, _, t in GROUPS for s in skills if t(s) and s["cat"] != "core"]
-    seq = [dict(url=p["durl"], t=p["label"]) for p in docs if p["name"] != "index"] + [dict(url=skill_url(s), t=title(s)) for s in order]
+    seq = [dict(url=p["durl"], t=p["label"]) for _, pages in guide_groups(docs) for p in pages if p["name"] != "index"] + [dict(url=skill_url(s), t=title(s)) for s in order]
     urls = {p["name"] + ".html" for p in docs} | {f"skills/{s['name']}.html" for s in skills}
     index = []
     for p in docs:
         heads = []
         h = md(p["body"], shift=0, heads=[] if p["dbody"] else heads)
         hd = md(p["dbody"], shift=0, heads=heads) if p["dbody"] else h
+        if p["dbody"]:  # the overview ends with a map of every skill, by job
+            heads.append((2, "skills-by-job", "Skills by job"))
+            hd += '<h2 id=skills-by-job>Skills by job</h2><p class=muted>Every skill, one tap away.</p>' + skill_map(skills)
         hd = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wdd[m.group(1)], hd)
         hd = check_links(hd, urls, p["name"], dc=True)
         h = re.sub(r"<p>\{\{(\w+)\}\}</p>", lambda m: wd[m.group(1)], h)
@@ -1098,7 +1164,7 @@ def main():
         index.append(dict(u=clean_url("/" + p["durl"]), t=p["label"], d=p["desc"], x=text_of(hd)[:3000]))
     for s in skills:
         heads = []
-        body = build_skill_body(s, heads)
+        body = build_skill_body(s, heads, skills)
         pg = dict(url=skill_url(s), title=title(s), desc=s["plain"], name="skill-" + s["name"])
         w(skill_url(s), page(pg, body, heads, docs, skills, seq))
         raw = f"# {s['name']}\n\nUse when: {s['desc']}\n\n" + re.sub(r"^# .*\n+", "", s["body"], count=1)
@@ -1123,6 +1189,18 @@ def main():
     w("llms.txt", f"# blocks\n\n> Plain-text instructions that make any AI assistant work the way its user does, for the user's own work. To set someone up, read {SITE}/start.md and follow it.\n\n## Pages\n\n"
       + "\n".join(f"- [{p['label']}]({SITE}/docs/{p['name']}.md): {p['desc']}" for p in docs if p["name"] != "start")
       + "\n\n## Skills\n\n" + "\n".join(f"- [{s['name']}]({SITE}/docs/skills/{s['name']}.md): {s['desc']}" for s in skills) + "\n")
+    # Downloads for assistants and tools (not published unless BLOCKS_PUBLISH_PACKS=1), from the packs that scripts/build-packs.py writes (no profile.md, no learnings.md).
+    pack = os.path.join(ROOT, "plugin", "blocks", "skills")
+    if os.path.isdir(pack) and os.environ.get("BLOCKS_PUBLISH_PACKS") == "1":  # off until the plugin and server are tested
+        import zipfile
+        os.makedirs(out, exist_ok=True)
+        with zipfile.ZipFile(os.path.join(out, "blocks-skills.zip"), "w", zipfile.ZIP_DEFLATED) as z:  # fixed timestamps: same bytes every build
+            for base, _, names in sorted(os.walk(pack)):
+                for n in sorted(names):
+                    full = os.path.join(base, n)
+                    z.writestr(zipfile.ZipInfo(os.path.relpath(full, pack).replace(os.sep, "/"), (1980, 1, 1, 0, 0, 0)), open(full, "rb").read())
+        packed = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
+        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
     w("_headers", "/changelog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n")
     # Copy the new build over site/ and then remove files that no longer exist. Nothing is deleted first, so a
     # preview server never sees an empty folder. Files whose content is unchanged are left alone (less sync churn),
