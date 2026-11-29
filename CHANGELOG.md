@@ -25,6 +25,10 @@ What changed in the skills and the site, newest first.
 - Fixed the plugin install lines in the generated plugin README to `/plugin marketplace add TheDataAreClean/blocks` then `/plugin install blocks@blocks`.
 - Changed the plugin, marketplace and server version to 2.0.0.
 
+## v1.2.0 (2026-11-29)
+
+The plugin, the MCP server and the docs navigation (these lines were under Unreleased until the 2.0.0 cut).
+
 - Added an installable plugin (`plugin/blocks/`, with `.claude-plugin/marketplace.json`) and a read-only MCP server (`mcp/`, tools `list_skills`, `get_skill`, `get_setup`), both generated from `library/` by `scripts/build-packs.py`. They never include `profile.md` or `learnings.md`. CI fails if they are out of date.
 - Added tests: `mcp/test.mjs` (19 checks of the MCP server) and `scripts/test-packs.py` (15 checks of the packs, the zip switch and the docs navigation), both run in CI. Tapping no longer leaves the scroll cue or skill-list arrows moved on touch screens. Added `scripts/test-repo.py` (28 repo-wide checks of every skill, doc and built page: names, versions, links and anchors, feeds, sitemap, search, private files). It found and fixed a real bug: the contents links on the Examples page did not scroll to their cards. Rule 6 (the In short section) is still missing or off in 12 skills; a test stops that from growing until the 2.0.0 tidy-up.
 - Added `blocks-skills.zip` and `skills.json`, built by `web/build.py` from the same pack, (published from v2.0.0).

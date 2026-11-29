@@ -18,11 +18,13 @@ What is new in each version of *blocks*, newest first. This page lists changes y
 - `blocks-skills.zip` and `skills.json`: every skill as one download, and a list with versions and review dates.
 - A page on how to connect each of these: [Connect your tools](/docs/connect/).
 - An "Or install it" section on How to start, with the plugin, connector and download.
-- Privacy and terms pages, under Project in the sidebar.
+- Privacy and terms pages, under Project in the sidebar, with a plain explanation of what the CC BY licence lets you do.
 - Docs navigation: a breadcrumb on every page, related skills at the end of each skill, a "Skills by job" map, a folding sidebar grouped by topic, and a back-to-top button.
 
 ### Changed
 
+- The Examples page shows what each example will and won't do, with a short list of requests it turns down. The website shows six examples; the docs list all of them.
+- A clearer website footer, with the guide, project and legal links in three columns.
 - Every skill now opens with a short "In short" list, so the key rules are easy to read and to paste into your own instructions.
 
 ### Fixed
