@@ -14,6 +14,7 @@ What changed in the skills and the site, newest first.
 ## Unreleased
 
 - Changed the five roles to one shape (`writer` 13, `analyst` 2, `artist` 11, `researcher` 7, `teacher` 2; reviewed 2026-11-29): each now has the same strict line in its In short (never write the finished work, even if asked), named Commands, Questions and Voice, and an Example and Done when (new on `artist` and `researcher`).
+- Added `profile.example.md` (setup questions) to `analyst`, `artist`, `researcher` and `teacher`, as `writer` has.
 - Fixed `writer`: the paragraph review no longer offers a suggested version, and "draft" wording now says work from my notes.
 
 ## v0.2.0 (2026-11-29)

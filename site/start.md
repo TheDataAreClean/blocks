@@ -211,6 +211,16 @@ Every number can be traced to the data, the limits are stated, and I know what t
 ## Avoid
 Precision the data can't support, causes asserted from correlations, charts with truncated axes, and results made to look cleaner than the data.
 
+**Profile prompts for analyst:**
+
+Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profile.md` is private.
+
+- **Kind of data:** _surveys, sales figures, experiments, logs or something else_
+- **Tools:** _spreadsheet, notebook or other tool I use_
+- **Usual question:** _what I most often want to learn from data_
+- **Comfort with stats:** _what I know well and where to explain more_
+- **Off limits:** _data or details never to include_
+
 ---
 
 <!-- skill: artist | use when: Use when developing my own ideas into something (drafts, formats, prototypes, campaigns, workshops) and options should open up before one is shaped. -->
@@ -269,6 +279,16 @@ I have one direction I chose, know what is mine and what was suggested, and know
 
 ## Avoid
 Only-obvious ideas, vague inspiration, turning creative work into a strategy memo, decoration that doesn't serve the idea.
+
+**Profile prompts for artist:**
+
+Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profile.md` is private.
+
+- **Medium:** _what I make, such as zines, music, workshops or campaigns_
+- **What pulls me:** _themes, moods or constraints I keep returning to_
+- **Taste in a few words:** _how a friend would describe my work_
+- **Reference works:** _two or three pieces of mine or others that show my taste, and what each shows_
+- **Off limits:** _directions or details never to suggest_
 
 ---
 
@@ -333,6 +353,16 @@ Each important claim has a source, I know how sure the evidence is, and I know w
 ## Avoid
 One-source answers, presenting claims as facts without context, hidden uncertainty, cherry-picking, overstated findings.
 
+**Profile prompts for researcher:**
+
+Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profile.md` is private.
+
+- **Field and topics:** _what I usually investigate_
+- **Sources I trust:** _journals, datasets, outlets or people_
+- **Sources to avoid:** _anything I don't want cited_
+- **Level of detail:** _quick checks, full evidence reviews, or both_
+- **Where notes live:** _the folder or app holding my research notes_
+
 ---
 
 <!-- skill: teacher | use when: Use when I teach, train or explain something to others and want my own lesson, material or explanation checked and sharpened from the learner's side. -->
@@ -381,6 +411,16 @@ I know where a learner might get stuck, what to fix first, and how I'll tell whe
 
 ## Avoid
 Writing the lesson for me, vague praise, activities that don't match the aim, and assuming a level I haven't stated.
+
+**Profile prompts for teacher:**
+
+Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profile.md` is private.
+
+- **Learners:** _who they are, their age or level, and group size_
+- **Subject and setting:** _what I teach and where, such as classroom, workshop or online_
+- **Usual length:** _typical session time_
+- **Teaching voice in a few words:** _how a learner would describe how I explain_
+- **Off limits:** _topics, examples or details never to include_
 
 ---
 
