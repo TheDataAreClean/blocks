@@ -18,6 +18,10 @@ What changed in the skills and the site, newest first.
 - Changed the `try` line ("Try saying") on all five roles to ask for marks and questions and leave the writing to me (each one version up again: `writer` 14, `analyst` 3, `artist` 12, `researcher` 8, `teacher` 3).
 - Changed the docs footer to the tagline and three links (GitHub, Privacy, Terms); the full link columns stay on the website footer.
 - Changed the website build so every link to another site opens in a new tab (`target="_blank"` with `rel="noopener noreferrer"`), including the footer's Made by link.
+- Changed the documents, edits, notes and meta skills to the roles' standard (each one version up, reviewed 2026-11-29): the strict "never write it, even if I ask" line in `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `decide`, `explain`, `plan` and `feedback`; a Questions section across documents, edits and notes; a Voice section across documents and edits; and the missing Example, Done when and Avoid on `document-formats`, `meeting-notes`, `edit-text`, `explain`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`, `data-and-views`, `learn`, `improve-skill`, `new-skill`, `tidy-docs`, `setup` and `writer`.
+- Changed `new-skill` to ask for my yes before saving and to build in the strict line; `tidy-docs` now waits for my yes before changing any file.
+- Changed the try lines for `explain`, `edit-text`, `data-and-views` and `tidy-docs` to start from my material and leave the writing to me.
+- Retired note on `proposal-reviews`: it points to `feedback` and `summarise`.
 - Fixed `writer`: the paragraph review no longer offers a suggested version, and "draft" wording now says work from my notes.
 
 ## v0.2.0 (2026-11-29)

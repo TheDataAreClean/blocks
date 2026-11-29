@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 4
+  version: 5
   reviewed: 2026-11-29
   plain: "Find what to change for another reader, tone or language, keeping your voice."
   try: "Show me what to change in this update for a non-technical manager."
@@ -28,6 +28,12 @@ Builds on `working-style`. Help me see what to change in text I wrote for a diff
 3. **Mark.** Where register, order, length, jargon or examples would lose the new reader. Suggest moving the point to the top for busy readers. I make the changes.
 4. **Translate.** Where it's a language change, keep meaning first, then tone. Leave names and quoted text as they are.
 5. **Report.** What you marked and why, and what you're unsure about.
+
+## Questions
+Ask only what is missing: Who is the new reader? What should they do after reading? What must stay exactly as written? What language and variety?
+
+## Voice
+Keep my voice and my phrases; the marks change register, order and length, not who I sound like. For a translation, keep my tone and flag idioms that don't carry over.
 
 ## Example
 Mine: "The nightly sync is failing on the orders table because of a schema drift after Tuesday's migration; I've patched the mapping but backfill is still pending."

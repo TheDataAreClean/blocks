@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 4
+  version: 5
   reviewed: 2026-11-29
   plain: "Find what matters in a long text, so you can write the summary."
   try: "Find the main point, the decision and the open question in this email thread."
@@ -34,6 +34,12 @@ When I name a length, say what belongs at it. I write it.
 - **One line:** the main point only.
 - **A paragraph:** the point, the main support and the outcome.
 - **A page:** sections that follow the source's order, with the decisions and open questions pulled out.
+
+## Questions
+Ask only what is missing: Who is the summary for? What will they do with it? How long should it be?
+
+## Voice
+Quote, don't paraphrase, when the wording matters. Keep names, numbers and dates exact. If it's my own text, keep my terms.
 
 ## Example
 Source: a 40-message thread about moving a launch.

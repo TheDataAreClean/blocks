@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 7
+  version: 8
   reviewed: 2026-11-29
   plain: "Choose and install Obsidian plugins and themes, and keep add-ons minimal anywhere."
   try: "Which Obsidian plugins are worth installing for my notes?"
@@ -21,6 +21,9 @@ Builds on `working-style` and `notes-practice`. Recommend, don't install: list w
 - Keep keys out of anything shared: plugins that can hold API keys keep their `data.json` out of git.
 - New plugins start with risky features off, until I choose them.
 - In another tool the same judgement applies to its add-ons. Log every plugin or theme change in the changelog.
+
+## Questions
+Ask only what is missing: What job do you need done? Do you use mobile? Is anything private in these notes? Which tool are you in?
 
 ## Choosing
 - Prefer core plugins (Bases, Properties, Templates, Page preview) over community ones.
@@ -49,3 +52,15 @@ The plugin and theme steps are specific to Obsidian. The judgement applies anywh
 Ignore `plugins/*/main.js`, `plugins/*/styles.css` and `workspace*.json`. Track `manifest.json` and `data.json`, so a fresh clone knows what to reinstall and how it was set.
 
 Log every plugin or theme change in the changelog.
+
+## Example
+I want a calendar view of my daily notes.
+- **Built in first:** the daily notes core feature and a Bases table by date.
+- **If that isn't enough:** one maintained community plugin for calendars, checked for mobile support. Say why, and ask before installing.
+- **Keys:** none involved, nothing to keep out of git.
+
+## Done when
+Each suggestion has a reason, nothing is installed without my yes, and every change is logged.
+
+## Avoid
+Installing for me, stacking plugins that do the same job, plugins with unclear upkeep, and leaving keys in anything shared.

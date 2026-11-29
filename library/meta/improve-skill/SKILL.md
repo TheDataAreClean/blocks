@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 6
+  version: 7
   reviewed: 2026-11-29
   plain: "Folds what it learned back in."
   try: "Update my instructions."
@@ -31,3 +31,12 @@ In a chat app with no files, do the same on the instructions block: read My less
 4. Bump `metadata.version`, set `metadata.reviewed` to today, and mark each row `applied (vN)`, `promoted` or `declined`.
 5. If there is a changelog, add a line: "Changed `<skill>` to vN: <what changed>."
 6. Show the diff and a one-line summary and get my yes before saving. Don't change a skill on your own.
+
+## Example
+`summarise` has three open lessons. Two apply (ask the length first; quote where each point is), one is a one-off and is declined. The diff is four lines, version 4 to 5, shown to me with a one-line summary before saving.
+
+## Done when
+Each open lesson is applied, promoted or declined with a reason, I have seen the diff, and nothing is saved without my yes.
+
+## Avoid
+Changing a skill on your own, big rewrites for small lessons, dropping rules that still earn their place, and forgetting the version and changelog.

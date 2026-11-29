@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 6
+  version: 7
   reviewed: 2026-11-29
   plain: "Mark fixes to a piece of text: improve, proofread, simplify or tidy."
-  try: "Proofread this paragraph."
+  try: "Proofread this paragraph. Mark each change and I'll make it."
 ---
 
 # edit text
@@ -48,3 +48,22 @@ For skimming, without changing the words (no proofreading). Mark where to join, 
 - Join broken lines; turn real line breaks into separate blocks.
 - Turn dash lines into bullets. Break up walls of text and add headings for distinct sections.
 - Ignore typographic nits like smart quotes.
+
+## Questions
+Ask only if it changes the marks: Which mode? Who reads it? Is the tone fixed?
+
+## Voice
+Keep my voice, register and spelling. Don't smooth me into a generic tone.
+
+## Example
+Selected: "We was hoping to maybe get the report done by Friday if thats ok."
+Proofread, marked for me to make:
+- "We was" → "We were" (agreement).
+- "thats" → "that's" (apostrophe).
+- Tone and wording otherwise stay.
+
+## Done when
+Every mark says what, where and why, nothing is changed outside the selection, and meaning, links and code are untouched.
+
+## Avoid
+Returning the edited text, rewording a proofread, adding new information, and changing my voice.

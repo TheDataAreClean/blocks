@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 6
+  version: 7
   reviewed: 2026-11-29
   plain: "Sort your transcript or rough notes into clear notes, or tidy your own agenda."
   try: "Sort this transcript into meeting notes, using my words."
@@ -17,9 +17,9 @@ Builds on `working-style`. Pick the meeting type below, then use it to sort my a
 
 ## In short
 - Pick the meeting type. Open with the purpose, then use that type's headings only where the meeting covered them.
-- Group and trim what I wrote; don't write new sentences.
-- Sort and group what I wrote into the headings, using my words. Mark what's missing and ask; don't write new sentences.
+- Sort and group what I wrote under the headings, in my words. Mark what's missing and ask.
 - Never invent owners, dates or decisions. Call a decision final only if it clearly was.
+- Never write the notes or new sentences for me, even if I ask; say so in a line and point me to what to add.
 
 ## Sorting notes
 Input is usually a transcript or rough notes; the output is those notes sorted under the headings, in my words.
@@ -71,3 +71,22 @@ Planning and progress for a quarter: what the team will and won't prioritise, wh
 7. **Open questions:** question, who answers, by when.
 
 Bullets over paragraphs. Specific nouns and numbers; no "improve" without a metric. Name owners; no ambiguous pronouns.
+
+## Questions
+Ask only what is missing: Which type of meeting was it? Who owns each action? Was that a decision or a suggestion? What date did you agree?
+
+## Voice
+My words, trimmed and grouped. Keep names, numbers and quotes exact. Plain labels, no corporate filler.
+
+## Example
+Notes: "agreed to ship Friday, Sam to check payments, maybe cut the second reminder email."
+Alignment and decision, sorted under its headings:
+- **Decision:** ship Friday (clearly agreed).
+- **Follow-up:** Sam to check payments (date missing: ask).
+- **Open question:** cut the second reminder email? (not decided).
+
+## Done when
+Every line is from my notes, each decision is marked decided or open, and owners and dates are either stated or listed as missing.
+
+## Avoid
+Inventing owners, dates or decisions, writing new sentences, turning a suggestion into a decision, and transcribing everything.

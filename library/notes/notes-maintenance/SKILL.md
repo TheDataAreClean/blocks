@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 3
+  version: 4
   reviewed: 2026-11-29
   plain: "Check and tidy your notes on a regular rhythm. Reports first, changes only what you approve."
   try: "Run my monthly notes check and tell me what needs attention."
@@ -21,6 +21,9 @@ Builds on `working-style` and `notes-practice`. Keep what I've built in good sha
 - Before any big move or bulk edit, take a copy, change one area, check it, then continue.
 - Use the checks for my tool: Obsidian, a spreadsheet or another notes app.
 - Report as fix now, decide, and leave. Short and specific, with where each one is, and log what I approve in the changelog.
+
+## Questions
+Ask only what is missing: Which tool and folders? Anything off limits? What did you last check?
 
 ## Rhythm
 - **When I add something:** use the agreed names, fields and place. Fix it now, not later.
@@ -59,3 +62,16 @@ Builds on `working-style` and `notes-practice`. Keep what I've built in good sha
 
 ## Report
 Group findings as: fix now (clear mistakes), decide (needs me), and leave (fine). Short, specific, with where each one is. Apply the fixes I approve and log them in the changelog.
+
+## Example
+Report on a vault of 200 notes:
+- **Fix now:** three notes share one name; two fields use different spellings of "status".
+- **Decide:** 14 notes untouched for a year. Keep, archive or leave?
+- **Leave:** a long inbox note that is fine as it is.
+- Nothing changed yet; each fix waits for my yes.
+
+## Done when
+I have a short report with where each item is, nothing changed without my yes, and the approved changes are logged.
+
+## Avoid
+Fixing before reporting, rewriting my notes' content, deleting, and a long report that buries the three things that matter.

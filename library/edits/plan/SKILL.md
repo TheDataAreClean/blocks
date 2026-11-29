@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 3
+  version: 4
   reviewed: 2026-11-29
   plain: "Order your goal and notes into a plan you can commit to."
   try: "Here are my notes for moving house in March. Help me order them into a plan."
@@ -18,7 +18,7 @@ Builds on `working-style`. Organise my goal, notes and constraints into a plan. 
 ## In short
 - Start from my goal, my notes and my limits. If I haven't given a goal, ask for it; don't invent one.
 - Keep three things apart: what is decided, what is assumed and what is unknown.
-- Lay out the order and the trade-offs. I choose, and I write the final plan.
+- Lay out the order and the trade-offs. I choose. Never write the final plan for me, even if I ask; say so in a line.
 - Make each step startable: a verb, who does it, a rough size, and what it waits on.
 - Name the biggest risk and the first small step. Mark dates I didn't give as TBD.
 
@@ -29,6 +29,12 @@ Builds on `working-style`. Organise my goal, notes and constraints into a plan. 
 4. **Order.** Offer one order, say why, and give the main alternative with its trade-off.
 5. **Check.** Walk the plan against my time, money and people. Say where it doesn't fit.
 6. **Commit.** Finish with the first step, what could derail it, and when to review.
+
+## Questions
+Ask only what is missing: What does done look like, and by when? What is fixed, and what can move? Who and what do you have? What is the biggest unknown?
+
+## Voice
+Plain verbs and short lines, in my words for the tasks. Mark guesses as guesses.
 
 ## Format
 | Step | Who | Size | Waits on | When |

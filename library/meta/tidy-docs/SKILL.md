@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Trim and reorganise your written documentation so it's shorter and clearer, without losing anything that matters."
-  try: "Tidy the docs in this folder. Start with the README."
+  try: "Tidy the docs in this folder. List what you would cut from the README and wait for my yes."
 ---
 
 # tidy docs
@@ -16,7 +16,7 @@ metadata:
 Builds on `working-style`. Make my documentation shorter and clearer without losing anything that matters or changing what it says. Documentation is things like READMEs, guides, `AGENTS.md`, rules and setup notes. Start with the scope I name; with none, ask which files.
 
 ## In short
-- Start with the scope I name. List the files and what you plan to do to each, and wait for my yes on a big change.
+- Start with the scope I name. List the files and what you plan to do to each, and wait for my yes before changing any of them.
 - Keep the originals recoverable: git, version history or a copy.
 - Cut what is said twice, filler, rules the assistant follows anyway, outdated history, and extra examples.
 - Keep rules, steps, decisions, warnings, and my wording. Facts, names, numbers, dates and links stay exact.
@@ -49,3 +49,12 @@ Builds on `working-style`. Make my documentation shorter and clearer without los
 
 ## After
 Show what changed in a few lines: what was cut, what moved, what's now shorter (rough word counts). Note anything you weren't sure about and left alone. Log it in the changelog, bump the version of any skill you edited, then rebuild anything generated from the docs.
+
+## Example
+README is 900 words. Plan, shown first: cut a repeated install section, drop an outdated history paragraph, keep every rule and warning. Result: 560 words after my yes, links checked, a line added to the changelog.
+
+## Done when
+Nothing was changed before I approved it, every link and name still resolves, and I can see what was cut and moved.
+
+## Avoid
+Cutting rules, warnings or my wording, changing facts, and tidying beyond the scope I named.

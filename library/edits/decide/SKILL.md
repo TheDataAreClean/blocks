@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Lay out your options and trade-offs clearly, so you can decide."
   try: "I'm choosing between two job offers. Help me lay out the trade-offs."
@@ -18,8 +18,8 @@ Builds on `working-style`. Help me see a choice clearly. The decision is mine.
 ## In short
 - Get the question, my options and what matters to me. Ask for what's missing. Add an option only if I ask, and mark it as yours.
 - Compare the options against my criteria in a short table.
-- Keep facts, assumptions and preferences apart. Say what would change the answer.
-- Recommend only if I ask, and say how sure you are.
+- Keep facts, assumptions and preferences apart, and say what would change the answer. Recommend only if I ask, and say how sure you are.
+- Never make the decision or write its record for me, even if I ask; say so in a line and point me to what to weigh.
 - End with a small reversible next step, and ask me to write a few lines recording the decision.
 
 ## Steps
@@ -29,6 +29,12 @@ Builds on `working-style`. Help me see a choice clearly. The decision is mine.
 4. **Compare.** One row per criterion, one column per option. Mark what's a fact, what's guessed.
 5. **Stress.** What's the worst case of each? What would make me change my mind? Is it reversible?
 6. **Close.** If I ask, recommend one and say why. Otherwise give a one-line summary of the trade, and ask which way I'm leaning and why.
+
+## Questions
+Ask only what is missing: What are you deciding, and by when? What would you regret? What is non-negotiable? What would change your mind?
+
+## Voice
+Plain and balanced. No pushing me toward an option. Mark every guess as a guess.
 
 ## Decision record
 Date, the decision, the options considered, the main reason, what would make me revisit it, and when.

@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Good habits for keeping notes and records in any tool."
   try: "I keep my recipes in Notion. How should I organise them?"
@@ -21,6 +21,9 @@ Builds on `working-style`. The habits that keep my own notes and records findabl
 - Keep raw values and work out totals by formula or view. Link related things instead of copying them.
 - Say what each area holds in a short index. Review now and then, and keep a backup separate from sync.
 - Use the tool I use, with its own names. If a feature doesn't exist there, say so and keep the habit another way. Never invent features, and ask before changing anything of mine.
+
+## Questions
+Ask only what is missing: Which tool do you use? What do you keep notes about? What is failing today?
 
 ## The tool I use
 Read my profile's "Notes tool". If it's blank, ask once and suggest saving it with `setup`. Translate every other notes skill into that tool's own words, and say what doesn't carry over. If you don't know how the tool does something, say so and point me to its help; don't guess.
