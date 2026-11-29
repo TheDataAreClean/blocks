@@ -35,11 +35,13 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Editor and agent integrations (Cursor, VS Code) reading `library/` or `llms.txt`
 - Command-line helper to fetch the setup, list skills and update them
 - Embeddable setup button, offline docs bundle, profile import and export
+- Multiple profiles, such as work and personal, kept as separate files and switched by the person
 - Search results that show the matching line
 
 **0.6.0: new skills and a tighter loop**
 - Relaxed mode: an opt-in profile setting that lets it give a short, labelled version (rewrite, summary or draft) when asked. Strict is the default `[idea]`
 - Weekly review skill and the weekly review prompt that turns lessons into "what to change next"
+- Periodic deep review: a guided check-in across the whole setup, where the person re-decides
 - Source checker skill
 - Skill chaining
 - Accessibility statement and contrast report page
@@ -92,6 +94,7 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Learnings digest: one command that shows skills with the most open lessons or overdue reviews `[idea]`
 - `skills.json` (same switch) lists each skill's version and reviewed date `[built, untested, public at 0.2.0]`; next, a skill health page built from frontmatter (version, reviewed date, status, open lessons) `[idea]`
 - Weekly review prompt that turns logged lessons into "what to change next" `[idea]`
+- Periodic deep review: a guided check-in, every few months or when asked, across many things at once: old biases and assumptions in the profile, skills, preferences and the whole setup. The person re-decides each one, so they don't keep over-indexing on a cycle the assistant picked for them. The assistant only lays out what is there, with dates and lessons, and asks; it never changes a profile or skill on its own, and every change stays in the person's own files `[idea]`
 - Skill dependencies: a skill states which others it builds on, so setup pastes only what is needed and stays under the word limit `[idea]`
 
 ## Site and docs (more)
@@ -99,6 +102,7 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Role bundles: one paste for a role such as researcher or analyst `[idea]`
 - "Try it" with sample input next to each skill's example prompt `[idea]`
 - Profile import and export: one file to move a setup between assistant apps, with a diff `[idea]`
+- Multiple profiles: keep more than one profile, such as work and personal, and switch between them by name. Each stays a plain file the person owns and edits; nothing is shared between them or sent anywhere, and the assistant never picks a profile for them `[idea]`
 - Offline docs bundle: a zip of the plain-text docs and skills `[idea]`
 - Accessibility statement and a contrast report page `[idea]`
 - Embeddable setup button for other sites `[idea]`
