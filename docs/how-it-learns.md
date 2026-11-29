@@ -1,7 +1,7 @@
 ---
 title: How it improves
 description: Say "log that" when something misses, and the setup gets better. How it works, and where it stops.
-order: 6
+order: 7
 ---
 # How it improves
 

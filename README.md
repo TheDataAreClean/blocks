@@ -99,8 +99,10 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 |---|---|
 | `library/` | The skills, in `core/`, `roles/`, `documents/`, `edits/`, `meta/` and `notes/`. Each skill is a folder with a `SKILL.md`. |
 | `docs/` | The written pages, as markdown, one file per page. |
+| `plugin/`, `mcp/` | The installable plugin and the read-only connector, both generated from `library/`. See `mcp/README.md`. |
 | `web/` | What builds and styles the website, with an editing guide in `web/README.md`. |
-| `scripts/` | `check.sh`, which looks for anything private or tool-specific before you commit. |
+| `scripts/` | `preflight.sh`, which runs every check and test before you push, plus the scripts it calls. |
+| `FUTURE.md`, `CHANGELOG.md`, `inbox.md` | The roadmap, the full change record, and loose ideas. |
 
 Every page and skill has its raw markdown on the website at the same path: `docs/faq.md` is at `/docs/faq.md`, and a skill is at `/docs/skills/<name>.md`. Use whichever suits you, the web page or the file.
 

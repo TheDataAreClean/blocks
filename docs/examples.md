@@ -1,7 +1,7 @@
 ---
 title: Examples
 description: What using it looks like, with sentences you can copy.
-order: 4
+order: 5
 ---
 # Examples
 

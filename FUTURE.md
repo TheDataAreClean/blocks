@@ -11,8 +11,9 @@ Rules:
 - List the plugin in the Claude plugin directory, once tested (steps in `mcp/LISTING.md`)
 - List the connector in the ChatGPT directory: needs identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (steps in `mcp/LISTING.md`)
 - Trim `setup` (about 1,290 words) and `working-style` (about 960), whose `In short` is pasted into everyone's instructions
-- Cut the skills still over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `notes-maintenance`, `move-notes`, `backup-and-sync`, `feedback`
+- Cut the skills still over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `notes-maintenance`, `artist`, `vault-setup`, `plugins-and-themes`, `researcher`, `teacher`, `data-and-views`, `backup-and-sync`, `feedback`, `move-notes`
 - Per-page "copy as plain text" button
+- Strictness levels (idea, not decided; 0.2.2 or 0.3.0): give each skill a `level` (1 marks only, 2 lays out and checks, 3 may change files with a yes) and show it as a short label on its page, in `skills.json` and in the plugin and connector. Add a test that fails a skill with no level or missing its level's lines. Let a person set a level for a single skill in their own `profile.md`: tighter is always allowed, looser only up to a limit the skill sets (suggested: only `analyst`, `researcher`, `decide` and `explain`), and never past adding facts, writing the person's conclusion, or changing files without a yes. A relaxed answer says so and labels what it writes as a draft to rewrite. `adapt` translation stays the one exception. Hand-edited and documented first, `setup` support later. If built, it replaces "Relaxed mode" below, so there is one mechanism. Open: which skills may relax, how to treat `adapt`, hand-edit or `setup`, version number.
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
 
 **0.3.0: stay current**

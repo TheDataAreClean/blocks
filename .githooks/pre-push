@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a push while preflight fails. Enable once per clone: git config core.hooksPath .githooks
+exec sh "$(git rev-parse --show-toplevel)/scripts/preflight.sh"

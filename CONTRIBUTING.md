@@ -9,14 +9,17 @@ This is a small toolkit, shared as is. Changes that keep it small, plain and hon
 | `library/` | The skills: `core/`, `roles/`, `documents/`, `edits/`, `meta/`, `notes/`. Each is a folder with a `SKILL.md`. |
 | `docs/` | The written pages, as markdown. One file per page. |
 | `web/` | What builds and styles the site: `build.py`, `assets/`, `icons/`, and an editing guide in `web/README.md`. |
-| `scripts/` | `check.sh`, which looks for anything private or tool-specific. |
-| `site/` | The built site. Never edited and never committed. |
+| `scripts/` | `preflight.sh` (run it before every push), `check.sh` (private or tool-specific words), `check-docs.py` (docs agree with each other and the repo), `build-packs.py` and the tests. |
+| `plugin/`, `mcp/` | The plugin (with its marketplace file at the root) and the read-only MCP server. The plugin, the marketplace file and `mcp/src/data.json` are generated, never hand-edited. |
+| `FUTURE.md`, `CHANGELOG.md`, `inbox.md` | The roadmap (private wording), the full change record, and loose ideas. |
+| `site/` | The built site. Never edited by hand. Only `index.html`, `start.md`, `llms.txt` and `_headers` are committed, so changes to the setup text show in a pull request; `python3 web/build.py` refreshes them and a test fails if they are stale. |
 
 ## Changing a skill
 
 1. Edit its `SKILL.md`.
 2. Bump `version` and set `reviewed` in its frontmatter.
 3. Add a line to `CHANGELOG.md`.
+4. Run `python3 scripts/build-packs.py` so the plugin and server data follow.
 
 Rules for skills (original work only, no app or model names, one named recommendation) are in `AGENTS.md`.
 
@@ -27,8 +30,7 @@ Page words are in `docs/`. Colours, type and spacing are tokens in `web/assets/t
 ## Before you open a pull request
 
 ```
-python3 web/build.py     # stops on broken links and low contrast
-sh scripts/check.sh      # nothing private, no app names
+sh scripts/preflight.sh
 ```
 
-Both also run on every push.
+It rebuilds the packs and the site, checks nothing private or app-specific is included, checks the docs agree with each other (skill count, versions, URLs, roadmap, sidebar order, share images), and runs every test. The same steps run in CI on every push. To run it automatically before every push: `git config core.hooksPath .githooks`.

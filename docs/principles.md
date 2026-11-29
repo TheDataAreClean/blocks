@@ -1,7 +1,7 @@
 ---
 title: Principles
 description: The rules the toolkit follows, so your work stays yours.
-order: 3
+order: 4
 ---
 # Principles
 
