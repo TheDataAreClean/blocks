@@ -27,6 +27,10 @@ Rules for skills (original work only, no app or model names, one named recommend
 
 Page words are in `docs/`. Colours, type and spacing are tokens in `web/assets/tokens.css`. How to write each part is on the Reference page, and what each looks like is on the Style page. The full guide is `web/README.md`.
 
+## Pages must fit a phone
+
+Every page, including new ones, must fit at 375px and 320px wide with no sideways scroll. Let long words, URLs and inline code wrap, and put wide content in a scroller. `scripts/check-mobile.js` tests every built page (preflight and CI run it; it skips if Playwright isn't installed locally, so run `npm install --no-save playwright` once to get it).
+
 ## Before you open a pull request
 
 ```

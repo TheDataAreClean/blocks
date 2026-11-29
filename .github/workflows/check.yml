@@ -21,6 +21,11 @@ jobs:
         run: |
           python3 scripts/build-packs.py
           test -z "$(git status --porcelain -- plugin .claude-plugin mcp/src/data.json)" || { git status --short -- plugin .claude-plugin mcp/src/data.json; echo 'Packs are stale: run python3 scripts/build-packs.py and commit'; exit 1; }
+      - name: No page overflows a phone screen (375px and 320px)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright
+          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/check-mobile.js
       - name: Docs agree with each other (counts, versions, URLs, roadmap, share images)
         run: python3 scripts/check-docs.py
       - name: Test the MCP server
