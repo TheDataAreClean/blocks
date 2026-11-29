@@ -29,6 +29,10 @@ Say "reset" and it rereads your instructions. In a long chat, start a new one in
 
 No. The instructions are free to use and share with credit (CC BY 4.0). Your chat app's own plan applies.
 
+## Can I copy, change or share it?
+
+Yes. Everything here is licensed [CC BY 4.0](terms.md#reusing-blocks): copy it, change it, share it, even sell work built on it, as long as you credit blocks and say if you changed it. The page has a line you can paste. Your own profile and lessons are yours alone.
+
 ## Who made this?
 
 Me, [TheDataAreClean](https://thedataareclean.com). I built it for my own work and tidied it up so friends and family could use it. It's shared as is; suggestions are welcome.

@@ -39,4 +39,4 @@ Made by: [TheDataAreClean](https://thedataareclean.com)
 
 - [Privacy](privacy.md)
 - [Terms](terms.md)
-- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Reuse and credit](terms.md#reusing-blocks)

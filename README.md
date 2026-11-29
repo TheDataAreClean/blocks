@@ -119,4 +119,4 @@ Treat it as a starting point. `working-style` takes who you are and what you wan
 When an output misses, say "log that". The lesson goes into the skill's `learnings.md`, or into your chat instructions. After a few lessons, `improve-skill` folds them in. Requests that keep coming back become new skills, written from your own examples. The full loop is in [AGENTS.md](AGENTS.md).
 
 ## Licence
-[CC BY 4.0](LICENSE). Use, adapt and share with credit. © 2026 TheDataAreClean.
+[CC BY 4.0](LICENSE). Use, adapt and share with credit; [how to credit](docs/terms.md#reusing-blocks). © 2026 TheDataAreClean.
