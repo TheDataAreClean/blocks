@@ -31,7 +31,7 @@ Quiet, sharp, legible, and simple enough not to intimidate. It reads like online
 | Spacing | One scale for every margin, padding and gap: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8` in `tokens.css`). Nothing else. |
 | Type | Geist for text, Geist Mono for prompts and code, self-hosted in `web/assets/fonts/` (SIL Open Font License, `ofl.txt`). Body 17px, line height 1.65, up to 68 characters a line. Weights 400, 600, 700. |
 | Layout | Top bar (menu, brand, search, theme), left sidebar (Guide, then skills by group), content, "On this page" contents on wide screens. On a phone the sidebar is a full-screen menu. Previous and next links at the foot of each page. |
-| Components | Button, card, try-saying box, prompt with copy, details, table, pager, search. Add a new one here before using it. |
+| Components | Button, card, try-saying box, prompt with copy, details, table, pager, search, and on the Examples page: the **will / won't rows** (two lines under each prompt: "It will" with a green tick and a grey edge, "It won't" with a red cross and a red edge; quiet small-caps labels, never colour alone), the **turn-down box** (a bordered list of requests it refuses), and the **More examples card**. Add a new one here before using it. |
 | Motion | Only in the skin (above) and the menu sliding in. |
 | Accessibility | Skip link, visible focus outline in the accent, tap targets at least 44px, theme follows the system until toggled, pages read without JavaScript (search and the menu need it). |
 

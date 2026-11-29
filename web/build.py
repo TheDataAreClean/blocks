@@ -276,7 +276,8 @@ def examples_widget(h, only=None):
     cols = ["blue", "green", "yellow", "cyan", "red", "purple", "orange"]
     out = ""
     if only:
-        items = [it for it in items if re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it) and re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it).group(1) in only]
+        skill_of = lambda it: (re.search(r"<strong>Skill:?</strong>\s*(?:<[^>]+>)*([\w-]+)", it) or [0, ""])[1]
+        items = [it for it in items if skill_of(it) in only]
     for n, it in enumerate(items, 1):
         hm = re.match(r'<h3 id="([^"]+)">(.*?)</h3>(.*)', it, re.S)
         if not hm:

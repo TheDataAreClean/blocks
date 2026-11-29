@@ -252,6 +252,26 @@ class Repo(unittest.TestCase):
             dom = xml.dom.minidom.parseString(read(fd))
             self.assertGreaterEqual(len(dom.getElementsByTagName("item")) + len(dom.getElementsByTagName("entry")), 1, fd)
 
+    def test_every_example_names_a_real_skill_and_says_what_it_wont_do(self):
+        t = read(ROOT, "docs", "examples.md")
+        items = re.split(r"(?m)^### ", t.split("## Try these", 1)[1].split("\n## ", 1)[0])[1:]
+        names = {s[1] for s in skills()}
+        self.assertGreaterEqual(len(items), 6)
+        for it in items:
+            self.assertIn("**You say:**", it, it[:40])
+            self.assertIn("**It does:**", it, it[:40])
+            self.assertIn("**It won't:**", it, it[:40])
+            self.assertIn(re.search(r"\*\*Skill:\*\* ([\w-]+)", it).group(1), names, it[:40])
+
+    def test_the_website_shows_six_examples_and_the_docs_show_them_all(self):
+        n_all = len(re.findall(r"(?m)^### ", read(ROOT, "docs", "examples.md").split("## Try these", 1)[1].split("\n## ", 1)[0]))
+        web = read(SITE, "examples", "index.html")
+        docs = read(SITE, "docs", "examples", "index.html")
+        self.assertEqual(web.count("<li class=exi"), 6)
+        self.assertEqual(docs.count("<li class=exi"), n_all)
+        self.assertEqual(web.count("exr-no"), 6)
+        self.assertEqual(docs.count("exr-no"), n_all)
+
     def test_manifest_and_search_are_valid_json(self):
         json.loads(read(SITE, "site.webmanifest")); json.loads(read(SITE, "search.json"))
 
