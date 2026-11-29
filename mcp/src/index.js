@@ -51,15 +51,16 @@ const strip = (t) => t.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
 const text = (t) => ({ content: [{ type: "text", text: t }] });
 const fail = (t) => ({ ...text(t), isError: true });
 
-function callTool(name, args = {}) {
+function callTool(name, rawArgs) {
+  const args = rawArgs && typeof rawArgs === "object" && !Array.isArray(rawArgs) ? rawArgs : {};
   if (name === "list_skills") {
-    const q = (args.query || "").toLowerCase();
+    const q = (typeof args.query === "string" ? args.query : "").toLowerCase();
     const rows = data.skills.filter((s) => (!args.category || s.category === args.category) && (!q || (s.name + " " + s.description + " " + s.plain).toLowerCase().includes(q)));
     const out = rows.map((s) => ({ name: s.name, category: s.category, description: s.description, plain: s.plain, try: s.tryit, version: s.version }));
     return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }], structuredContent: { skills: out } };
   }
   if (name === "get_skill") {
-    const s = byName[args.name];
+    const s = typeof args.name === "string" && Object.hasOwn(byName, args.name) ? byName[args.name] : undefined;
     if (!s) return fail(`Unknown skill "${args.name}". Call list_skills for the names.`);
     let out = `# ${s.name} (v${s.version})\n\n${strip(s.files["SKILL.md"])}`;
     if (args.include_examples && s.files["examples.md"]) out += `\n\n---\n\n## Worked examples\n\n${s.files["examples.md"].trim()}`;
@@ -76,6 +77,7 @@ function callTool(name, args = {}) {
 
 function rpc(msg) {
   const id = msg.id;
+  if (id === undefined) return null; // a notification: no reply, whatever the method
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   const err = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   switch (msg.method) {
@@ -94,7 +96,7 @@ function rpc(msg) {
       const r = callTool(msg.params?.name, msg.params?.arguments);
       return r ? ok(r) : err(-32602, `Unknown tool: ${msg.params?.name}`);
     }
-    default: return id === undefined ? null : err(-32601, `Method not found: ${msg.method}`);
+    default: return err(-32601, `Method not found: ${msg.method}`);
   }
 }
 

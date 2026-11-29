@@ -25,7 +25,8 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 8. **Every edit to a `SKILL.md`** bumps `metadata.version`, sets `metadata.reviewed`, and gets a line in `CHANGELOG.md`. New skills go in the `README.md` catalogue and the `plain` and `try` lines in the skill's frontmatter. Then run `python3 web/build.py`.
 9. **Don't edit a skill to fix a one-off.** Log it in `learnings.md`.
 10. **Retire, don't delete:** set `status: retired`.
-11. **In the owner's Obsidian vault:** no links across vaults or back to Notion, and no plugin installs unless asked.
+11. **Generated, never hand-edited:** the plugin folders (`plugin/` and the marketplace folder at the root) and `mcp/src/data.json` come from `library/` via `python3 scripts/build-packs.py` (run it after any skill edit; CI fails if they are stale). They never include `profile.md` or `learnings.md`. The read-only MCP server is in `mcp/`, the install notes in `mcp/README.md`.
+12. **In the owner's Obsidian vault:** no links across vaults or back to Notion, and no plugin installs unless asked.
 
 ## Frontmatter
 ```yaml
