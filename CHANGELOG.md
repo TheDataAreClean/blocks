@@ -26,7 +26,7 @@ What changed in the skills and the site, newest first.
 - Changed `explain` (version 5): when I give my own understanding, it says what I got right and wrong first, which the Examples page promises.
 - Changed the skills to strict by default (`working-style`, `edit-text`, `adapt`, `summarise`, `plan`, `decide`, `meeting-notes`, `artist`, `writer`, `feedback`, `researcher`, `status-update`, `agenda`, `document-formats`, `reading-notes`; each one version up, reviewed 2026-11-29): they mark fixes, gaps and questions, or sort the person's own notes under headings, and the person writes the text. They never write a rewrite, summary, edit or draft, even on request. Translation is the one stated exception, in `adapt`. `writer` has an outline command in place of draft, and the document skills now sort notes under headings instead of writing documents. Updated their `plain` and `try` lines, the README catalogue, the FAQ, the principles page and the matching Examples.
 - Added a "Relaxed mode" idea to `FUTURE.md` and `docs/roadmap.md` (an opt-in setting for a short labelled version on request).
-- Changed the release numbers: what was 1.0.0 is now 0.1.0, 1.1.0 is 0.1.1, 1.2.0 is 0.1.2 and the release before this one, 2.0.0, is 0.2.0. Version 1.0.0 is kept for a later release, and the roadmap in `FUTURE.md` is renumbered to match.
+- Changed the release numbers: what was 1.0.0 is now 0.1.0, 1.1.0 is 0.1.1, 1.2.0 is 0.1.2 and this release, first called 2.0.0, is 0.2.0. Version 1.0.0 is kept for a later release, and the roadmap in `FUTURE.md` is renumbered to match.
 - Changed the plugin, marketplace and server version to 0.2.0.
 
 ## v0.1.2 (2026-11-29)
