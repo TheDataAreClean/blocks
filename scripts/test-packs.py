@@ -172,9 +172,11 @@ class Site(unittest.TestCase):
             self.assertIn(needle, t)
         self.assertTrue(os.path.exists(os.path.join(SITE, "docs", "connect.md")))
 
-    def test_public_changelog_has_a_2_0_0_entry_matching_the_pack_version(self):
-        self.assertRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## 2\.0\.0 · ")
-        self.assertEqual(load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"], "0.1.3")
+    def test_public_changelog_has_an_entry_matching_the_pack_version(self):
+        v = load_json(PLUGIN, ".claude-plugin", "plugin.json")["version"]
+        self.assertRegex(read(ROOT, "docs", "changelog.md"), r"(?m)^## " + re.escape(v) + " · ")
+        self.assertRegex(read(ROOT, "CHANGELOG.md"), r"(?m)^## v" + re.escape(v) + r" \(")
+        self.assertEqual(load_json(ROOT, ".claude-plugin", "marketplace.json")["plugins"][0]["version"], v)
 
 
 if __name__ == "__main__":
