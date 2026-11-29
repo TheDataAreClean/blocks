@@ -102,7 +102,7 @@ The logo, the pile of bricks, the footer yard and the favicon are drawn in `web/
 ## Before you commit
 
 1. `sh web/dev.sh` and look through the pages, in light and dark and on a narrow window.
-2. `sh scripts/preflight.sh`: runs every check below in one go (build, packs, privacy, docs consistency and all tests).
+2. `sh scripts/preflight.sh`: runs every check below in one go (build, packs, privacy, docs consistency, no page wider than a phone screen, and all tests).
 3. Add a line to `CHANGELOG.md`.
 
 A push also runs these checks on GitHub (`.github/workflows/check.yml`).

@@ -9,7 +9,7 @@ This is a small toolkit, shared as is. Changes that keep it small, plain and hon
 | `library/` | The skills: `core/`, `roles/`, `documents/`, `edits/`, `meta/`, `notes/`. Each is a folder with a `SKILL.md`. |
 | `docs/` | The written pages, as markdown. One file per page. |
 | `web/` | What builds and styles the site: `build.py`, `assets/`, `icons/`, and an editing guide in `web/README.md`. |
-| `scripts/` | `preflight.sh` (run it before every push), `check.sh` (private or tool-specific words), `check-docs.py` (docs agree with each other and the repo), `build-packs.py` and the tests. |
+| `scripts/` | `preflight.sh` (run it before every push), `check.sh` (private or tool-specific words), `check-docs.py` (docs agree with each other and the repo), `check-mobile.js` (no page overflows a phone screen), `build-packs.py` and the tests. |
 | `plugin/`, `mcp/` | The plugin (with its marketplace file at the root) and the read-only MCP server. The plugin, the marketplace file and `mcp/src/data.json` are generated, never hand-edited. |
 | `FUTURE.md`, `CHANGELOG.md`, `inbox.md` | The roadmap (private wording), the full change record, and loose ideas. |
 | `site/` | The built site. Never edited by hand. Only `index.html`, `start.md`, `llms.txt` and `_headers` are committed, so changes to the setup text show in a pull request; `python3 web/build.py` refreshes them and a test fails if they are stale. |
