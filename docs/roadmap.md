@@ -26,7 +26,7 @@ Things that might come next. These are ideas, not promises, and they will change
 
 ## Stay in bounds
 
-- **A strict mode.** A setting in your profile for firmer boundaries: your assistant only marks, asks and points, and never writes a rewrite, summary or draft, even if you ask.
+- **A relaxed mode.** Skills are strict by default: your assistant marks, asks and points, and never writes a rewrite, summary or draft for you. An opt-in setting in your profile could let it give a short, labelled version if you want one.
 
 ## Share what works
 

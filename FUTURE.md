@@ -38,7 +38,7 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Search results that show the matching line
 
 **2.4.0: new skills and a tighter loop**
-- Strict mode: a setting in the profile that tightens the boundaries. Marks and questions only, no rewrites, summaries or drafts even on request, and a refusal line when asked to originate work `[idea]`
+- Relaxed mode: an opt-in profile setting that lets it give a short, labelled version (rewrite, summary or draft) when asked. Strict is the default `[idea]`
 - Weekly review skill and the weekly review prompt that turns lessons into "what to change next"
 - Source checker skill
 - Skill chaining
@@ -82,7 +82,7 @@ Every idea below is placed in a release. Dates are not promised, and a bundle ca
 - Decide whether to allow or block AI crawlers (today they are allowed, and `llms.txt` is published on purpose) `[idea]`
 
 ## Skills
-- Strict mode: a profile setting with firmer boundaries (marks and questions only, never finished text, even on request) for people who want blocks to stay strictly on their own work `[idea]`
+- Relaxed mode: an opt-in profile setting for people who want a short labelled version on request. Strict (marks and questions only) is the default since 2.0.0 `[idea]`
 - Weekly review: reads the person's own notes from the week and lists open loops, stale items and what moved `[idea]`
 - Source checker: flags claims in a draft with no source, and quotes that don't match, without adding facts `[idea]`
 - Skill chaining: named sequences, such as `meeting-notes` then `edit-text` `[idea]`

@@ -24,8 +24,8 @@ What changed in the skills and the site, newest first.
 - Changed `web/build.py` to publish `blocks-skills.zip` and `skills.json` on every build; the `BLOCKS_PUBLISH_PACKS` switch is gone.
 - Fixed the plugin install lines in the generated plugin README to `/plugin marketplace add TheDataAreClean/blocks` then `/plugin install blocks@blocks`.
 - Changed `explain` (version 5): when I give my own understanding, it says what I got right and wrong first, which the Examples page promises.
-- Changed nine skills to "mark and ask by default" (`working-style`, `edit-text`, `adapt`, `summarise`, `plan`, `decide`, `meeting-notes`, `artist`, `writer`; each one version up, reviewed 2026-11-29): they point out fixes, gaps and questions and the person writes the text. A rewrite, summary or draft comes only on an explicit request, kept short and labelled as the assistant's version. Updated their `plain` and `try` lines and the matching Examples.
-- Added a "Strict mode" idea to `FUTURE.md` and `docs/roadmap.md` (marks and questions only, no finished text even on request).
+- Changed nine skills to strict by default (`working-style`, `edit-text`, `adapt`, `summarise`, `plan`, `decide`, `meeting-notes`, `artist`, `writer`, plus `feedback`; each one version up, reviewed 2026-11-29): they mark fixes, gaps and questions and the person writes the text. They never write a rewrite, summary, edit or draft, even on request. `writer` has an outline command in place of draft. Updated their `plain` and `try` lines and the matching Examples.
+- Added a "Relaxed mode" idea to `FUTURE.md` and `docs/roadmap.md` (an opt-in setting for a short labelled version on request).
 - Changed the plugin, marketplace and server version to 2.0.0.
 
 ## v1.2.0 (2026-11-29)

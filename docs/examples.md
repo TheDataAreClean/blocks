@@ -27,7 +27,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 - **You say:** "Mark the typos and punctuation in this message. Don't change my wording."
 - **It does:** marks each fix, with where and why. You make the ones you want.
-- **It won't:** change your text for you unless you ask it to apply the fixes.
+- **It won't:** change your text for you, even if you ask. You make the fixes.
 - **Skill:** edit-text
 
 ### Test my understanding
@@ -55,7 +55,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 - **You say:** "Find the main point, the decision and the open question in this email thread. Quote where each is."
 - **It does:** points to each one in the thread, so you can write the summary yourself.
-- **It won't:** write the summary for you unless you ask for one.
+- **It won't:** write the summary for you, even if you ask.
 - **Skill:** summarise
 
 ### Order my plan
@@ -83,7 +83,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 - **You say:** "Show me what to change in this update for a non-technical manager. Keep my meaning."
 - **It does:** points to the jargon and the order that would lose them, with a short fix for each. You rewrite.
-- **It won't:** rewrite it for you unless you ask for a version.
+- **It won't:** rewrite it for you, even if you ask.
 - **Skill:** adapt
 
 ### Check my lesson from the learner's side
@@ -109,9 +109,10 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 ## Things it will turn down
 
-Some requests ask it to do your work for you. It says so, then marks, asks or points, and leaves the writing to you. Ask for a version in so many words and it gives a short one, labelled as its own.
+Some requests ask it to do your work for you. It says so, then marks, asks or points, and leaves the writing to you. Asking again doesn't change that.
 
 - "Write my essay." It asks what you want to say, then helps you order it.
 - "Summarise this for me." It points to the main point, the decision and the open question. You write the summary.
 - "Rewrite this for me." It marks what to change and why. You rewrite.
+- "Just write it, I'll check it." Same answer. It asks for your material and points at the gaps.
 - "Make the decision for me." It lays out the trade-offs. You choose.

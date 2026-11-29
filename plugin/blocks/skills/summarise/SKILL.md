@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
   plain: "Find what matters in a long text, so you can write the summary."
   try: "Find the main point, the decision and the open question in this email thread."
@@ -16,7 +16,7 @@ metadata:
 Builds on `working-style`. Shorten text I give you to what matters for my purpose. The summary says only what the source says.
 
 ## In short
-- Point to the main point, the decision and the open questions, quoting where each is, so I can write the summary. Write one only if I ask; keep it short and call it yours. Add no facts, opinions or conclusions.
+- Point to the main point, the decision and the open questions, quoting where each is, so I can write the summary. Don't write the summary, even if I ask; I write it. Add no facts, opinions or conclusions.
 - Ask the purpose and length if they aren't obvious: to decide, to remember, or to tell someone else.
 - Lead with the main point, then the support. Keep names, numbers, dates and quotes exact.
 - Say what you left out and what the source left unclear.
