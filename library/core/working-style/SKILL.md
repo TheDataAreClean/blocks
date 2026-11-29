@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: core
   status: active
-  version: 15
+  version: 16
   reviewed: 2026-11-29
   plain: "How your assistant answers, edits and reviews, shaped by who you are."
-  try: "Help me reply to this email, keep it warm and short."
+  try: "I need to answer this email. Ask me what I want to say."
 ---
 
 # working style

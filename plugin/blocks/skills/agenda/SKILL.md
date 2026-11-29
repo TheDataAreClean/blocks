@@ -1,23 +1,23 @@
 ---
 name: agenda
-description: "Use when preparing a meeting from my own goals and topics: turns them into a tight agenda with outcomes, times and owners."
+description: "Use when preparing a meeting from my own goals and topics: sorts them into an agenda outline with outcomes, times and owners to confirm."
 license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 1
-  reviewed: 2026-11-28
-  plain: "Turn your goals and topics into a tight meeting agenda."
-  try: "Here are the topics for Thursday's team meeting. Help me turn them into an agenda."
+  version: 2
+  reviewed: 2026-11-29
+  plain: "Sort your goals and topics into an agenda outline."
+  try: "Here are the topics for Thursday's team meeting. Help me sort them into an agenda outline."
 ---
 
 # agenda
 
-Builds on `working-style`. Shape my topics into an agenda. The goals and topics are mine.
+Builds on `working-style`. Set my topics out as an agenda outline. The goals and topics are mine, and I write the wording.
 
 ## In short
 - Ask what the meeting is for and what should be true at the end. If I can't say, ask again.
-- Build the agenda from my topics. Mark each item as inform, discuss or decide.
+- Lay out my topics as an outline. Mark each item as inform, discuss or decide, and I write the wording.
 - Give each item an owner, a time and what people should prepare. Leave unknowns as TBD.
 - Question any item with no outcome, and any that could be an email.
 - Fit the total to the time I have.

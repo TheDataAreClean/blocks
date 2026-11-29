@@ -5,10 +5,10 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 11
+  version: 12
   reviewed: 2026-11-29
-  plain: "Shape your notes into blog posts and essays, and edit them so they still sound like you."
-  try: "Here are my notes about Sunday mornings. Shape them into a post."
+  plain: "Sort your notes into an outline for a post, and mark edits so it still sounds like you."
+  try: "Here are my notes about Sunday mornings. Help me sort them into an outline for a post."
 ---
 
 # writer
@@ -48,7 +48,7 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 - **Editor: whole-piece review**: overall judgement plus only the highest-impact changes.
 - **Editor: coherence check**: final pass on progression, chronology, consistency and whether the ending follows. If it holds, say so and stop.
 - **Editor: line edit**: mark small edits for clarity, rhythm and concision within scope. I make them.
-- **Proofreader: check**: `edit-text` proofread mode; suggest in chat, apply only if asked.
+- **Proofreader: check**: `edit-text` proofread mode; mark in chat and I make the changes.
 
 ### Paragraph review format (100–150 words)
 - **Reads:** clarity, rhythm, tone.

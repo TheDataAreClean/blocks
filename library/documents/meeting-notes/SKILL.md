@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 5
+  version: 6
   reviewed: 2026-11-29
   plain: "Sort your transcript or rough notes into clear notes, or tidy your own agenda."
   try: "Sort this transcript into meeting notes, using my words."
@@ -13,19 +13,19 @@ metadata:
 
 # meeting notes
 
-Builds on `working-style`. Pick the meeting type below, then use it to tighten my agenda before the meeting or to write notes from my transcript or notes after it.
+Builds on `working-style`. Pick the meeting type below, then use it to sort my agenda before the meeting, or my transcript or notes after it, under its headings in my words. I write the sentences.
 
 ## In short
 - Pick the meeting type. Open with the purpose, then use that type's headings only where the meeting covered them.
-- Synthesise, don't transcribe.
+- Group and trim what I wrote; don't write new sentences.
 - Sort and group what I wrote into the headings, using my words. Mark what's missing and ask; don't write new sentences.
 - Never invent owners, dates or decisions. Call a decision final only if it clearly was.
 
-## Writing notes
-Input is usually a transcript or rough notes; the output is the meeting note.
+## Sorting notes
+Input is usually a transcript or rough notes; the output is those notes sorted under the headings, in my words.
 - Open with the purpose in one or two lines.
 - Use the type's **Record** items as headings, only where the meeting covered them.
-- Synthesise; don't transcribe.
+- Group and trim what was said; don't write new sentences, and don't transcribe everything.
 - Never invent owners, dates, decisions or certainty.
 
 ## Discovery and exploration

@@ -25,6 +25,10 @@ Yes. Say "continue setup" to add skills or change your profile, or show it two e
 
 Say "reset" and it rereads your instructions. In a long chat, start a new one in the same project. If it keeps happening, the instructions may be too long for your app's box; say "update my instructions" and ask it to shorten them.
 
+## Can I ask it to just write it?
+
+No. It marks what to change, asks what's missing and points at the gaps, and you write the text. If you ask it to write, rewrite or summarise your work, it says so in a line and helps you do it yourself. That is the point of *blocks*: the work stays yours. A looser, opt-in mode is on the [future ideas](roadmap.md) list.
+
 ## Does it cost anything?
 
 No. The instructions are free to use and share with credit (CC BY 4.0). Your chat app's own plan applies.

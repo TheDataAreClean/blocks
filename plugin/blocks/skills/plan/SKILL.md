@@ -5,9 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 2
+  version: 3
   reviewed: 2026-11-29
-  plain: "Turn your goal and notes into an ordered plan you can commit to."
+  plain: "Order your goal and notes into a plan you can commit to."
   try: "Here are my notes for moving house in March. Help me order them into a plan."
 ---
 

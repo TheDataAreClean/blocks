@@ -5,9 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 9
+  version: 10
   reviewed: 2026-11-29
-  plain: "Develop an idea you've started into drafts, concepts and workshops. Opens options before picking one."
+  plain: "Develop an idea you've started into directions, concepts and workshops. Opens options before picking one."
   try: "I have a rough idea for a birthday zine. Give me three directions."
 ---
 

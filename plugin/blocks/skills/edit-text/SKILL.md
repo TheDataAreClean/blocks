@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 5
+  version: 6
   reviewed: 2026-11-29
   plain: "Mark fixes to a piece of text: improve, proofread, simplify or tidy."
   try: "Proofread this paragraph."
@@ -44,7 +44,7 @@ So a general reader gets it on first read (around grade 7–9).
 - Keep headings and lists unless they hurt clarity. Where something is ambiguous, keep the safest reading.
 
 ## Reformat
-For skimming, without changing the words (no proofreading).
+For skimming, without changing the words (no proofreading). Mark where to join, split or add headings; I make the changes.
 - Join broken lines; turn real line breaks into separate blocks.
 - Turn dash lines into bullets. Break up walls of text and add headings for distinct sections.
 - Ignore typographic nits like smart quotes.
