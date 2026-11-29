@@ -31,7 +31,7 @@ No. The instructions are free to use and share with credit (CC BY 4.0). Your cha
 
 ## Can I copy, change or share it?
 
-Yes. Everything here is licensed [CC BY 4.0](terms.md#reusing-blocks): copy it, change it, share it, even sell work built on it, as long as you credit blocks and say if you changed it. The page has a line you can paste. Your own profile and lessons are yours alone.
+Yes. Everything here is licensed [CC BY 4.0](terms.md#reusing-blocks): copy it, change it, share it, even sell work built on it, as long as you credit *blocks* and say if you changed it. The page has a line you can paste. Your own profile and lessons are yours alone.
 
 ## Who made this?
 

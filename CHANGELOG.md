@@ -15,6 +15,7 @@ What changed in the skills and the site, newest first.
 
 - Added the page `docs/connect.md` ("Connect your tools"): the plugin install lines, the connector address, and the zip and skills list, in the Start group of the sidebar.
 - Changed the website footer to a brand column and three link columns, Guide, Project and Legal (privacy and terms are in Legal); they are the `###` sections of `docs/_site.md`.
+- Changed the docs to write the brand as *blocks* (italics) in running text, with a rule in `DESIGN.md`.
 - Added a "Reusing blocks" section to `docs/terms.md` (what CC BY 4.0 lets people do, how to credit, an example line), an FAQ answer, and a footer link to it in place of the bare licence link.
 - Added `docs/privacy.md` and `docs/terms.md`, and `mcp/LISTING.md` (how to submit to the official plugin directories, moved to FUTURE.md as a later step).
 - Changed twelve skills to meet rule 6: each now opens with an `## In short` of three to five bullets (new on `learn`, `improve-skill`, `new-skill`, `setup`, `tidy-docs`, `data-and-views`, `notes-maintenance`, `plugins-and-themes`, `vault-setup`; trimmed on `working-style`, `backup-and-sync`, `notes-practice`). Each bumped one version and reviewed 2026-11-29. A test now fails if any skill loses its In short.

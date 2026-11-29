@@ -5,7 +5,7 @@ order: 9
 ---
 # Future ideas
 
-Things that might come next. These are ideas, not promises, and they will change as people use blocks.
+Things that might come next. These are ideas, not promises, and they will change as people use *blocks*.
 
 ## Use it without visiting the site
 

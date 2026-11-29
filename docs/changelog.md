@@ -5,11 +5,11 @@ order: 11
 ---
 # Changelog
 
-What is new in each version of blocks, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
+What is new in each version of *blocks*, newest first. This page lists changes you can see or use: new skills, new pages and new ways to start. Small fixes and behind-the-scenes work are left out. Versions use three numbers, like 1.2.3: the first for big changes, the second for new things, the third for fixes. You can follow along with the [feed](/changelog/rss.xml).
 
 ## 2.0.0 · 2026-11-29
 
-blocks now connects to the tools you already use.
+*blocks* now connects to the tools you already use.
 
 ### Added
 

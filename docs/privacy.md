@@ -5,7 +5,7 @@ order: 12
 ---
 # Privacy
 
-Short version: blocks collects nothing about you. There are no accounts, no tracking, no analytics and no advertising.
+Short version: *blocks* collects nothing about you. There are no accounts, no tracking, no analytics and no advertising.
 
 ## The website
 - It is a set of static pages. There is nothing to sign in to and no form that sends your data to us.

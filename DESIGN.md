@@ -4,6 +4,7 @@ The rulebook for the site and every word in this repo. If something isn't here, 
 
 ## Positioning
 - **Name:** blocks, at blocks.thedataareclean.com. The repo is still `skills`; each block is a skill, and you build your own set from them.
+- **Writing the name:** in running text of the docs, write the brand in italics and lowercase, *blocks*. Leave it plain in headings, titles, code, links and addresses, and where it is an ordinary noun (a block is a skill).
 - **What it is:** a small toolkit for working with AI. The instructions I use, shared in case they help others.
 - **For:** non-technical people who want an assistant that's easier to talk to, and technical people who want a simple system to build on.
 - **Stance:** honest and modest. It's a tool set I find useful, not a solution to anyone's problems. You keep doing the thinking.
