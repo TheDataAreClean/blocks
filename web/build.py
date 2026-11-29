@@ -932,6 +932,16 @@ def clean_url(u):
     return "/" + path + "/" + frag
 
 
+def external_links(html):
+    """Links to other sites open in a new tab (and can't reach back to this page)."""
+    def fix(m):
+        tag = m.group(0)
+        if "target=" in tag or m.group(1).startswith(SITE):
+            return tag
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+    return re.sub(r'<a\b[^>]*?\bhref="(https?://[^"]*)"[^>]*>', fix, html)
+
+
 def clean_links(h):
     return re.sub(r'href="(/[^"]*?\.html(?:#[^"]*)?)"', lambda m: f'href="{clean_url(m.group(1))}"', h)
 
@@ -1134,6 +1144,7 @@ def main():
     def w(p, t):
         if p.endswith(".html"):  # clean URLs: /start/ not /start.html (the 404 page keeps its file name)
             t = clean_links(t)
+            t = external_links(t)
             if not p.endswith("index.html") and p != "404.html":
                 p = p[:-5] + "/index.html"
         full = os.path.join(out, p)

@@ -17,6 +17,7 @@ What changed in the skills and the site, newest first.
 - Added `profile.example.md` (setup questions) to `analyst`, `artist`, `researcher` and `teacher`, as `writer` has.
 - Changed the `try` line ("Try saying") on all five roles to ask for marks and questions and leave the writing to me (each one version up again: `writer` 14, `analyst` 3, `artist` 12, `researcher` 8, `teacher` 3).
 - Changed the docs footer to the tagline and three links (GitHub, Privacy, Terms); the full link columns stay on the website footer.
+- Changed the website build so every link to another site opens in a new tab (`target="_blank"` with `rel="noopener noreferrer"`), including the footer's Made by link.
 - Fixed `writer`: the paragraph review no longer offers a suggested version, and "draft" wording now says work from my notes.
 
 ## v0.2.0 (2026-11-29)
