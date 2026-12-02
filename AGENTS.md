@@ -12,6 +12,7 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 4. Precedence: what the person says now, then the skill, then `working-style`.
 5. If an output misses or the person corrects it, offer to log it with `learn`.
 6. When you load a skill that has three or more `open` learnings, or was `reviewed` over 90 days ago, say so in one line and offer `improve-skill`. Once; don't nag.
+7. If the person's `working-style` profile has a check-in date that has passed, offer the check-in once at the start of a chat (see `improve-skill`). Never mid-task, and never change anything without a yes that names the change.
 
 ## Rules for editing
 0. **Original work:** these skills help with the person's own work. Start from their material, never present invented facts, quotes, sources or memories as real, and leave decisions to them. A skill refines, organises, checks or explains what the person already made. It never writes something from nothing for them. Word skill descriptions and README lines the same way: "turn my notes into", not "write me a".

@@ -328,6 +328,17 @@ class Repo(unittest.TestCase):
             self.assertIn(w, step, f"setup's 'How this gets better' step is missing: {w}")
         self.assertIn("Step 3 of 6", t)
 
+    def test_check_in_and_log_that_explain_what_happens_next(self):
+        imp = read(ROOT, "library", "meta", "improve-skill", "SKILL.md")
+        for w in ("## Check in", "start now", "later", "skip this one", "never", "yes that names the change", "Recap"):
+            self.assertIn(w, imp, f"improve-skill check in is missing: {w}")
+        learn = read(ROOT, "library", "meta", "learn", "SKILL.md")
+        for w in ("what happens next", "update my instructions", "check-in"):
+            self.assertIn(w, learn, f"learn is missing: {w}")
+        setup = read(ROOT, "library", "meta", "setup", "SKILL.md")
+        self.assertIn("offer a check-in once at the start of a chat", setup)
+        self.assertIn("yes that names the change", setup)
+
     def test_walkthrough_rules_are_written_down(self):
         style, agents = read(ROOT, "docs", "style.md"), read(ROOT, "AGENTS.md")
         self.assertIn("## Walkthroughs", style)
