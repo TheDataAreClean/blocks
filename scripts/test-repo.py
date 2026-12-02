@@ -321,6 +321,13 @@ class Repo(unittest.TestCase):
         banned = re.compile(r"\b(yaml|frontmatter|repo|repos|prompt|token|tokens|mcp|json)\b", re.I)
         self.assertEqual(banned.findall(steps), [], "technical words in the start page steps")
 
+    def test_setup_explains_log_that_and_the_check_in_early(self):
+        t = read(ROOT, "library", "meta", "setup", "SKILL.md")
+        step = t.split("**How this gets better.**", 1)[1].split("\n6. ", 1)[0]
+        for w in ("log that", "check-in", "every week", "every month", "never", "yes that names the change"):
+            self.assertIn(w, step, f"setup's 'How this gets better' step is missing: {w}")
+        self.assertIn("Step 3 of 6", t)
+
     def test_walkthrough_rules_are_written_down(self):
         style, agents = read(ROOT, "docs", "style.md"), read(ROOT, "AGENTS.md")
         self.assertIn("## Walkthroughs", style)
