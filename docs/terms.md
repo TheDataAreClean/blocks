@@ -1,7 +1,7 @@
 ---
 title: Terms
 description: The plain terms for using blocks: free to copy and change, with credit, and no warranty.
-order: 15
+order: 16
 ---
 # Terms
 

@@ -286,6 +286,33 @@ class Repo(unittest.TestCase):
             t = read(SITE, f)
             self.assertGreater(len(t), 200)
 
+    def test_every_skill_has_a_level_and_the_line_that_goes_with_it(self):
+        """Strictness levels (docs/strictness.md): 1 marks only, 2 answers from my material, 3 changes files only with my yes."""
+        for cat, name, d, fm, act in active():
+            if not act or name == "working-style":
+                continue
+            m = re.search(r"^\s*level:\s*(\d+)\s*$", fm, re.M)
+            self.assertIsNotNone(m, f"{name}: no `level:` in frontmatter")
+            level = int(m.group(1))
+            self.assertIn(level, (1, 2, 3), f"{name}: level must be 1, 2 or 3")
+            t = read(d, "SKILL.md")
+            short = re.split(r"\n## ", t.split("## In short", 1)[1], maxsplit=1)[0]
+            if level in (1, 2):
+                self.assertIn("even if I ask", short, f"{name}: Level {level} needs the 'even if I ask' line in In short")
+                for sec in ("Questions", "Voice", "Example", "Done when", "Avoid"):
+                    self.assertIn(f"## {sec}", t, f"{name}: Level {level} needs a {sec} section")
+            else:
+                self.assertIn("a yes that names", short, f"{name}: Level 3 needs 'a yes that names the change' in In short")
+                for sec in ("Example", "Done when", "Avoid"):
+                    self.assertIn(f"## {sec}", t, f"{name}: Level 3 needs a {sec} section")
+
+    def test_skills_json_carries_levels(self):
+        data = json.loads(read(SITE, "skills.json"))
+        for k in data["skills"]:
+            if k["name"] != "working-style":
+                self.assertIn(k["level"], (1, 2, 3), k["name"])
+                self.assertTrue(k["level_label"], k["name"])
+
     def test_start_page_steps_use_plain_words(self):
         # Walkthrough rule 7 (docs/style.md): the steps a person follows avoid technical words.
         t = read(ROOT, "docs", "start.md")

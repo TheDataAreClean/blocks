@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 5
-  reviewed: 2026-11-29
+  level: 1
+  version: 6
+  reviewed: 2026-12-02
   plain: "Find what matters in a long text, so you can write the summary."
   try: "Find the main point, the decision and the open question in this email thread."
 ---

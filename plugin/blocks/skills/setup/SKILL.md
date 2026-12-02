@@ -5,7 +5,8 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 15
+  level: 3
+  version: 16
   reviewed: 2026-12-02
   plain: "Gets you set up, one question at a time."
   try: "Set me up."
@@ -22,7 +23,7 @@ Talk in plain words. Don't mention files, folders, repos, YAML or "skills" unles
 - Never invent profile content, and never save a sample answer as mine. Scan for SAMPLE or (sample) before handing anything over.
 - Pick the mode first: chat mode if you can't save files, files mode if you can.
 - Chat mode ends with one block to paste into the project's instructions, under about 800 words, with the loop at the end.
-- Files mode saves each profile as `profile.md` beside its skill, and asks before overwriting. Never share a profile outside my own setup.
+- Files mode saves each profile as `profile.md` beside its skill, only after a yes that names the change. Never share a profile outside my own setup.
 
 ## Pick the mode
 - **Chat mode:** you can't save files (a chat app, often on a phone). Most people.
@@ -61,5 +62,11 @@ After step 4, hand over **one block** to paste into the project's instructions, 
 - Never share a profile outside their own setup, and never invent profile content.
 - Keep each message short. This is a conversation, not a form.
 
+## Example
+Person: "I teach evening classes and keep lesson notes in a phone app." Setup: asks how they see themselves, picks `teacher` and `notes-practice`, asks the `teacher` profile questions one at a time, shows the profile and waits, then hands over one block with where to paste it and what they should see at the end.
+
 ## Done when
 My profile has only answers I gave, nothing marked SAMPLE is left unasked, I saw the result before it was saved or handed over, and nothing is shared outside my own setup.
+
+## Avoid
+Two questions in one message, jargon, saving or sharing anything before I have seen it, and treating a sample as my answer.

@@ -1,7 +1,7 @@
 ---
 title: Changelog
 description: What changed in each version of blocks.
-order: 13
+order: 14
 ---
 # Changelog
 

@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 6
-  reviewed: 2026-11-29
+  level: 1
+  version: 7
+  reviewed: 2026-12-02
   plain: "Sort your notes under the headings of a brief, memo, recommendation, research summary or test case."
   try: "Sort these notes under the headings of a one-page brief for our new menu launch."
 ---

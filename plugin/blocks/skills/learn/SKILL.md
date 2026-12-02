@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 5
-  reviewed: 2026-11-29
+  level: 3
+  version: 6
+  reviewed: 2026-12-02
   plain: "Remembers what to do differently when you say \"log that\"."
   try: "That was too long. Log that."
 ---
@@ -18,7 +19,7 @@ Capture one lesson so a skill gets better next time. Don't edit the skill here; 
 In a chat app with no files, add the line under My lessons in the instructions block, name the skill it belongs to, and show it. The steps below are for files.
 
 ## In short
-- Capture one lesson so a skill gets better next time. Don't edit the skill here; that's `improve-skill`.
+- Capture one lesson so a skill gets better next time. The row is the only change, made when I say "log that"; anything else needs a yes that names the change. Don't edit the skill here; that's `improve-skill`.
 - Name the skill it belongs to. If none fits, add a row to `inbox.md` instead.
 - Add a row at the top of that skill's `learnings.md`: date, `open`, what happened (quote the correction), and what should change as an instruction.
 - Keep it reusable. "Don't use em dashes in titles" works; "fix the Tuesday memo" doesn't. If the lesson is already open, add the new date to its row.

@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 3
-  reviewed: 2026-11-29
+  level: 1
+  version: 4
+  reviewed: 2026-12-02
   plain: "Sort your goals and topics into an agenda outline."
   try: "Here are the topics for Thursday's team meeting. Help me sort them into an agenda outline."
 ---

@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 4
-  reviewed: 2026-11-29
+  level: 1
+  version: 5
+  reviewed: 2026-12-02
   plain: "Order your goal and notes into a plan you can commit to."
   try: "Here are my notes for moving house in March. Help me order them into a plan."
 ---

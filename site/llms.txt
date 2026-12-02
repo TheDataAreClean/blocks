@@ -8,6 +8,7 @@
 - [Set it up yourself](https://blocks.thedataareclean.com/docs/set-up-yourself.md): Use the skills without the guided setup: copy what you want, fill in a profile, keep your own lessons.
 - [Connect your tools](https://blocks.thedataareclean.com/docs/connect.md): Use blocks from an assistant that reads plugins or connectors, or download the skills as one file.
 - [Principles](https://blocks.thedataareclean.com/docs/principles.md): The rules the toolkit follows, so your work stays yours.
+- [Strictness levels](https://blocks.thedataareclean.com/docs/strictness.md): How much each skill will do for you, in three levels, and what none of them will ever do without your yes.
 - [Examples](https://blocks.thedataareclean.com/docs/examples.md): What using it looks like, with sentences you can copy.
 - [Skills](https://blocks.thedataareclean.com/docs/skills.md): Everything in the toolkit.
 - [How it improves](https://blocks.thedataareclean.com/docs/how-it-learns.md): Say "log that" when something misses, and the setup gets better. How it works, and where it stops.

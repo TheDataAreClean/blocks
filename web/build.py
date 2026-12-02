@@ -341,7 +341,7 @@ def site_href(target):
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
     ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
-    ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
+    ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
     ("Help and reference", ["faq", "reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
@@ -1225,7 +1225,7 @@ def main():
                     full = os.path.join(base, n)
                     z.writestr(zipfile.ZipInfo(os.path.relpath(full, pack).replace(os.sep, "/"), (1980, 1, 1, 0, 0, 0)), open(full, "rb").read())
         packed = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
-        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
+        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], **({"level": k["level"], "level_label": k["level_label"]} if k.get("level") else {}), url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
     w("_headers", "/changelog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n")
     # Copy the new build over site/ and then remove files that no longer exist. Nothing is deleted first, so a
     # preview server never sees an empty folder. Files whose content is unchanged are left alone (less sync churn),

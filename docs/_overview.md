@@ -20,6 +20,7 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 ## Browse
 
 - [Skills](skills.md): every skill, grouped by job.
+- [Strictness levels](strictness.md): how much each skill will do for you.
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
 - [Reference](reference.md) and [Style](style.md): the standard and the design rules.

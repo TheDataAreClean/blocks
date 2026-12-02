@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 5
-  reviewed: 2026-11-29
+  level: 1
+  version: 6
+  reviewed: 2026-12-02
   plain: "Find what to change for another reader, tone or language, keeping your voice."
   try: "Show me what to change in this update for a non-technical manager."
 ---

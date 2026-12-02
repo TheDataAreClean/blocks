@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 8
-  reviewed: 2026-11-29
+  level: 2
+  version: 9
+  reviewed: 2026-12-02
   plain: "Look into something properly, with sources, and say how sure it is."
   try: "Does a short walk after meals help? Give me sources and say how sure they are. I'll write my own conclusion."
 ---

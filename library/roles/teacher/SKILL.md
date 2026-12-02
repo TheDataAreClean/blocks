@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 3
-  reviewed: 2026-11-29
+  level: 1
+  version: 4
+  reviewed: 2026-12-02
   plain: "Check your lesson or explanation from the learner's side."
   try: "Here is my lesson plan on fractions. Mark where a ten-year-old might get lost, and ask me questions. Don't rewrite it."
 ---

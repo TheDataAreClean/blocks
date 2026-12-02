@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 10
-  reviewed: 2026-11-29
+  level: 3
+  version: 11
+  reviewed: 2026-12-02
   plain: "Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet."
   try: "Help me organise my recipe notes, in Obsidian or a spreadsheet."
 ---
@@ -16,7 +17,7 @@ metadata:
 Builds on `working-style` and `notes-practice`. Propose the layout, names and fields from my notes and ask before creating, moving or renaming anything; the choices are mine. If a `profile.md` sits next to this file, it holds my house theme and settings; apply them.
 
 ## In short
-- Propose the layout, names and fields from my notes, and ask before creating, moving or renaming anything.
+- Propose the layout, names and fields from my notes, and create, move or rename nothing without a yes that names the change.
 - One vault per owner or audience, top-level folders by area, each with a `README.md` saying what it holds.
 - Names are lowercase and unique, because links resolve by file name. One field name means one thing, values come from a fixed list, dates are `YYYY-MM-DD`.
 - Apply my house settings from `profile.md` if there is one. Install plugins with `plugins-and-themes`.
@@ -53,6 +54,9 @@ The habits matter more than the app. Keep the ideas, and translate the names:
 - `fields.md` becomes a `fields` tab: each column, its type, its allowed values. Turn the lists into drop-downs.
 - Keep the naming rules (lowercase, unique names), ISO dates, and raw values with totals in formulas.
 - Skip what has no equivalent (`types.json`, themes, Homepage) and say so.
+
+## Example
+My recipe notes. Proposed: a `recipes` folder with a `README.md`, names like `lentil soup`, fields `cuisine` and `time_minutes`. I answer yes to that exact list before anything is created.
 
 ## Done when
 No uppercase names outside the exceptions, no duplicate note names, no broken links, every frontmatter parses, every top-level folder has a README, `fields.md` matches the notes.

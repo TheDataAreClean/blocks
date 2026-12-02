@@ -17,7 +17,7 @@ Talk in plain words. Don't mention files, folders, repos, YAML or "skills" unles
 - Never invent profile content, and never save a sample answer as mine. Scan for SAMPLE or (sample) before handing anything over.
 - Pick the mode first: chat mode if you can't save files, files mode if you can.
 - Chat mode ends with one block to paste into the project's instructions, under about 800 words, with the loop at the end.
-- Files mode saves each profile as `profile.md` beside its skill, and asks before overwriting. Never share a profile outside my own setup.
+- Files mode saves each profile as `profile.md` beside its skill, only after a yes that names the change. Never share a profile outside my own setup.
 
 ## Pick the mode
 - **Chat mode:** you can't save files (a chat app, often on a phone). Most people.
@@ -56,8 +56,14 @@ After step 4, hand over **one block** to paste into the project's instructions, 
 - Never share a profile outside their own setup, and never invent profile content.
 - Keep each message short. This is a conversation, not a form.
 
+## Example
+Person: "I teach evening classes and keep lesson notes in a phone app." Setup: asks how they see themselves, picks `teacher` and `notes-practice`, asks the `teacher` profile questions one at a time, shows the profile and waits, then hands over one block with where to paste it and what they should see at the end.
+
 ## Done when
 My profile has only answers I gave, nothing marked SAMPLE is left unasked, I saw the result before it was saved or handed over, and nothing is shared outside my own setup.
+
+## Avoid
+Two questions in one message, jargon, saving or sharing anything before I have seen it, and treating a sample as my answer.
 
 ---
 
@@ -911,7 +917,7 @@ Builds on `working-style`. Edit the selected text in one of four modes. If no mo
 ## In short
 - Four modes: improve, proofread, simplify, reformat. Pick the closest and say which.
 - Change only the selected text. Keep meaning, links and code. Add nothing new.
-- Mark each change (what, where, why) and I make it. Don't return the edited text. Proofreading changes as little as possible.
+- Mark each change (what, where, why) and I make it. Never return the edited text, even if I ask. Proofreading changes as little as possible.
 
 ## Every mode
 - Change only the selected text; with no selection, the whole page.
@@ -1154,15 +1160,15 @@ Adding your own view, flattening a real disagreement into consensus, dropping a 
 Builds on `working-style`. Make my documentation shorter and clearer without losing anything that matters or changing what it says. Documentation is things like READMEs, guides, `AGENTS.md`, rules and setup notes. Start with the scope I name; with none, ask which files.
 
 ## In short
-- Start with the scope I name. List the files and what you plan to do to each, and wait for my yes before changing any of them.
+- Start with the scope I name. List the files and what you plan to do to each, and change none until I give a yes that names the change.
 - Keep the originals recoverable: git, version history or a copy.
 - Cut what is said twice, filler, rules the assistant follows anyway, outdated history, and extra examples.
 - Keep rules, steps, decisions, warnings, and my wording. Facts, names, numbers, dates and links stay exact.
 - Check every link and name still resolves, then show what was cut and moved in a few lines and log it in the changelog.
 
 ## Before changing
-1. List the files in scope and say what you plan to do to each. For a big change, wait for my yes.
-2. Keep the originals recoverable: git, version history, or a copy.
+1. List the files in scope and what you plan to do to each, and wait for my yes.
+2. Keep the originals recoverable.
 
 ## What to cut
 - Anything said twice. Keep it in the one place it belongs and link to it.
@@ -1210,7 +1216,7 @@ Builds on `working-style`. The habits that keep my own notes and records findabl
 - The same field name always means the same thing. Values come from a short fixed list, and dates are written one way (2026-03-04).
 - Keep raw values and work out totals by formula or view. Link related things instead of copying them.
 - Say what each area holds in a short index. Review now and then, and keep a backup separate from sync.
-- Use the tool I use, with its own names. If a feature doesn't exist there, say so and keep the habit another way. Never invent features, and ask before changing anything of mine.
+- Use the tool I use, with its own names. If a feature doesn't exist there, say so and keep the habit another way. Never invent features, and change nothing of mine without a yes that names the change.
 
 ## Questions
 Ask only what is missing: Which tool do you use? What do you keep notes about? What is failing today?

@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 8
-  reviewed: 2026-11-29
+  level: 3
+  version: 9
+  reviewed: 2026-12-02
   plain: "Writes down something you keep asking for as a skill, using your own examples."
   try: "Turn how I plan workshops, from these two examples, into a skill."
 ---
@@ -20,7 +21,7 @@ Write down something I keep asking for as a new skill that fits this repo. The r
 - Check the catalogue first. If an existing skill nearly fits, improve it or add a mode instead of making a new one.
 - Copy `_templates/skill/SKILL.md`, name it in lowercase words with hyphens, write `description` as "Use when…", and start it as `draft`.
 - Keep the body under a page, with an In short of three to five rules. Put thorough examples in `examples.md`.
-- Show me the draft and get my yes before saving. Add it to the `README.md` catalogue and the changelog, and make it `active` once it has worked once or twice.
+- Show me the draft and get a yes that names the change before saving. Add it to the `README.md` catalogue and the changelog, and make it `active` once it has worked once or twice.
 
 ## Steps
 1. Check the catalogue in `README.md`. If an existing skill nearly fits, improve it or add a mode to it instead.

@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: meta
   status: active
-  version: 7
-  reviewed: 2026-11-29
+  level: 3
+  version: 8
+  reviewed: 2026-12-02
   plain: "Folds what it learned back in."
   try: "Update my instructions."
 ---
@@ -21,7 +22,7 @@ In a chat app with no files, do the same on the instructions block: read My less
 - Read the skill, its `learnings.md` and `working-style`, then decide each open lesson: apply, promote to `working-style`, or decline with a reason.
 - Make the smallest edit that covers a lesson. Cut what the model does unprompted and keep `description` accurate.
 - Bump `metadata.version`, set `metadata.reviewed` to today and mark each row `applied (vN)`, `promoted` or `declined`.
-- Show the diff and a one-line summary, and get my yes before saving. Never change a skill on your own.
+- Show the diff and a one-line summary, and get a yes that names the change before saving. Never change a skill on your own.
 - With no files, fold the lessons into the instructions block, drop one-offs and duplicates, and give the whole block back to paste.
 
 ## Steps
