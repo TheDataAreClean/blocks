@@ -105,3 +105,5 @@ details[open]>summary::before{transform:rotate(90deg)}
 .side details.grp>summary::before{width:18px;height:18px}.side details.grp>summary small{margin-left:auto;font-size:var(--fs-xs);letter-spacing:0}.side details.grp>summary:hover{color:var(--tx)}
 .totop{position:fixed;right:var(--s4);bottom:var(--s4);z-index:5;background:var(--bg)}.totop[hidden]{display:none}.totop .ic{transform:rotate(180deg)}
 @media print{.totop{display:none}}
+
+.lvl{display:block;margin-top:var(--s1);color:var(--tx2);font-size:var(--fs-sm)}span.lvl{display:inline-block;margin:0 var(--s2) 0 0;padding:var(--s1) var(--s2);border:1px solid var(--ui3)}

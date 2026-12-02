@@ -1,7 +1,7 @@
 ---
 title: Privacy
 description: What blocks collects, which is nothing, and what stays on your own device.
-order: 15
+order: 16
 ---
 # Privacy
 

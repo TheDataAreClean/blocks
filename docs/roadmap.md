@@ -1,7 +1,7 @@
 ---
 title: Future ideas
 description: Ideas for where blocks could go next. None are promised.
-order: 11
+order: 12
 ---
 # Future ideas
 

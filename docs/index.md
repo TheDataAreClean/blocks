@@ -17,6 +17,7 @@ These are small skills that keep it in a supporting role. It organises, checks a
 
 - **Good for.** Writing, research and other work you want to do yourself, with help on the structure around it.
 - **Not for.** Having the work done for you. It won't write your posts or decide for you.
+- **Your files.** It never changes a file or note without a yes that names the change. "Ok" isn't enough.
 - **How it works.** Short sets of plain instructions that make your AI careful instead of eager.
 
 ## Four parts
@@ -28,7 +29,7 @@ Think of it as building a small house. Each part sits on the one below. Take wha
 - **Working style.** Always on. It leads with the answer, uses plain words, and asks before changing anything.
 - **Skills.** Short instructions for jobs like tidying notes, checking sources or editing a draft.
 - **Your profile.** A few answers about what you do and who you write for. It stays in your own app.
-- **Lessons.** Say "log that" when something is off, and it remembers for next time.
+- **Lessons.** Say "log that" when something is off, and it remembers for next time. Now and then it offers a short check-in, so your setup keeps up with you.
 
 ## Where to go
 

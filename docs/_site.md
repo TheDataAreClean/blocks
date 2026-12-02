@@ -25,6 +25,7 @@ Made by: [TheDataAreClean](https://thedataareclean.com)
 - [Examples](examples.md)
 - [Skills](skills.md)
 - [FAQ](faq.md)
+- [Stuck?](stuck.md)
 
 ### Project
 

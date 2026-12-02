@@ -23,6 +23,7 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 - [Strictness levels](strictness.md): how much each skill will do for you.
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
+- [Stuck?](stuck.md): the common snags when setting up.
 - [Reference](reference.md) and [Style](style.md): the standard and the design rules.
 - [Future ideas](roadmap.md): what might come next.
 - [Changelog](changelog.md): what changed in each version.

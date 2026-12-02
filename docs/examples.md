@@ -100,6 +100,13 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 - **It won't:** claim the data shows more than it does.
 - **Skill:** analyst
 
+### Check in on my setup
+
+- **You say:** "Check in on my setup."
+- **It does:** says what a check-in is, then lists your open lessons, skills not reviewed in a while and blanks in your profile, one numbered item at a time. For each you say keep, change or skip.
+- **It won't:** change anything without a yes that names the change.
+- **Skill:** improve-skill
+
 ### Ask it to just do it
 
 - **You say:** "Write a post about my trip to Goa."

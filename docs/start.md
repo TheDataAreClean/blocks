@@ -9,13 +9,15 @@ Give your assistant a short set of instructions once, and it works your way in e
 
 ## Steps
 
-1. **Open your AI chat app.** If it has projects, start one.
-2. **Send this message.**
+1. **Open your AI chat app.** If it has projects, start one. You should see an empty chat with a box to type in.
+2. **Send this message.** You should then see a short welcome and a first question.
 
 {{prompt}}
 
-3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours.
-4. **Paste the block it gives you** into your project's instructions. Start a new chat there and try one small real task.
+3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours. You should see one question at a time, each starting with where you are, like "Step 3 of 6". Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in.
+4. **Paste the block it gives you** into your project's instructions. You should see a box for instructions, with your block in it. Scroll to the end: the last lines should be about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it. Then start a new chat there and try one small real task.
+
+If something looks different, or you are stuck, see [Stuck?](stuck.md).
 
 If it can't open the link, copy the short setup text and send that instead. It carries the key rules of each skill, so nothing depends on the link.
 
@@ -36,7 +38,8 @@ Details, and what each one can and can't see, are on [Connect your tools](connec
 | Say | It does |
 |---|---|
 | "continue setup" | Picks up where you left off, or adds skills and changes your profile. |
-| "log that" | Saves a lesson from what just happened, as one line. |
+| "log that" | Saves a lesson from what just happened, as one line. It tells you where it is saved and what to do next. |
+| "check in" | Starts a short review of your setup: open lessons, helpers not reviewed in a while, and blanks in your profile. You decide each item. |
 | "update my instructions" | Folds your lessons in and gives you the block again. |
 | "export my setup" | Gives you your profile and lessons to keep or move elsewhere. |
 | "reset" | Makes it reread your instructions in full, when a long chat has drifted. |

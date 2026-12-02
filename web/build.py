@@ -52,8 +52,9 @@ def load():
             def field(k):  # website copy kept in the skill's own frontmatter: plain (card text) and try (a phrase to say)
                 m = re.search(r'^\s*' + k + r':\s*"(.*)"\s*$', front, re.M)
                 return m.group(1).replace('\\"', '"') if m else ""
+            lm = re.search(r"^\s*level:\s*(\d+)\s*$", front, re.M)
             skills.append(dict(name=name, cat=cat, desc=desc, body=body, profile=profile, examples=examples, specialist=name in SPECIALIST,
-                               plain=field("plain") or desc, tryit=field("try")))
+                               plain=field("plain") or desc, tryit=field("try"), level=int(lm.group(1)) if lm else 0))
     return skills
 
 
@@ -210,10 +211,18 @@ def skill_map(skills):
     return out
 
 
+LEVELS = {1: "Marks only", 2: "Answers from your material", 3: "Changes files only with your yes"}
+
+
+def level_badge(s, tag="small"):
+    """A short text label for a skill's strictness level. Text, never colour alone."""
+    return f'<{tag} class=lvl>Level {s["level"]}: {LEVELS[s["level"]]}</{tag}>' if s.get("level") in LEVELS else ""
+
+
 def card(s):
     extra = "<small>Asks a few questions</small>" if s["profile"] else ""
     c = CATCOL.get(s["cat"], "magenta")
-    return f'<a class=card style="--c:var(--{c});--on:var(--on-{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{extra}</a>'
+    return f'<a class=card style="--c:var(--{c});--on:var(--on-{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{level_badge(s)}{extra}</a>'
 
 
 def groups_html(skills):
@@ -243,7 +252,7 @@ def skills_picker(skills):
     """The website skills list: a starter strip, filter chips, and one group for each folder. Filter chips show one group at a time."""
     cols = {"Always on": "red", "Roles": "blue", "Tasks": "green", "Templates": "yellow", "Notes": "cyan", "Behind the scenes": "purple"}
     by = {s["name"]: s for s in skills}
-    row = lambda s: f'<li><a class=skrow href="/{skill_url(s)}"><span class=sr-t><b>{title(s)}</b><span>{E_(s["plain"])}</span></span><span class=sr-go aria-hidden="true">{icon("arrow_forward")}</span></a></li>'
+    row = lambda s: f'<li><a class=skrow href="/{skill_url(s)}"><span class=sr-t><b>{title(s)}</b><span>{E_(s["plain"])}</span>{level_badge(s)}</span><span class=sr-go aria-hidden="true">{icon("arrow_forward")}</span></a></li>'
     groups = [(l, i, [s for s in skills if t(s) and s["cat"] != "core"]) for l, i, t in GROUPS]
     start = [by[n] for n in STARTER if n in by]
     out = '<div class=skpick>' + chips([(slug(l), l) for l, _, _ in GROUPS], "Show one group")
@@ -342,7 +351,7 @@ def site_href(target):
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
     ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
     ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
-    ("Help and reference", ["faq", "reference", "style"]),
+    ("Help and reference", ["faq", "stuck", "reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
@@ -1041,7 +1050,7 @@ def related_of(s, skills):
 
 
 def build_skill_body(s, heads, skills):
-    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
+    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>' + (f'<p>{level_badge(s, "span")} <a href="/docs/strictness/">What the levels mean</a></p>' if s.get("level") else "")
     if s["tryit"]:
         b += f'<div class=try><span class=k>Try saying</span><p>“{E_(s["tryit"])}”</p></div>'
     when = re.sub(r"^Use when ", "", s["desc"])

@@ -14,6 +14,7 @@
 - [How it improves](https://blocks.thedataareclean.com/docs/how-it-learns.md): Say "log that" when something misses, and the setup gets better. How it works, and where it stops.
 - [Using it with other tools](https://blocks.thedataareclean.com/docs/other-tools.md): It runs best in Obsidian, but the same system works in a spreadsheet or any notes app, with some adapting.
 - [Questions](https://blocks.thedataareclean.com/docs/faq.md): Privacy, cost, which app, and what if it goes wrong.
+- [Stuck?](https://blocks.thedataareclean.com/docs/stuck.md): The five most common snags when setting up, and what to do about each.
 - [Future ideas](https://blocks.thedataareclean.com/docs/roadmap.md): Ideas for where blocks could go next. None are promised.
 - [Style](https://blocks.thedataareclean.com/docs/style.md): The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
 - [Reference](https://blocks.thedataareclean.com/docs/reference.md): Every element a page on this site can use, and how to write it.

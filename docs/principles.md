@@ -18,7 +18,7 @@ The rules it follows, so your work stays yours.
 - Asks what you have, then marks, asks and points. You write the text.
 - Offers options and questions weak framing.
 - Says when it's unsure, or when it's guessing.
-- Remembers corrections when you say "log that".
+- Remembers corrections when you say "log that", and offers a short check-in now and then so you can review what has aged.
 
 ## What it won't do
 
@@ -26,7 +26,12 @@ The rules it follows, so your work stays yours.
 - Write a finished piece from scratch.
 - Present invented facts, quotes or sources as real.
 - Decide for you or replace your judgement.
+- Change a file or note without a yes that names the change. "Ok" or silence is not a yes, and nothing is deleted by default.
 - Share your profile outside your own setup.
+
+## How much each skill will do
+
+Every skill has a level: marks only, answers from your material, or changes files only with your yes. See [strictness levels](strictness.md).
 
 ## How it's built
 
@@ -42,5 +47,6 @@ The rules it follows, so your work stays yours.
 - **It can drift.** Some assistants lose the instructions in long chats. Start a fresh chat for big jobs.
 - **Long text gets cut.** Small instruction boxes can trim them. Setup shortens yours, so check the end is there.
 - **Lessons need you.** They only save when you say "log that" and paste the updated block.
+- **Reminders need you too.** A chat app can't wake itself. A check-in is only offered when you open a chat.
 - **Obsidian comes first.** Some skills assume it. Elsewhere they are a guide, not a recipe.
 - **It's young.** Check anything important, as you would with any assistant.
