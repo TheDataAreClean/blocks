@@ -286,6 +286,20 @@ class Repo(unittest.TestCase):
             t = read(SITE, f)
             self.assertGreater(len(t), 200)
 
+    def test_start_page_steps_use_plain_words(self):
+        # Walkthrough rule 7 (docs/style.md): the steps a person follows avoid technical words.
+        t = read(ROOT, "docs", "start.md")
+        steps = t.split("## Steps", 1)[1].split("\n## ", 1)[0]
+        steps = re.sub(r"\{\{.*?\}\}", "", steps)
+        banned = re.compile(r"\b(yaml|frontmatter|repo|repos|prompt|token|tokens|mcp|json)\b", re.I)
+        self.assertEqual(banned.findall(steps), [], "technical words in the start page steps")
+
+    def test_walkthrough_rules_are_written_down(self):
+        style, agents = read(ROOT, "docs", "style.md"), read(ROOT, "AGENTS.md")
+        self.assertIn("## Walkthroughs", style)
+        self.assertEqual(len(re.findall(r"^\d+\. \*\*", style.split("## Walkthroughs", 1)[1].split("\n## ", 1)[0], re.M)), 11)
+        self.assertIn("walkthrough rules", agents)
+
     def test_build_is_deterministic(self):
         def snap():
             out = {}

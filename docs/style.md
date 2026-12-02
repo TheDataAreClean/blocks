@@ -18,6 +18,24 @@ If a page needs something that isn't here, it gets added here first. The same ru
 - **Plain by default.** Pages read without JavaScript. Search and the menu need it.
 - **Light and dark.** Light is white, not tinted. Dark is Flexoki black.
 
+## Walkthroughs
+
+Anything a person has to do, in a page or in a chat, follows the same rules. People are not technical, and the risky moments are outside the chat: finding where instructions go, pasting, and checking nothing was cut off.
+
+1. **One step at a time.** One action or question per message.
+2. **Say where we are.** "Step 3 of 6", how long it takes, what comes next.
+3. **Say exactly what to do.** Name buttons as the app shows them ("tap the three dots, then Project settings").
+4. **Say what they will see after**, and ask them to confirm.
+5. **Say what to do if it didn't work.** A short fallback for the likely failure.
+6. **An example with every question, and "skip" accepted.** Samples are labelled and never saved.
+7. **Plain words.** Avoid YAML, frontmatter, repo, prompt, token, MCP and JSON. Say "helper" or "task" for skill, and "vault" only if the person did. Explain a new term once, in one sentence.
+8. **Show before saving.** Say what will change and wait for a yes. A yes must name the change; "ok" is not one.
+9. **Confirm the end.** After pasting: "Scroll to the end. The last line should say ... If not, the box cut it off."
+10. **Recap and one next step.**
+11. **Easy exit.** "Stop any time and say 'continue setup'."
+
+A test checks the plain-words rule on the start page's steps. It cannot judge clarity, so every release also gets a manual pass with people who are not technical.
+
 ## Fonts
 
 Two fonts, self-hosted, so nothing loads from elsewhere.
