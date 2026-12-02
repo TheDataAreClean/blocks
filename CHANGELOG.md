@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+- Changed `setup` (version 15, 1,293 to 1,101 words) and `working-style` (version 17, 956 to 850 words; its In short, which people paste, is unchanged): merged repeated lines, shortened the chat-mode and files-mode text, kept every rule and the pasted loop. First step toward 0.3.0.
 - Added `scripts/check-mobile.js`, which fails if any built page overflows a phone screen (375px and 320px); it runs in `scripts/preflight.sh` and CI, and `AGENTS.md` rule 15 and `CONTRIBUTING.md` state the rule for new pages.
 - Fixed a mobile layout break: long inline code (the connector address, install lines) ran off the screen on the changelog, start and other pages; inline `code` now wraps. Checked every built page at 375px wide.
 - Changed the public changelog rules: `docs/changelog.md` no longer lists patch releases (0.2.1 removed; its key items are not announced until the next minor or major entry), `scripts/check-docs.py` and `scripts/test-packs.py` fail if a patch version appears there, and `AGENTS.md` rule 14 and `CONTRIBUTING.md` state both rules.
