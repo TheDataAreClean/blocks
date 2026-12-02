@@ -319,7 +319,7 @@ def load_docs():
         ov = os.path.join(d, "_overview.md")  # the docs overview has its own, more reference-like text
         dbody = open(ov, encoding="utf-8").read().strip() if name == "index" and os.path.exists(ov) else None
         docs.append(dict(dbody=dbody, name=name, url="index.html" if name == "index" else f"{name}.html", title=fm["title"],
-                         desc=fm["description"], order=int(fm["order"]), body=m.group(2).strip(),
+                         desc=fm["description"], cta=fm.get("cta", ""), order=int(fm["order"]), body=m.group(2).strip(),
                          durl="docs/" + ("index.html" if name == "index" else f"{name}.html"),
                          label="Overview" if name == "index" else re.sub(r"^# ", "", m.group(2).strip().split("\n")[0])))
     return sorted(docs, key=lambda x: x["order"])
@@ -449,11 +449,11 @@ def page(p, body, heads, docs, skills, seq):
 <header class=top><div class=in><button class="iconbtn menubtn" type=button aria-label="Menu" aria-expanded=false>{icon("menu")}</button>
 <a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
 <a class=doclabel href="/docs/"{' aria-current="page"' if cur.startswith("docs/") else ""}>Docs</a>
-<div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
+<a class="btn primary hdr-cta docs-cta" href="/start/">Set me up</a><div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
 <div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
-<div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
-<main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
+<div class=layout><nav class=side aria-label="Site"><a class="btn primary menu-cta" href="/start/">Set me up</a>{nav_html(docs, skills, cur)}</nav>
+<main class=article id=main>{crumbs(p, skills)}{body}{pager}{cta_band(p)}</main>{toc}</div>
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
 <footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items if t in ("GitHub", "Privacy", "Terms"))}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
@@ -903,6 +903,22 @@ def yard_svg():
             f'<svg class="yard edge" {box} preserveAspectRatio="xMaxYMax slice">{right}</svg><svg class="yard edge" {box} preserveAspectRatio="xMinYMax slice">{left}</svg><div class=plate></div></div>')
 
 
+CTA_DEFAULT = "Set it up for your own work."
+
+
+def cta_band(p):
+    """The closing call to action on every page except the setup page itself and the 404 page. The line above the button is the page's `cta:` frontmatter, or the default."""
+    name = p.get("name", "")
+    if name in ("start", "404"):
+        return ""
+    if name == "stuck":
+        return ('<section class=cta-band aria-label="Back to setup"><div class=in><div><b>Fixed it? Pick up where you left off.</b><p>Your setup takes about ten minutes.</p></div>'
+                '<div class=cta-act><a class="btn primary" href="/start/">Back to setup</a></div></div></section>')
+    line = E_(p.get("cta") or CTA_DEFAULT)
+    return (f'<section class=cta-band aria-label="Set it up"><div class=in><div><b>{line}</b><p>Ten minutes, in any chat app. Nothing to install or sign up for.</p></div>'
+            f'<div class=cta-act><a class="btn primary" href="/start/">Set me up</a><a class=cta-alt href="/start/">Can\'t open the link? Get the setup text</a></div></div></section>')
+
+
 def web_page(p, body, docs, skills):
     css = f'<link rel="stylesheet" href="{BUNDLE["web"]}">'
     cur = p["url"]
@@ -918,9 +934,9 @@ def web_page(p, body, docs, skills):
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>{css}</head>
 <body class=web><a class=skip href="#main">Skip to content</a>
 <header class="top web-top"><div class=in><a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
-<nav class=webnav id=webnav aria-label="Main">{nav}</nav>
-{theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
-<main id=main>{body}</main>
+<nav class=webnav id=webnav aria-label="Main"><a class="btn primary menu-cta" href="/start/">Set me up</a>{nav}</nav>
+<a class="btn primary hdr-cta" href="/start/">Set me up</a>{theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
+<main id=main>{body}</main>{cta_band(p)}
 <footer class=webfoot><div class=in><div><b>blocks</b><p>{cfg["tagline"]}</p>{made}</div>
 {"".join(f'<nav class=fc aria-label="{t}"><h2>{t}</h2><div class=fl>{fl(items)}</div></nav>' for t, items in cfg["cols"])}</div>{yard_svg()}</footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>

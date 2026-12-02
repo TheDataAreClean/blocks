@@ -1,6 +1,7 @@
 ---
 title: Skills
 description: Everything in the toolkit.
+cta: Not sure which skills you need? Setup picks for you.
 order: 7
 ---
 # Skills

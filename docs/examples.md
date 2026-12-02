@@ -1,6 +1,7 @@
 ---
 title: Examples
 description: What using it looks like, with sentences you can copy.
+cta: Try these on your own work.
 order: 6
 ---
 # Examples

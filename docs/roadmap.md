@@ -1,6 +1,7 @@
 ---
 title: Future ideas
 description: Ideas for where blocks could go next. None are promised.
+cta: Start with what is here today.
 order: 12
 ---
 # Future ideas

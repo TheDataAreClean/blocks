@@ -1,6 +1,7 @@
 ---
 title: Other tools
 description: It runs best in Obsidian, but the same system works in a spreadsheet or any notes app, with some adapting.
+cta: Using another tool? Setup adapts to it.
 order: 9
 ---
 # Using it with other tools

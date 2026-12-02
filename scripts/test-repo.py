@@ -343,6 +343,25 @@ class Repo(unittest.TestCase):
         self.assertIn("offer a check-in once at the start of a chat", setup)
         self.assertIn("yes that names the change", setup)
 
+    def test_every_page_ends_with_the_call_to_action(self):
+        """Every built page except How to start and the 404 page closes with the 'Set me up' band, and the headers carry the button."""
+        missing = []
+        for dp, _, fs in os.walk(SITE):
+            for f in fs:
+                if not f.endswith(".html"):
+                    continue
+                rel = os.path.relpath(os.path.join(dp, f), SITE)
+                if rel in ("404.html", "start/index.html", "docs/start/index.html") or rel.startswith("og"):
+                    continue
+                h = read(dp, f)
+                if "class=cta-band" not in h or 'href="/start/"' not in h:
+                    missing.append(rel)
+        self.assertEqual(missing, [], "pages with no call to action band")
+        for rel in ("index.html", os.path.join("docs", "faq", "index.html")):
+            h = read(SITE, rel)
+            self.assertIn("hdr-cta", h, rel)
+            self.assertIn("menu-cta", h, rel)
+
     def test_walkthrough_rules_are_written_down(self):
         style, agents = read(ROOT, "docs", "style.md"), read(ROOT, "AGENTS.md")
         self.assertIn("## Walkthroughs", style)

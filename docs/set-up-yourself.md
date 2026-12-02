@@ -1,6 +1,7 @@
 ---
 title: Set it up yourself
 description: Use the skills without the guided setup: copy what you want, fill in a profile, keep your own lessons.
+cta: Prefer the guided chat? Setup asks the questions for you.
 order: 2
 ---
 # Set it up yourself
