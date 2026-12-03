@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.3.0 (2026-12-03)
 
+- Fixed the docs header on phones: the search and theme buttons stay on the right (the hidden desktop button no longer cancels their auto margin).
 - Released 0.3.0. Fixed the wording on Home, Principles and the overview so the promise reads the same everywhere ("a yes that names the change; "Ok" is not a yes"), fixed the check-in typo and the Lessons line, and renumbered the roadmap: new 0.4.0 (your rules: workspace rules, per-skill strictness) and 0.5.0 (your role), the old 0.3.0 to 0.6.0 moved to 0.6.0 to 0.9.0. Dropped the relaxed-mode and periodic-deep-review ideas (the check-in covers the second). Added the public 0.3.0 entry to `docs/changelog.md`.
 - Fixed the header "Set me up" button to match the theme toggle (40px high, square, 1px edge) and kept the menu links right-aligned beside it.
 - Added a call to action on every page: a "Set me up" button in the website and docs headers (on phones it is the first item in the menu, so the header is unchanged), and a closing band above the footer with a line from the page's optional `cta:` frontmatter, a "Set me up" button and a "Can't open the link?" link. How to start and the 404 page have none; Stuck? has a "Back to setup" band. A test fails any built page without the band, `AGENTS.md` and `docs/reference.md` describe `cta`, and the mobile check still passes at 375px and 320px.

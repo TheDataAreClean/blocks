@@ -114,5 +114,5 @@ details[open]>summary::before{transform:rotate(90deg)}
 body:not(.web) .cta-band>.in{max-width:var(--w-docs);margin:0 auto;padding:0 var(--s5)}@media(max-width:800px){body:not(.web) .cta-band>.in{padding:0 var(--s4)}}
 .cta-band p{margin:0;font-size:var(--fs-lg);font-weight:600;color:var(--on-accent)}.cta-band .btn{height:44px;padding:0 var(--s5);white-space:nowrap;background:var(--bg);color:var(--tx);border-color:var(--bg)}.cta-band .btn:hover{background:var(--bg2)}.cta-band :focus-visible{outline-color:var(--on-accent)}
 @media(max-width:600px){.hdr-cta{padding:0 var(--s2)}.cta-band .btn{width:100%}}
-.docs-cta{margin-left:auto;margin-right:var(--s2)}.docs-cta+.search{margin-left:0}
+.docs-cta{margin-left:auto;margin-right:var(--s2)}@media(min-width:801px){.docs-cta+.search{margin-left:0}}
 .side .menu-cta,.webnav .menu-cta{display:none}@media(max-width:800px){.hdr-cta,.docs-cta{display:none}.side .menu-cta,.webnav .menu-cta{display:flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s4);margin:var(--s3) 0 0;font-size:var(--fs-md);text-align:center}}
