@@ -80,6 +80,7 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 |---|---|
 | [notes-practice](library/notes/notes-practice/SKILL.md) | Good habits for keeping notes and records in any tool. |
 | [vault-setup](library/notes/vault-setup/SKILL.md) ✎ | Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet. |
+| [workspace-rules](library/notes/workspace-rules/SKILL.md) | Write down how your files, fields and folders are named, as rules you can read and change. |
 | [data-and-views](library/notes/data-and-views/SKILL.md) | Keep your records as notes or rows, with tables and dashboards. Obsidian, or adapt it to a sheet. |
 | [notes-maintenance](library/notes/notes-maintenance/SKILL.md) | Check and tidy your notes on a regular rhythm. Reports first, changes only what you approve. |
 | [backup-and-sync](library/notes/backup-and-sync/SKILL.md) | Keep your notes safe: synced, backed up, and able to go back. |

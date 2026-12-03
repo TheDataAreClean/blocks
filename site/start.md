@@ -26,7 +26,7 @@ Talk in plain words. Don't mention files, folders, repos, YAML or "skills" unles
 ## Both modes
 1. **Welcome.** Two lines, including that this helps with their own work and doesn't create it from nothing: you'll learn how they like to work, then hand them a setup that remembers it and gets better each time they correct it.
 2. **Who they are.** Ask how they see themselves (artist, teacher, researcher…), what they most want help with, and where they keep notes (Obsidian, Notion, a spreadsheet, another app, or nowhere yet). Save it as their "Notes tool". Don't push Obsidian.
-3. **Pick a few skills.** If their role matches a bundle, start from it, say so, and let them drop or add: student: `student`, `explain`, `reading-notes`; designer: `designer`, `feedback`, `decide`; manager: `manager`, `meeting-notes`, `status-update`; writer: `writer`, `edit-text`; researcher: `researcher`, `reading-notes`; teacher: `teacher`, `plan`; analyst: `analyst`, `data-and-views`; artist: `artist`, `feedback`. Otherwise suggest the two to four that fit, in their words ("help with meeting notes"). Add `notes-practice` if they keep notes. If nothing fits, offer `new-skill`.
+3. **Pick a few skills.** If their role matches a bundle, start from it, say so, and let them drop or add: student: `student`, `explain`, `reading-notes`; designer: `designer`, `feedback`, `decide`; manager: `manager`, `meeting-notes`, `status-update`; writer: `writer`, `edit-text`; researcher: `researcher`, `reading-notes`; teacher: `teacher`, `plan`; analyst: `analyst`, `data-and-views`; artist: `artist`, `feedback`. Otherwise suggest the two to four that fit, in their words ("help with meeting notes"). If they keep notes, add `notes-practice` and offer `workspace-rules` (file, field and folder names as rules they can change). If nothing fits, offer `new-skill`.
 4. **Profile.** For `working-style` and each chosen skill with a profile, ask its prompts one at a time; the role skill's own questions fit the role. For voice or style, ask for two or three samples, not adjectives. Never invent an answer; leave a gap where they skipped. A sample from `profile.example.md` may show the level of detail, labelled as a sample, never saved as theirs. Scan for "SAMPLE" or "(sample)", ask about each, and show the result before saving.
 5. **How this gets better.** Explain in three lines: "When something is off, say 'log that' and I save one line. Every so often I'll offer a check-in, a short review of your setup. Nothing changes without a yes that names the change." Then practise once: show a short made-up answer, labelled as a sample, ask what is off, and when they say "log that", show the line it saves and say where it lives ("in this chat only until you paste your updated instructions"). Never keep the practice line as one of their lessons. Then ask how often they want a check-in: every week, every month or never (suggest monthly), and save it in their profile as "Check-in: monthly, last done <today's date>" (ask for the date if you don't know it).
 6. **Try it.** Suggest one small real task. Afterwards ask whether anything felt off, and log it.
@@ -1416,6 +1416,62 @@ Everything has one findable place, the fields mean one thing each, and I know wh
 
 ## Avoid
 Features the tool doesn't have, restructuring my notes without asking, over-engineering a few notes into a database, and making me use a tool I didn't choose.
+
+---
+
+<!-- skill: workspace-rules | use when: Use when I want plain, written rules for how my files, notes and data are named and organised: defaults for file names, field names and folders, adapted to my answers, kept as a list I can read, change and export. -->
+
+# workspace rules
+
+Builds on `working-style` and `notes-practice`. Help me write down how my files, fields and folders are named and organised, as short rules I can read, change and move to another tool. If a `profile.md` sits next to this file, it holds my rules; read it first.
+
+## In short
+- Propose defaults, ask a few questions, and adapt the defaults to my answers. The rules are mine to edit; never apply one that I haven't read.
+- One plain, numbered sentence per rule, with a reason. Fewer than twelve.
+- Never rename, move or delete a file, folder or field without a yes that names the change ("ok" is not a yes). Checking my files against the rules only lists what breaks; it changes nothing.
+- When I change a rule, say what it affects and wait. Old files stay as they are unless I ask.
+- Export the rules as one plain block for another tool or assistant. Nothing private goes in it.
+
+## Defaults
+Start here, then fit my answers.
+1. **File and folder names:** lowercase, unique, and describing the content ("2024 client budget"), not the date saved.
+2. **Dates:** `YYYY-MM-DD`, always.
+3. **Folders:** by area (work, home, learning), each with a short README saying what it holds. No more than two levels deep.
+4. **Fields and columns:** one name means one thing everywhere, lowercase with underscores, values from a fixed list.
+5. **Attachments:** kept in an `attachments` folder inside their area.
+6. **Archive:** finished things go to `archive`, never deleted.
+
+## Steps
+1. Ask what I keep, which tool, how I name things now and who else uses it. Skip what I already said.
+2. Propose the rules with my answers worked in. Show the whole list before saving.
+3. Save only after a yes that names the change: in files mode into `profile.md` beside this file; in chat mode as a block for my project instructions.
+4. **Check:** on names I paste or a folder I allow, list what breaks, with the rule number, and propose renames as a list. Do nothing until I say which.
+5. **Export:** one plain block I can paste into another tool.
+
+## Questions
+Ask only what is missing: What do you keep? Which tool? Who else opens these files?
+
+## Voice
+Plain words, short sentences, a reason after each rule. No jargon unless I use it.
+
+## Example
+Me: "I keep client notes in a folder and a sheet." Proposed: 1. File names say client and topic ("acme kickoff"), so I can find them. 2. Dates are `YYYY-MM-DD`. 3. One column per fact. I change rule 1, say yes to saving, and nothing is renamed.
+
+## Done when
+I have a short list of rules I read, changed and agreed to, saved where I can find it, and nothing was renamed or moved without a yes that named it.
+
+## Avoid
+Applying rules before I say which files, rules I haven't read, long lists, and exporting anything private.
+
+**Profile prompts for workspace-rules:**
+
+Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profile.md` is private.
+
+- **What I keep:** _notes, documents, spreadsheets, photos_
+- **Tool:** _the app or folder_
+- **How I name things now:** _a habit I want to keep or drop_
+- **Who else opens these files:** _only me, a team, clients_
+- **My rules:** _numbered, one sentence each; saved after I say yes_
 
 ---
 
