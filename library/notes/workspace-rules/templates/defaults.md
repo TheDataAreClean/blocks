@@ -8,5 +8,6 @@ Start here, then fit my answers. Each rule gets its reason.
 6. **Folders** by area (work, home, learning), no more than two levels deep, each with a short README saying what it holds.
 7. **Fields and columns:** one name means one thing everywhere, lowercase with underscores (`due_date`), values from a fixed list.
 8. **Attachments** in an `attachments` folder inside their area. **Finished things** go to `archive`, never deleted.
+9. **An `inbox` folder** for new things not yet sorted, emptied on a rhythm I choose (suggest weekly), so nothing is filed in a hurry.
 
 If my tool enforces a style (some apps treat file names as links), follow the tool and say so.

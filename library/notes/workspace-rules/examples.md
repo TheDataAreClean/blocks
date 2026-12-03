@@ -12,6 +12,10 @@ I paste thirty file names. The reply lists six that break rule 1 and two that br
 
 "Use hyphens instead of spaces." The reply says what that affects (about forty names) and waits. It does not rename old files unless I ask.
 
+### A rule that keeps being broken
+
+At a check-in I say I never use the weekly inbox rule. The reply asks whether to change it (every month, or no inbox) or keep it. It changes nothing until I say which.
+
 ### Taking the rules to another tool
 
 "Export my rules." One plain block I can paste into another assistant. It leaves out private details.

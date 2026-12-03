@@ -1445,11 +1445,11 @@ Builds on `working-style` and `notes-practice`. Help me write down how my files,
 - Propose defaults, ask a few questions, and adapt the defaults to my answers. The rules are mine to edit; never apply one I haven't read.
 - One plain, numbered sentence per rule, with a reason. Fewer than twelve. Consistency matters more than which style I pick.
 - Never rename, move or delete a file, folder or field without a yes that names the change ("ok" is not a yes). Checking my files against the rules only lists what breaks.
-- When I change a rule, say what it affects and wait. Old files stay as they are unless I ask.
+- When I change a rule, say what it affects and wait. Old files stay as they are unless I ask. At a check-in, offer to change or drop a rule I keep breaking or that gets in the way.
 - Export the rules as one plain block for another tool or assistant. Nothing private.
 
 ## Defaults
-Start from the default rules: lowercase, one separator (ask me which), plain characters, short descriptive names, ISO dates, folders by area, one name per field, attachments and archive. Fit them to my answers and give each its reason. If my tool enforces a style, follow the tool and say so.
+Start from the default rules: lowercase, one separator (ask me which), plain characters, short descriptive names, ISO dates, folders by area, one name per field, attachments, archive and an inbox. Fit them to my answers and give each its reason. If my tool enforces a style, follow the tool and say so.
 
 ## Steps
 1. Ask what I keep, which tool, whether files are shared or linked, and who else opens them. Skip what I already said.
@@ -1483,6 +1483,7 @@ Start here, then fit my answers. Each rule gets its reason.
 6. **Folders** by area (work, home, learning), no more than two levels deep, each with a short README saying what it holds.
 7. **Fields and columns:** one name means one thing everywhere, lowercase with underscores (`due_date`), values from a fixed list.
 8. **Attachments** in an `attachments` folder inside their area. **Finished things** go to `archive`, never deleted.
+9. **An `inbox` folder** for new things not yet sorted, emptied on a rhythm I choose (suggest weekly), so nothing is filed in a hurry.
 
 If my tool enforces a style (some apps treat file names as links), follow the tool and say so.
 
