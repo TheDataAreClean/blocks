@@ -263,13 +263,13 @@ class Repo(unittest.TestCase):
             self.assertIn("**It won't:**", it, it[:40])
             self.assertIn(re.search(r"\*\*Skill:\*\* ([\w-]+)", it).group(1), names, it[:40])
 
-    def test_the_website_shows_six_examples_and_the_docs_show_them_all(self):
+    def test_the_website_shows_seven_examples_and_the_docs_show_them_all(self):
         n_all = len(re.findall(r"(?m)^### ", read(ROOT, "docs", "examples.md").split("## Try these", 1)[1].split("\n## ", 1)[0]))
         web = read(SITE, "examples", "index.html")
         docs = read(SITE, "docs", "examples", "index.html")
-        self.assertEqual(web.count("<li class=exi"), 6)
+        self.assertEqual(web.count("<li class=exi"), 7)
         self.assertEqual(docs.count("<li class=exi"), n_all)
-        self.assertEqual(web.count("exr-no"), 6)
+        self.assertEqual(web.count("exr-no"), 7)
         self.assertEqual(docs.count("exr-no"), n_all)
 
     def test_manifest_and_search_are_valid_json(self):

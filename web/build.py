@@ -271,7 +271,7 @@ def docs_cta():
             f'<span class=go-d>Every skill in detail, how setup works, and the reference for each part.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a>')
 
 
-WEB_EXAMPLES = ["meeting-notes", "writer", "explain", "researcher", "decide", "working-style"]  # the six shown on the website; the docs page lists them all
+WEB_EXAMPLES = ["meeting-notes", "writer", "explain", "researcher", "decide", "working-style", "workspace-rules"]  # the seven shown on the website; the docs page lists them all
 
 
 def examples_widget(h, only=None):
