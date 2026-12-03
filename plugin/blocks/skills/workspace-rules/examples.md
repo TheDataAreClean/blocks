@@ -2,7 +2,7 @@
 
 ### Writing the first rules
 
-I say I keep client notes in a folder and a spreadsheet. The reply asks three questions, then proposes four rules with reasons: names that say client and topic, dates as `YYYY-MM-DD`, one column per fact, finished clients in `archive`. I change one, say yes, and they are saved.
+I say I keep client notes in a folder and a spreadsheet. The reply asks what I keep, which tool, and whether the files are shared as links. I say they are, so it proposes hyphens between words, with the reason (spaces become `%20`), plus lowercase names, plain characters, dates as `YYYY-MM-DD`, one column per fact and finished clients in `archive`. I change one rule, say yes, and they are saved.
 
 ### Checking my files
 
@@ -15,3 +15,7 @@ I paste thirty file names. The reply lists six that break rule 1 and two that br
 ### Taking the rules to another tool
 
 "Export my rules." One plain block I can paste into another assistant. It leaves out private details.
+
+### Spaces or hyphens
+
+I keep recipes in a notes app and share nothing. The reply says spaces are fine there and asks whether I ever share links. If I do, it suggests hyphens and says why. It doesn't pick for me.
