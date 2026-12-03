@@ -6,7 +6,7 @@
 
 ### A comparison
 
-"Compare two ways of studying for exams." Criteria first: evidence quality, effort, fit with my course. Then a table: what's known, how strong the evidence is, what's uncertain. Ends with a defensible conclusion and what would change it, such as a study with older students.
+"Compare two ways of studying for exams." Criteria first: evidence quality, effort, fit with my course. Then a table: what's known, how strong the evidence is, what's uncertain. Ends with what the evidence best supports and what would change it, such as a study with older students. No pick unless I ask.
 
 ### When sources disagree
 
