@@ -931,7 +931,7 @@ def web_page(p, body, docs, skills):
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>{css}</head>
 <body class=web><a class=skip href="#main">Skip to content</a>
 <header class="top web-top"><div class=in><a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
-<nav class=webnav id=webnav aria-label="Main"><a class="btn primary menu-cta" href="/start/">Set me up</a>{nav}</nav>
+<nav class=webnav id=webnav aria-label="Main">{nav}<a class="btn primary menu-cta" href="/start/">Set me up</a></nav>
 <a class="btn primary hdr-cta" href="/start/">Set me up</a>{theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
 <main id=main>{body}</main>{cta_band(p)}
 <footer class=webfoot><div class=in><div><b>blocks</b><p>{cfg["tagline"]}</p>{made}</div>
