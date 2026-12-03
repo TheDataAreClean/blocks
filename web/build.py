@@ -907,16 +907,13 @@ CTA_DEFAULT = "Set it up for your own work."
 
 
 def cta_band(p):
-    """The closing call to action on every page except the setup page itself and the 404 page. The line above the button is the page's `cta:` frontmatter, or the default."""
+    """The closing call to action on every page except the setup page itself and the 404 page: one line and one button. The line is the page's `cta:` frontmatter, or the default."""
     name = p.get("name", "")
     if name in ("start", "404"):
         return ""
-    if name == "stuck":
-        return ('<section class=cta-band aria-label="Back to setup"><div class=in><div><b>Fixed it? Pick up where you left off.</b><p>Your setup takes about ten minutes.</p></div>'
-                '<div class=cta-act><a class="btn primary" href="/start/">Back to setup</a></div></div></section>')
-    line = E_(p.get("cta") or CTA_DEFAULT)
-    return (f'<section class=cta-band aria-label="Set it up"><div class=in><div><b>{line}</b><p>Ten minutes, in any chat app. Nothing to install or sign up for.</p></div>'
-            f'<div class=cta-act><a class="btn primary" href="/start/">Set me up</a><a class=cta-alt href="/start/">Can\'t open the link? Get the setup text</a></div></div></section>')
+    line = "Fixed it? Pick up where you left off." if name == "stuck" else E_(p.get("cta") or CTA_DEFAULT)
+    return (f'<section class=cta-band aria-label="Set it up"><div class=in><p>{line}</p>'
+            '<a class="btn primary" href="/start/">Set me up</a></div></section>')
 
 
 def web_page(p, body, docs, skills):

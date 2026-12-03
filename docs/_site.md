@@ -5,7 +5,6 @@ A link to another page is written as its file name, like `start.md`. `{repo}` st
 
 ## Header
 
-- [How to start](start.md)
 - [Principles](principles.md)
 - [Examples](examples.md)
 - [Skills](skills.md)
