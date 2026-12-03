@@ -103,7 +103,7 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 ### Check in on my setup
 
 - **You say:** "Check in on my setup."
-- **It does:** says what a check-in is, then lists your open lessons, skills not reviewed in a while and blanks in your profile, one numbered item at a time. For each you say keep, change or skip.
+- **It does:** says what a check-in is, then lists your open lessons, skills not reviewed in a while, blanks in your profile and any file-naming rule that gets in the way, one numbered item at a time. For each you say keep, change or skip.
 - **It won't:** change anything without a yes that names the change.
 - **Skill:** improve-skill
 
