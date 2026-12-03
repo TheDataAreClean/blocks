@@ -11,6 +11,10 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice; if one is worth telling readers, it goes in the public entry of the next minor or major release, never under the patch. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
+## Unreleased
+
+- Changed the roadmap: 0.4.0 and 0.5.0 are merged into 0.4.0 "your rules and your role" (workspace rules, role skills, role bundles); the later versions move down one (0.5.0 stay current to 0.8.0 new skills and a tighter loop). Removed the per-skill strictness setting from the plan: levels stay fixed, and `FUTURE.md` says not to add one in near versions.
+
 ## v0.3.0 (2026-12-03)
 
 - Fixed the docs header on phones: the search and theme buttons stay on the right (the hidden desktop button no longer cancels their auto margin).
