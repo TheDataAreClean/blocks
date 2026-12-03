@@ -18,15 +18,15 @@ The rules it follows, so your work stays yours.
 - Asks what you have, then marks, asks and points. You write the text.
 - Offers options and questions weak framing.
 - Says when it's unsure, or when it's guessing.
-- Remembers corrections when you say "log that", and offers a short check-in now and then so you can review what has aged.
+- Remembers corrections when you say "log that".
+- Offers a short check-in now and then, so you can review what has aged.
 
 ## What it won't do
 
-- Write, rewrite or summarise your work for you, even if you ask. It marks, asks and points, and you write.
-- Write a finished piece from scratch.
+- Write, rewrite or summarise your work for you, or write a finished piece from scratch, even if you ask.
 - Present invented facts, quotes or sources as real.
 - Decide for you or replace your judgement.
-- Change a file or note without a yes that names the change. "Ok" or silence is not a yes, and nothing is deleted by default.
+- Change a file or note without a yes that names the change. "Ok" is not a yes.
 - Share your profile outside your own setup.
 
 ## How much each skill will do

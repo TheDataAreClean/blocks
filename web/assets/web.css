@@ -84,7 +84,7 @@ ul.bricks3 li:nth-child(1){--c:var(--green);--on:var(--on-green)}ul.bricks3 li:n
    The row gap is taller than a stud, so a brick's studs never touch the one above. */
 #four-parts ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s7);align-items:stretch}
 #four-parts li{text-align:left;min-height:150px;padding:var(--s5) var(--s5) var(--s5)}
-#four-parts li:nth-child(4){grid-row:1;grid-column:1/-1;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);padding:var(--s6) var(--s5) var(--s5) calc(5% + var(--s5));min-height:0}
+#four-parts li:nth-child(4){grid-row:1;grid-column:1/-1;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);padding:var(--s6) calc(5% + var(--s5)) var(--s5) calc(5% + var(--s5));min-height:0}
 #four-parts li:nth-child(4):before{display:none}
 #four-parts li:nth-child(2){grid-row:2;grid-column:1}
 #four-parts li:nth-child(3){grid-row:2;grid-column:2;padding-right:calc(var(--s5) + 64px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23100F0F' stroke-width='3'%3E%3Crect x='2' y='2' width='40' height='40'/%3E%3Cpath d='M22 2v40M2 22h40'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - var(--s5)) var(--s5)}
@@ -169,7 +169,7 @@ ul.limits .lim-i:before{content:"";position:absolute;left:0;right:0;top:-6px;hei
 ul.limits .lim-i .ic{width:20px;height:20px;fill:currentColor}
 @media(max-width:1000px){ul.limits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){ul.limits{grid-template-columns:1fr}}
-ul.limits{grid-template-columns:repeat(6,minmax(0,1fr))}ul.limits li{grid-column:span 2}ul.limits li:nth-child(n+4){grid-column:span 3}
+ul.limits{grid-template-columns:repeat(6,minmax(0,1fr))}ul.limits li{grid-column:span 2}
 @media(max-width:1000px){ul.limits{grid-template-columns:repeat(2,minmax(0,1fr))}ul.limits li,ul.limits li:nth-child(n+4){grid-column:auto}ul.limits li:last-child{grid-column:1/-1}}
 @media(max-width:640px){ul.limits{grid-template-columns:1fr}ul.limits li:last-child{grid-column:auto}}
 

@@ -18,7 +18,6 @@ These are small skills that keep it in a supporting role. It organises, checks a
 - **Good for.** Writing, research and other work you want to do yourself, with help on the structure around it.
 - **Not for.** Having the work done for you. It won't write your posts or decide for you.
 - **Your files.** It never changes a file or note without a yes that names the change. "Ok" isn't enough.
-- **How it works.** Short sets of plain instructions that make your AI careful instead of eager.
 
 ## Four parts
 

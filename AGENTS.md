@@ -36,6 +36,7 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 15. **Every page must fit a phone screen** (375px and 320px wide): no sideways scrolling, nothing running off the right edge. Long words, URLs and inline `code` must wrap (the base styles set `overflow-wrap` on `code`, `li`, `p` and table cells; keep that). Wide content such as code blocks and tables sits in its own scroller. `scripts/check-mobile.js` checks every built page, runs in preflight and CI, and covers new pages automatically. Run `python3 web/build.py` first, since it checks the built `site/`.
 
 16. **Anything a person has to do follows the walkthrough rules** on the Style page (`docs/style.md`, "Walkthroughs"): one step at a time, say where we are, name the exact button, say what they will see and what to do if not, an example with every question, plain words (no YAML, frontmatter, repo, prompt, token, MCP or JSON), show before saving, confirm the end, recap, and an easy exit. A file changes only after a yes that names the change; "ok" is not a yes. The plain-words rule is tested in `scripts/test-repo.py`.
+17. **Follow `web/presentation.md` when you change what shows on the Home, How to start, Principles, Skills or Examples pages**, and review those pages against it before every release. Reorganise what is there; do not redesign it.
 
 ## Frontmatter
 ```yaml
