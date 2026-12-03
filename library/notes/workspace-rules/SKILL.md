@@ -21,7 +21,7 @@ Builds on `working-style` and `notes-practice`. Help me write down how my files,
 - One plain, numbered sentence per rule, with a reason. Fewer than twelve.
 - Never rename, move or delete a file, folder or field without a yes that names the change ("ok" is not a yes). Checking my files against the rules only lists what breaks; it changes nothing.
 - When I change a rule, say what it affects and wait. Old files stay as they are unless I ask.
-- Export the rules as one plain block for another tool or assistant. Nothing private goes in it.
+- Export the rules as one plain block for another tool or assistant. Nothing private.
 
 ## Defaults
 Start here, then fit my answers.
