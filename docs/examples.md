@@ -100,6 +100,13 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 - **It won't:** claim the data shows more than it does.
 - **Skill:** analyst
 
+### Set simple rules for my files
+
+- **You say:** "Help me set simple rules for naming my files."
+- **It does:** asks what you keep and whether you share files as links, then proposes a short numbered list with a reason for each rule. You change it and say yes before it is saved.
+- **It won't:** rename or move any file without a yes that names the change.
+- **Skill:** workspace-rules
+
 ### Check in on my setup
 
 - **You say:** "Check in on my setup."

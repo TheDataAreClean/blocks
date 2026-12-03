@@ -31,4 +31,4 @@ Take screenshots of Home, How to start, Principles, Skills and Examples at 1200 
 | Principles | 0.3.0 | Does and won't five each. How it's built is a 2 + 3 pyramid. Falls short is two wide, then three. |
 | How to start | 0.3.0 | Fine at 1200 and 375px. Steps 3 and 4 are dense; watch them in tester sessions. |
 | Skills | 0.3.0 | Fine at 1200 and 375px. |
-| Examples | 0.3.0 | All 16 examples rebalanced to the three-line rule above. |
+| Examples | 0.3.0 | All 17 examples rebalanced to the three-line rule above. |
