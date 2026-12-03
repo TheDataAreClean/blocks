@@ -44,7 +44,7 @@ Every skill has a level. It says how much the skill will do, so you know what to
 ## Where it falls short
 
 - **It can drift.** Some assistants lose the instructions in long chats. Start a fresh chat for big jobs.
-- **Long text gets cut.** Small instruction boxes can trim text. Check that the end text is there.
 - **Lessons need you.** Instructions are revised and saved only when you say "log that".
+- **Long text gets cut.** Small instruction boxes can trim text. Check that the end text is there.
 - **Reminders need you too.** A check-in is only offered when you open a chat to refine the system.
 - **It is nascent.** Check anything important, as you would with any assistant.

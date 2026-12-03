@@ -228,3 +228,12 @@ ul.limits{grid-template-columns:repeat(6,minmax(0,1fr))}ul.limits li{grid-column
 @media(max-width:560px){.web .webfoot .in{grid-template-columns:1fr 1fr}}
 ul.facts li code{background:rgb(0 0 0/.2);color:inherit;padding:0 var(--s1);border:0;overflow-wrap:anywhere;word-break:break-word;font-size:.85em}
 ul.facts li a code{background:transparent;text-decoration:underline}
+
+/* an odd group reads as a pyramid: 2 on top, 3 below (five bricks), or 2 wide on top, 3 below (five limits) */
+@media(min-width:1001px){
+ul.facts:has(>li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+ul.facts:has(>li:nth-child(5):last-child)>li{grid-column:span 2}
+ul.facts:has(>li:nth-child(5):last-child)>li:nth-child(1){grid-column:2/span 2}
+ul.facts:has(>li:nth-child(5):last-child)>li:nth-child(2){grid-column:4/span 2}
+ul.limits:has(>li:nth-child(5):last-child)>li:nth-child(-n+2){grid-column:span 3}
+}
