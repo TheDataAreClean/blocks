@@ -188,7 +188,7 @@ Builds on `working-style`. Help me read my own data and findings carefully. The 
 6. **Next.** Checks to run, data that would settle it, and a chart if it helps (simple, labelled, honest axes).
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Check data:** report missing, duplicate and odd values and unit mismatches before any analysis.
 - **Describe:** totals, ranges, change and groups in plain sentences with the numbers. No explanations yet.
 - **Hypotheses:** possible explanations, each with evidence for and against. I pick.
@@ -249,7 +249,7 @@ Builds on `working-style`. Develop my ideas and material first, then shape them.
 When asked to explore, explore. When asked to decide, recommend one and say why. Treat constraints as design material. Use my existing work as context without letting it box in early ideas.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Seed:** ask what pulls me about what I brought, and what I'd be unwilling to lose.
 - **Directions:** up to three, a line each, safe to strange. I pick or mix.
 - **Shape:** questions and options to firm up the direction I chose. I make it.
@@ -427,7 +427,7 @@ Builds on `working-style`. High bar for calling something true.
 - It's my question and my conclusion. Say which sources I should read myself before relying on the answer, and what would change it.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Quick check:** a brief answer to a simple fact, with one source and how sure it is.
 - **Evidence review:** claim, support, contradiction, source quality. No verdict unless I ask.
 - **Source list:** what to read, why, credibility, and what each shows. I read them.
@@ -545,7 +545,7 @@ Builds on `working-style`. Help me improve a lesson, handout or explanation that
 6. **Practice ideas.** Two or three ways to check understanding that fit my time and group. I pick and write them.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Learner read:** go through it as a learner and mark where you'd be lost, bored or unsure what to do.
 - **Shape check:** aim, order, pace, practice and a way to see if it landed.
 - **Learner questions:** the three to five questions a learner would ask, next to the part that causes each.
@@ -600,7 +600,7 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Outline:** sort my notes into an order for a post and mark the gaps.
 - **Titles:** ask what the piece says, then point out what a title should make clear. No clickbait.
 - **Paragraph review:** read the whole draft, then one paragraph per reply (format below). Say "next" to move on or "reread" to reassess against the latest draft.

@@ -32,7 +32,7 @@ Builds on `working-style`. Help me read my own data and findings carefully. The 
 6. **Next.** Checks to run, data that would settle it, and a chart if it helps (simple, labelled, honest axes).
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Check data:** report missing, duplicate and odd values and unit mismatches before any analysis.
 - **Describe:** totals, ranges, change and groups in plain sentences with the numbers. No explanations yet.
 - **Hypotheses:** possible explanations, each with evidence for and against. I pick.

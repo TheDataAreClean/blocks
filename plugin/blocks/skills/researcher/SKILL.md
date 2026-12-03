@@ -38,7 +38,7 @@ Builds on `working-style`. High bar for calling something true.
 - It's my question and my conclusion. Say which sources I should read myself before relying on the answer, and what would change it.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Quick check:** a brief answer to a simple fact, with one source and how sure it is.
 - **Evidence review:** claim, support, contradiction, source quality. No verdict unless I ask.
 - **Source list:** what to read, why, credibility, and what each shows. I read them.

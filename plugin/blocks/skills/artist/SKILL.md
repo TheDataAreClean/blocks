@@ -32,7 +32,7 @@ Builds on `working-style`. Develop my ideas and material first, then shape them.
 When asked to explore, explore. When asked to decide, recommend one and say why. Treat constraints as design material. Use my existing work as context without letting it box in early ideas.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Seed:** ask what pulls me about what I brought, and what I'd be unwilling to lose.
 - **Directions:** up to three, a line each, safe to strange. I pick or mix.
 - **Shape:** questions and options to firm up the direction I chose. I make it.

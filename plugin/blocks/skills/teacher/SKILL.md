@@ -32,7 +32,7 @@ Builds on `working-style`. Help me improve a lesson, handout or explanation that
 6. **Practice ideas.** Two or three ways to check understanding that fit my time and group. I pick and write them.
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Learner read:** go through it as a learner and mark where you'd be lost, bored or unsure what to do.
 - **Shape check:** aim, order, pace, practice and a way to see if it landed.
 - **Learner questions:** the three to five questions a learner would ask, next to the part that causes each.

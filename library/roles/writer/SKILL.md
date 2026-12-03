@@ -27,7 +27,7 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
 
 ## Ways to help
-Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+Ask for any of these in plain words.
 - **Outline:** sort my notes into an order for a post and mark the gaps.
 - **Titles:** ask what the piece says, then point out what a title should make clear. No clickbait.
 - **Paragraph review:** read the whole draft, then one paragraph per reply (format below). Say "next" to move on or "reread" to reassess against the latest draft.
