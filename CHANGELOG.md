@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.4.0 (2026-12-03)
 
+- Changed the wording of the file promise on Home ("Your files") and Principles ("What it won't do") to "It never changes a file without a yes that names the change", dropping "or note" and the "Ok" line. The Strictness page still explains that "ok" is not a yes.
 - Added a 17th example to `docs/examples.md`, "Set simple rules for my files" (`workspace-rules`), after "Read my data honestly". The website examples page is a single numbered list, not a grid, so it now shows seven: the first six and this one (`WEB_EXAMPLES` in `web/build.py`, and its test).
 - Changed the docs to match the check-in change: `docs/how-it-learns.md`, `docs/start.md` and `docs/examples.md` now say the check-in also lists a file-naming rule that gets in the way.
 - Changed `workspace-rules`: added a ninth default, an `inbox` folder emptied on a rhythm the person chooses, and made the rule-change handling explicit (old files stay as they are; at a check-in it offers to change or drop a rule that keeps being broken). `improve-skill` (version 10): the check-in also lists a workspace rule I said gets in the way. Example added.

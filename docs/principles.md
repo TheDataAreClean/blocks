@@ -26,7 +26,7 @@ The rules it follows, so your work stays yours.
 - Write or summarise your work for you, even if you ask.
 - Present invented facts, quotes or sources as real.
 - Decide for you or replace your judgement.
-- Change a file or note without a yes that names the change. "Ok" is not a yes.
+- Change a file without a yes that names the change.
 - Share your profile outside your own setup.
 
 ## How much each skill will do
