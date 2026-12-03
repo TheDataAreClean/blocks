@@ -319,7 +319,7 @@ def load_docs():
         ov = os.path.join(d, "_overview.md")  # the docs overview has its own, more reference-like text
         dbody = open(ov, encoding="utf-8").read().strip() if name == "index" and os.path.exists(ov) else None
         docs.append(dict(dbody=dbody, name=name, url="index.html" if name == "index" else f"{name}.html", title=fm["title"],
-                         desc=fm["description"], cta=fm.get("cta", ""), order=int(fm["order"]), body=m.group(2).strip(),
+                         desc=fm["description"], order=int(fm["order"]), body=m.group(2).strip(),
                          durl="docs/" + ("index.html" if name == "index" else f"{name}.html"),
                          label="Overview" if name == "index" else re.sub(r"^# ", "", m.group(2).strip().split("\n")[0])))
     return sorted(docs, key=lambda x: x["order"])
@@ -904,16 +904,15 @@ def yard_svg():
             f'<svg class="yard edge" {box} preserveAspectRatio="xMaxYMax slice">{right}</svg><svg class="yard edge" {box} preserveAspectRatio="xMinYMax slice">{left}</svg><div class=plate></div></div>')
 
 
-CTA_DEFAULT = "Set it up for your own work."
+CTA_LINE = "Set it up for your own work in ten minutes."
 
 
 def cta_band(p):
-    """The closing call to action on every page except the setup page itself and the 404 page: one line and one button. The line is the page's `cta:` frontmatter, or the default."""
+    """The closing call to action on every page except the setup page itself and the 404 page: one line and one button."""
     name = p.get("name", "")
     if name in ("start", "404"):
         return ""
-    line = "Fixed it? Pick up where you left off." if name == "stuck" else E_(p.get("cta") or CTA_DEFAULT)
-    return (f'<section class=cta-band aria-label="Set it up"><div class=in><p>{line}</p>'
+    return (f'<section class=cta-band aria-label="Set it up"><div class=in><p>{CTA_LINE}</p>'
             '<a class="btn primary" href="/start/">Set me up</a></div></section>')
 
 

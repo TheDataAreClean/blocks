@@ -1,7 +1,6 @@
 ---
 title: Use AI to organise your work, not to do it
 description: Small skills that keep AI in a supporting role, so you stay the one doing the thinking.
-cta: Ready to try it on your own work?
 order: 0
 ---
 # Use AI to // organise your work, // not to do it

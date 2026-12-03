@@ -1,7 +1,6 @@
 ---
 title: Questions
 description: Privacy, cost, which app, and what if it goes wrong.
-cta: Still unsure? Ten minutes will show you.
 order: 10
 ---
 # Questions

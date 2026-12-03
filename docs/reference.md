@@ -1,7 +1,6 @@
 ---
 title: Reference
 description: Every element a page on this site can use, and how to write it.
-cta: Ready to try it?
 order: 14
 ---
 # Reference
@@ -12,14 +11,13 @@ This format is small on purpose. If something isn't here, it isn't supported, an
 
 ## Frontmatter
 
-Every page starts with three fields between `---` lines. `order` sets its place in the sidebar. An optional fourth, `cta`, is the line above the "Set me up" button that closes the page; without it the page says "Set it up for your own work." How to start and the 404 page have no closing button.
+Every page starts with three fields between `---` lines. `order` sets its place in the sidebar. Every page except How to start and the 404 page ends with the same pink bar: one line, "Set it up for your own work in ten minutes.", and a "Set me up" button.
 
 ```
 ---
 title: Questions
 description: Privacy, cost, which app, and what if it goes wrong.
 order: 5
-cta: Still unsure? Ten minutes will show you.
 ---
 ```
 

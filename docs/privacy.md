@@ -1,7 +1,6 @@
 ---
 title: Privacy
 description: What blocks collects, which is nothing, and what stays on your own device.
-cta: Ready to try it?
 order: 16
 ---
 # Privacy

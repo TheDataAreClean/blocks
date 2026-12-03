@@ -1,7 +1,6 @@
 ---
 title: Style
 description: The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
-cta: Ready to try it?
 order: 13
 ---
 # Style

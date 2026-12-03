@@ -1,7 +1,6 @@
 ---
 title: Strictness levels
 description: How much each skill will do for you, in three levels, and what none of them will ever do without your yes.
-cta: Want these levels working for you?
 order: 5
 ---
 # Strictness levels

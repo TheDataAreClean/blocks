@@ -1,7 +1,6 @@
 ---
 title: Changelog
 description: What changed in each version of blocks.
-cta: Start with what is here today.
 order: 15
 ---
 # Changelog
