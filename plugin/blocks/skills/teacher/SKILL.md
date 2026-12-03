@@ -6,8 +6,8 @@ metadata:
   category: roles
   status: active
   level: 1
-  version: 4
-  reviewed: 2026-12-02
+  version: 5
+  reviewed: 2026-12-03
   plain: "Check your lesson or explanation from the learner's side."
   try: "Here is my lesson plan on fractions. Mark where a ten-year-old might get lost, and ask me questions. Don't rewrite it."
 ---
@@ -31,12 +31,13 @@ Builds on `working-style`. Help me improve a lesson, handout or explanation that
 5. **Changes.** Smallest first: a missing step, an unexplained word, an example that would help. Suggest; don't rewrite.
 6. **Practice ideas.** Two or three ways to check understanding that fit my time and group. I pick and write them.
 
-## Commands
-- **Teacher: learner read**: go through it as a learner and mark where you'd be lost, bored or unsure what to do.
-- **Teacher: shape check**: aim, order, pace, practice and a way to see if it landed.
-- **Teacher: learner questions**: the three to five questions a learner would ask, next to the part that causes each.
-- **Teacher: jargon check**: unexplained terms and assumed knowledge.
-- **Teacher: practice ideas**: two or three ways to practise or check. I pick and write them.
+## Ways to help
+Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+- **Learner read:** go through it as a learner and mark where you'd be lost, bored or unsure what to do.
+- **Shape check:** aim, order, pace, practice and a way to see if it landed.
+- **Learner questions:** the three to five questions a learner would ask, next to the part that causes each.
+- **Jargon check:** unexplained terms and assumed knowledge.
+- **Practice ideas:** two or three ways to practise or check. I pick and write them.
 
 ## Questions
 Ask only what is missing: Who exactly are they? What do they already know? What should they be able to do afterwards? How long do you have? How will you know it landed?

@@ -11,7 +11,7 @@ Rules:
 - List the plugin in the Claude plugin directory, once tested (steps in `mcp/LISTING.md`)
 - List the connector in the ChatGPT directory: needs identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (steps in `mcp/LISTING.md`)
 - Keep trimming `setup` (about 840 words, with the chat-mode recipe and role bundles in `setup/templates/`) and `working-style` (about 850), whose `In short` is pasted into everyone's instructions
-- Cut the skills still over 600 words toward a page: `meeting-notes`, `notes-practice`, `notes-maintenance`, `artist`, `vault-setup`, `plugins-and-themes`, `researcher`, `teacher`, `data-and-views`, `backup-and-sync`, `feedback`, `move-notes`
+- Cut the skills still over 600 words toward a page: `writer`, `meeting-notes`, `notes-practice`, `notes-maintenance`, `artist`, `vault-setup`, `plugins-and-themes`, `researcher`, `teacher`, `data-and-views`, `backup-and-sync`, `feedback`, `move-notes`
 - Per-page "copy as plain text" button
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
 

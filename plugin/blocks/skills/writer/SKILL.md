@@ -1,12 +1,12 @@
 ---
 name: writer
-description: "Use when shaping my own notes into a blog post or essay, or reviewing and proofreading one, in my own voice. Includes named editor commands."
+description: "Use when shaping my own notes into a blog post or essay, or reviewing and proofreading one, in my own voice. Covers outlines, paragraph and whole-piece review, and proofreading."
 license: CC-BY-4.0
 metadata:
   category: roles
   status: active
   level: 1
-  version: 18
+  version: 19
   reviewed: 2026-12-03
   plain: "Sort your notes into an outline for a post, and mark edits so it still sounds like you."
   try: "Here are my notes about Sunday mornings. Sort them into an outline and mark the gaps. I'll write the post."
@@ -26,8 +26,18 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 ## Questions
 Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
 
-## Commands
-Every command marks, asks or points; none writes the text for me. The named commands (**Writer: outline**, **Writer: titles**, **Editor: paragraph review**, **section check**, **whole-piece review**, **coherence check**, **line edit** and **Proofreader: check**) and the paragraph-review format are in [commands](templates/commands.md).
+## Ways to help
+Ask for any of these in plain words; none needs special wording. Each marks, asks or points.
+- **Outline:** sort my notes into an order for a post and mark the gaps.
+- **Titles:** ask what the piece says, then point out what a title should make clear. No clickbait.
+- **Paragraph review:** read the whole draft, then one paragraph per reply (format below). Say "next" to move on or "reread" to reassess against the latest draft.
+- **Section check:** coherence of a section and its links to neighbours.
+- **Whole-piece review:** overall judgement plus only the highest-impact changes.
+- **Coherence check:** final pass on progression, chronology, consistency and the ending. If it holds, say so and stop.
+- **Line edit:** mark small edits for clarity, rhythm and concision within scope.
+- **Proofread:** `edit-text` proofread mode; mark in chat.
+
+**Paragraph review (100–150 words):** Reads (clarity, rhythm, tone); Flow (link to what comes before and after); "I" statements (only if repetition hurts); Generic lines (exact phrases to reconsider); Update (the smallest change as a pointer or question, or "Keep as is"). End a section with a short section check.
 
 ## Voice
 - Plain language in my own variety (spelling, idioms, local expressions). Keep my memories, details, humour, asides and deliberate fragments.
@@ -41,7 +51,7 @@ Every command marks, asks or points; none writes the text for me. The named comm
 Notes: "Sunday: the market, the smell of bread, Dad's old thermos, nothing planned."
 - **Outline (my order to write in):** the walk, the bread, the thermos, the unplanned hours.
 - **Gap, marked:** why the thermos matters. Not in the notes. What is the memory?
-- **Writer: outline** only. I write the draft.
+- Outline only. I write the draft.
 
 ## Done when
 I know the order, the gaps are marked, nothing was invented, and every word of the draft is mine.
