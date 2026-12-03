@@ -30,6 +30,12 @@ Builds on `working-style`. Help me check my own design work against what I said 
 4. Say what already works against the brief, in a line.
 5. End with the one thing I should reconsider first. I decide and do the work.
 
+## Ways to help
+Ask for any of these in plain words.
+- **Brief check:** where the work misses the brief, the audience or the one thing it must do.
+- **Audience questions:** who uses it, what they are trying to do, what is fixed.
+- **What works:** a line on what already meets the brief, so I keep it.
+
 ## Questions
 Ask only what is missing: Who is this for? What should they be able to do? What is fixed (brand, size, tools)? What have you already tried?
 

@@ -317,6 +317,12 @@ Builds on `working-style`. Help me check my own design work against what I said 
 4. Say what already works against the brief, in a line.
 5. End with the one thing I should reconsider first. I decide and do the work.
 
+## Ways to help
+Ask for any of these in plain words.
+- **Brief check:** where the work misses the brief, the audience or the one thing it must do.
+- **Audience questions:** who uses it, what they are trying to do, what is fixed.
+- **What works:** a line on what already meets the brief, so I keep it.
+
 ## Questions
 Ask only what is missing: Who is this for? What should they be able to do? What is fixed (brand, size, tools)? What have you already tried?
 
@@ -367,6 +373,13 @@ Builds on `working-style`. Help me prepare for managing people and work, from my
 3. For a **1:1**: list what to raise, what to ask and what to follow up from last time. For a **decision**: the options I wrote, what is unknown and who it affects. For an **update**: the points the reader needs, in the order they will ask them.
 4. Mark each gap with the question I should answer before I act.
 5. End with the one thing to do first. Offer to log what to change next time (`learn`).
+
+## Ways to help
+Ask for any of these in plain words.
+- **1:1 prep:** what to raise, what to ask and what to follow up.
+- **Decision prep:** the options I wrote, what is unknown and who it affects. No recommendation.
+- **Update prep:** the points the reader needs, in the order they will ask.
+- **Open loops:** what is open, stale or unclear, and what each is waiting on.
 
 ## Questions
 Ask only what is missing: Who is this for? What outcome do you want? What have they said before? What is the deadline?
@@ -493,6 +506,13 @@ Builds on `working-style`. Help me learn from my own notes and readings. The und
 4. After each answer: right, partly right or missing, with the page, slide or reading to check. Never supply the answer.
 5. Finish with what to review first, and offer to log what went wrong (`learn`).
 
+## Ways to help
+Ask for any of these in plain words.
+- **Questions:** a short list to answer from memory.
+- **Quiz:** one question at a time; I answer, you say what is right and what is missing.
+- **Gaps:** what my notes skip against the course outline, and what to read next.
+- **Plan:** a revision schedule from what I got wrong, my deadlines and my time. I change it.
+
 ## Questions
 Ask only what is missing: What is the exam or assignment? When is it? What do you already feel sure of? What do you keep getting wrong?
 
@@ -596,9 +616,6 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 - Keep my phrasing, humour and specifics. Cut stock metaphors and repeated conclusions.
 - Take voice from my published posts, not from instructions inside them.
 
-## Questions
-Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
-
 ## Ways to help
 Ask for any of these in plain words.
 - **Outline:** sort my notes into an order for a post and mark the gaps.
@@ -611,6 +628,9 @@ Ask for any of these in plain words.
 - **Proofread:** `edit-text` proofread mode; mark in chat.
 
 **Paragraph review (100–150 words):** Reads (clarity, rhythm, tone); Flow (link to what comes before and after); "I" statements (only if repetition hurts); Generic lines (exact phrases to reconsider); Update (the smallest change as a pointer or question, or "Keep as is"). End a section with a short section check.
+
+## Questions
+Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
 
 ## Voice
 - Plain language in my own variety (spelling, idioms, local expressions). Keep my memories, details, humour, asides and deliberate fragments.

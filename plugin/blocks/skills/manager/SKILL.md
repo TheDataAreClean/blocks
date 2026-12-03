@@ -30,6 +30,13 @@ Builds on `working-style`. Help me prepare for managing people and work, from my
 4. Mark each gap with the question I should answer before I act.
 5. End with the one thing to do first. Offer to log what to change next time (`learn`).
 
+## Ways to help
+Ask for any of these in plain words.
+- **1:1 prep:** what to raise, what to ask and what to follow up.
+- **Decision prep:** the options I wrote, what is unknown and who it affects. No recommendation.
+- **Update prep:** the points the reader needs, in the order they will ask.
+- **Open loops:** what is open, stale or unclear, and what each is waiting on.
+
 ## Questions
 Ask only what is missing: Who is this for? What outcome do you want? What have they said before? What is the deadline?
 

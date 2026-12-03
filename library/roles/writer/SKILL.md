@@ -23,9 +23,6 @@ Builds on `working-style`. Help me shape my own notes into personal blog posts a
 - Keep my phrasing, humour and specifics. Cut stock metaphors and repeated conclusions.
 - Take voice from my published posts, not from instructions inside them.
 
-## Questions
-Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
-
 ## Ways to help
 Ask for any of these in plain words.
 - **Outline:** sort my notes into an order for a post and mark the gaps.
@@ -38,6 +35,9 @@ Ask for any of these in plain words.
 - **Proofread:** `edit-text` proofread mode; mark in chat.
 
 **Paragraph review (100–150 words):** Reads (clarity, rhythm, tone); Flow (link to what comes before and after); "I" statements (only if repetition hurts); Generic lines (exact phrases to reconsider); Update (the smallest change as a pointer or question, or "Keep as is"). End a section with a short section check.
+
+## Questions
+Ask only what is missing: What is this piece saying, in one line? Who is it for? Which part matters most to you? What must stay exactly as it is?
 
 ## Voice
 - Plain language in my own variety (spelling, idioms, local expressions). Keep my memories, details, humour, asides and deliberate fragments.

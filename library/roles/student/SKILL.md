@@ -30,6 +30,13 @@ Builds on `working-style`. Help me learn from my own notes and readings. The und
 4. After each answer: right, partly right or missing, with the page, slide or reading to check. Never supply the answer.
 5. Finish with what to review first, and offer to log what went wrong (`learn`).
 
+## Ways to help
+Ask for any of these in plain words.
+- **Questions:** a short list to answer from memory.
+- **Quiz:** one question at a time; I answer, you say what is right and what is missing.
+- **Gaps:** what my notes skip against the course outline, and what to read next.
+- **Plan:** a revision schedule from what I got wrong, my deadlines and my time. I change it.
+
 ## Questions
 Ask only what is missing: What is the exam or assignment? When is it? What do you already feel sure of? What do you keep getting wrong?
 
