@@ -7,6 +7,18 @@ order: 15
 
 What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
+## 0.4.0 · 2026-12-03
+
+*blocks* now starts from your role, and helps you set simple rules for how your files are named.
+
+### Added
+
+- **Three role skills.** `student` quizzes you on your own notes and plans your revision. `designer` checks your work against your brief and audience. `manager` prepares your 1:1, decision or update from your notes. All three mark and ask. You do the writing and the making.
+- **Start from your role.** Tell setup what you do and it begins from a matching set of skills. You can drop or add any.
+- **Workspace rules.** Plain, numbered rules for file names, dates, fields and folders, written from a few answers. You read and change them, and nothing is renamed or moved without a yes that names the change.
+- **Plainer role skills.** The older role skills list what they can do as ordinary requests, with no special command words to learn.
+- **Shorter, steadier skills.** The meeting, writer and setup skills were reorganised so each is easier to read, with nothing removed.
+
 ## 0.3.0 · 2026-12-03
 
 *blocks* now says how strict each skill is, checks in on your setup, and is easier to start.

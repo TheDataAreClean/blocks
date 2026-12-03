@@ -6,8 +6,8 @@ metadata:
   category: meta
   status: active
   level: 3
-  version: 9
-  reviewed: 2026-12-02
+  version: 10
+  reviewed: 2026-12-03
   plain: "Writes down something you keep asking for as a skill, using your own examples."
   try: "Turn how I plan workshops, from these two examples, into a skill."
 ---
@@ -20,7 +20,7 @@ Write down something I keep asking for as a new skill that fits this repo. The r
 - Start from my examples and notes. Ask for them if I haven't given any, and don't invent rules I didn't ask for.
 - Check the catalogue first. If an existing skill nearly fits, improve it or add a mode instead of making a new one.
 - Copy `_templates/skill/SKILL.md`, name it in lowercase words with hyphens, write `description` as "Use when…", and start it as `draft`.
-- Keep the body under a page, with an In short of three to five rules. Put thorough examples in `examples.md`.
+- Aim for about a page (600 words, never over 900), with an In short of three to five rules and at most 150 words. Move formats and lists into `templates/`. Put thorough examples in `examples.md`.
 - Show me the draft and get a yes that names the change before saving. Add it to the `README.md` catalogue and the changelog, and make it `active` once it has worked once or twice.
 
 ## Steps
@@ -28,7 +28,7 @@ Write down something I keep asking for as a new skill that fits this repo. The r
 2. Pick a category: `core`, `roles`, `documents`, `edits`, `notes` or `meta`. Add a new one only if none fits.
 3. Copy `_templates/skill/SKILL.md` to `<category>/<name>/SKILL.md`. Leave out `learnings.md` until there's a lesson.
 4. Write `description` as "Use when…", in one or two sentences: it is what an assistant reads to decide whether to load the skill. Set `status: draft`, `version: 1`, `reviewed` to today.
-5. Write the body from the template: the goal in one line, `## In short` (three to five rules that stand alone, with the strict line if it works on my text: never write the finished work, even if I ask), questions to ask, steps, one short example, "Done when" and "Avoid", under a page. Put thorough examples in an `examples.md` beside it, from `_templates/skill/examples.md`. If it needs personal context, add a `profile.example.md` with one prompt per detail; the person's answers go in a private `profile.md`.
+5. Write the body from the template: the goal in one line, `## In short` (three to five rules that stand alone, with the strict line if it works on my text: never write the finished work, even if I ask), questions to ask, steps, one short example, "Done when" and "Avoid", about a page. Put thorough examples in an `examples.md` beside it, from `_templates/skill/examples.md`. If it needs personal context, add a `profile.example.md` with one prompt per detail; the person's answers go in a private `profile.md`.
 6. Add it to the catalogue in `README.md`, remove it from `inbox.md` if it came from there, and log it in the changelog.
 7. Set `status: active` once it has been used once or twice without problems.
 

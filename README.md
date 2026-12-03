@@ -47,6 +47,9 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 | [researcher](library/roles/researcher/SKILL.md) | Look into something properly, with sources, and say how sure it is. |
 | [writer](library/roles/writer/SKILL.md) ✎ | Sort your notes into an outline for a post, and mark edits so it still sounds like you. |
 | [teacher](library/roles/teacher/SKILL.md) | Check your lesson or explanation from the learner's side. |
+| [student](library/roles/student/SKILL.md) | Turn your study notes into questions and a revision plan, and get quizzed. You write the answers. |
+| [designer](library/roles/designer/SKILL.md) | Check your design against your brief and audience, and mark gaps. You make the design. |
+| [manager](library/roles/manager/SKILL.md) | Prepare a 1:1, decision or update from your notes, and list open loops. You write the message. |
 | [analyst](library/roles/analyst/SKILL.md) | Read your data honestly: what it shows, what it doesn't, and what to check. |
 
 **Tasks.** Jobs on your own text and thinking.
@@ -77,6 +80,7 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 |---|---|
 | [notes-practice](library/notes/notes-practice/SKILL.md) | Good habits for keeping notes and records in any tool. |
 | [vault-setup](library/notes/vault-setup/SKILL.md) ✎ | Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet. |
+| [workspace-rules](library/notes/workspace-rules/SKILL.md) | Write down how your files, fields and folders are named, as rules you can read and change. |
 | [data-and-views](library/notes/data-and-views/SKILL.md) | Keep your records as notes or rows, with tables and dashboards. Obsidian, or adapt it to a sheet. |
 | [notes-maintenance](library/notes/notes-maintenance/SKILL.md) | Check and tidy your notes on a regular rhythm. Reports first, changes only what you approve. |
 | [backup-and-sync](library/notes/backup-and-sync/SKILL.md) | Keep your notes safe: synced, backed up, and able to go back. |

@@ -263,13 +263,13 @@ class Repo(unittest.TestCase):
             self.assertIn("**It won't:**", it, it[:40])
             self.assertIn(re.search(r"\*\*Skill:\*\* ([\w-]+)", it).group(1), names, it[:40])
 
-    def test_the_website_shows_six_examples_and_the_docs_show_them_all(self):
+    def test_the_website_shows_seven_examples_and_the_docs_show_them_all(self):
         n_all = len(re.findall(r"(?m)^### ", read(ROOT, "docs", "examples.md").split("## Try these", 1)[1].split("\n## ", 1)[0]))
         web = read(SITE, "examples", "index.html")
         docs = read(SITE, "docs", "examples", "index.html")
-        self.assertEqual(web.count("<li class=exi"), 6)
+        self.assertEqual(web.count("<li class=exi"), 7)
         self.assertEqual(docs.count("<li class=exi"), n_all)
-        self.assertEqual(web.count("exr-no"), 6)
+        self.assertEqual(web.count("exr-no"), 7)
         self.assertEqual(docs.count("exr-no"), n_all)
 
     def test_manifest_and_search_are_valid_json(self):
@@ -339,9 +339,36 @@ class Repo(unittest.TestCase):
         learn = read(ROOT, "library", "meta", "learn", "SKILL.md")
         for w in ("what happens next", "update my instructions", "check-in"):
             self.assertIn(w, learn, f"learn is missing: {w}")
-        setup = read(ROOT, "library", "meta", "setup", "SKILL.md")
+        setup = read(ROOT, "library", "meta", "setup", "SKILL.md") + read(ROOT, "library", "meta", "setup", "templates", "chat-mode.md")
         self.assertIn("offer a check-in once at the start of a chat", setup)
         self.assertIn("yes that names the change", setup)
+
+    def test_skill_files_link_only_to_files_that_exist(self):
+        bad = []
+        for dp, _, fs in os.walk(os.path.join(ROOT, "library")):
+            for f in fs:
+                if not f.endswith(".md"):
+                    continue
+                for link in re.findall(r"\]\((templates/[^)]+)\)", open(os.path.join(dp, f), encoding="utf-8").read()):
+                    if not os.path.isfile(os.path.join(dp, link)):
+                        bad.append(f"{dp}/{f} -> {link}")
+        self.assertEqual(bad, [], "a skill links to a file that does not exist")
+
+    def test_split_setup_still_reaches_every_assistant_with_the_loop_and_every_bundle(self):
+        """Setup's chat-mode recipe and role bundles live in templates/. The pasted start pages must still carry them."""
+        bundles = read(ROOT, "library", "meta", "setup", "templates", "bundles.md")
+        names = set(re.findall(r"`([a-z-]+)`", bundles))
+        self.assertGreaterEqual(len(names), 12)
+        for page in ("start.md", "start-lite.md"):
+            text = read(SITE, page)
+            for w in ("When I say 'log that'", "update my instructions", "Check-in:", "Role bundles", "**student:**", "Under 800 words"):
+                self.assertIn(w, text, f"{page} is missing: {w}")
+            for n in names:
+                self.assertIn(n, text, f"{page} is missing the bundle skill {n}")
+        data = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
+        setup = next(s for s in data["skills"] if s["name"] == "setup")
+        self.assertIn("templates/chat-mode.md", setup["files"])
+        self.assertIn("templates/bundles.md", setup["files"])
 
     def test_every_page_ends_with_the_call_to_action(self):
         """Every built page except How to start and the 404 page closes with the 'Set me up' band, and the headers carry the button."""

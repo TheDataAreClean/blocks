@@ -20,7 +20,7 @@ For skills that work on your notes, your tools or on blocks itself. It checks, p
 
 ## What a yes means
 
-- "Ok", "sure" or silence is not a yes. "Yes, rename these four files" is.
+- A yes has to name the change: "Yes, rename these four files." Anything vaguer, or silence, is not a yes.
 - After a long list, a plain "go ahead" makes it repeat the exact changes and ask once more.
 - Until you answer, it keeps the question open in one line. It does not push a new proposal, and it does not give up.
 - Nothing is deleted by default, and each change is logged so it can be undone.
@@ -30,7 +30,7 @@ For skills that work on your notes, your tools or on blocks itself. It checks, p
 
 | Level | Skills |
 |---|---|
-| 1. Marks only | `writer`, `artist`, `teacher`, `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `adapt`, `edit-text`, `feedback`, `plan`, `summarise` |
+| 1. Marks only | `writer`, `artist`, `teacher`, `student`, `designer`, `manager`, `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `adapt`, `edit-text`, `feedback`, `plan`, `summarise` |
 | 2. Answers from your material | `analyst`, `researcher`, `decide`, `explain` |
 | 3. Changes files only with your yes | `learn`, `improve-skill`, `new-skill`, `setup`, `tidy-docs`, and the notes skills |
 

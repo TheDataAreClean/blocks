@@ -101,6 +101,7 @@ test("get_setup returns the setup guide and working-style", async () => {
   const r = await call("get_setup", {});
   assert.ok(!r.isError);
   assert.ok(text(r).includes("# setup") && text(r).includes("# working-style"));
+  assert.ok(text(r).includes("update my instructions") && text(r).includes("Role bundles"), "chat-mode recipe and bundles travel with setup");
   assert.ok(text(r).includes("never in this server"));
 });
 

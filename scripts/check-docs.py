@@ -144,15 +144,19 @@ if fv_next and internal:
         bad("FUTURE.md", f"'Next ({fv_next.group(1)}.x)' but the newest release is {internal[0][0]}")
 if not re.search(r"^## Next", read("docs/roadmap.md"), re.M):
     bad("docs/roadmap.md", "missing the `## Next` section that mirrors FUTURE.md")
-# skills over 600 words are all named in FUTURE.md
-m = re.search(r"Cut the skills still over 600 words[^\n]*", fut)
-if m:
-    named = set(re.findall(r"`([a-z-]+)`", m.group(0)))
-    over = {n for n, _, t in active if len(t.split()) > 600 and n not in ("setup", "working-style")}
-    for n in sorted(over - named):
-        bad("FUTURE.md", f"`{n}` is over 600 words but is not in the 'over 600 words' item")
-    for n in sorted(named - over):
-        bad("FUTURE.md", f"`{n}` is in the 'over 600 words' item but is now 600 words or fewer: remove it")
+# skill size: a healthy range, not an exact number (see AGENTS.md rule 6)
+SKILL_WORD_CAP = 900      # a SKILL.md over this must move reference material into templates/
+IN_SHORT_WORD_CAP = 150   # the In short block is pasted into people's instructions
+IN_SHORT_BULLET_CAP = 5
+for n, _, t in active:
+    words = len(t.split())
+    if words > SKILL_WORD_CAP:
+        bad(f"library/.../{n}/SKILL.md", f"{words} words, over the {SKILL_WORD_CAP} cap: move formats, checklists or reference lists into templates/ and link them")
+    m = re.search(r"## In short\n(.*?)\n## ", t, re.S)
+    if m:
+        bullets = len(re.findall(r"^- ", m.group(1), re.M))
+        if bullets > IN_SHORT_BULLET_CAP or len(m.group(1).split()) > IN_SHORT_WORD_CAP:
+            bad(f"library/.../{n}/SKILL.md", f"In short has {bullets} bullets and {len(m.group(1).split())} words; keep it to {IN_SHORT_BULLET_CAP} bullets and {IN_SHORT_WORD_CAP} words because setup pastes it verbatim")
 
 # ---- install lines and addresses ----
 host = re.search(r'"pattern":\s*"([^"]+)"', read("mcp/wrangler.jsonc")).group(1)

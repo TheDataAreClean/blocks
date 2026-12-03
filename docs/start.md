@@ -39,7 +39,7 @@ Details, and what each one can and can't see, are on [Connect your tools](connec
 |---|---|
 | "continue setup" | Picks up where you left off, or adds skills and changes your profile. |
 | "log that" | Saves a lesson from what just happened, as one line. It tells you where it is saved and what to do next. |
-| "check in" | Starts a short review of your setup: open lessons, helpers not reviewed in a while, and blanks in your profile. You decide each item. |
+| "check in" | Starts a short review of your setup: open lessons, helpers not reviewed in a while, blanks in your profile, and any file-naming rule that gets in the way. You decide each item. |
 | "update my instructions" | Folds your lessons in and gives you the block again. |
 | "export my setup" | Gives you your profile and lessons to keep or move elsewhere. |
 | "reset" | Makes it reread your instructions in full, when a long chat has drifted. |

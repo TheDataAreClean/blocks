@@ -17,7 +17,7 @@ These are small skills that keep it in a supporting role. It organises, checks a
 
 - **Good for.** Work you want to do yourself, with help on the structure around it.
 - **Not for.** Having the work done for you. It won't write, create or decide for you.
-- **Your files.** It never changes a file or note without a yes that names the change. "Ok" isn't enough.
+- **Your files.** It never changes a file without a yes that names the change.
 
 ## Four parts
 

@@ -12,7 +12,7 @@ Nothing here changes by itself. You say when something missed, and you decide wh
 1. **Notice.** An answer was too long, too formal, or wrong for you.
 2. **Log it.** Say "log that". It writes one line saying what to do differently, and shows you. After the second lesson in a chat it reminds you to save them.
 3. **Fold it in.** Say "update my instructions". It merges the lessons into the rules, drops duplicates, and gives you the whole block again to paste. After your third lesson it also suggests "export my setup", so nothing rests on one chat.
-4. **Check in.** Every week or month, as you chose in setup, your assistant offers a short check-in when you open a chat. Say "check in" any time to run one now. It lays out your open lessons, skills not reviewed in a while and blanks in your profile, one numbered item at a time. For each you say keep, change or skip. Nothing changes without a yes that names the change.
+4. **Check in.** Every week or month, as you chose in setup, your assistant offers a short check-in when you open a chat. Say "check in" any time to run one now. It lays out your open lessons, skills not reviewed in a while, blanks in your profile and any file-naming rule you said gets in the way, one numbered item at a time. For each you say keep, change or skip. Nothing changes without a yes that names the change.
 5. **Reset when it drifts.** In a long chat, say "reset" to make it reread your instructions. A fresh chat in the same project works too.
 
 If you keep the skills as files, the same loop runs on `learnings.md` beside each skill. After three open lessons, or 90 days, the assistant mentions it once and offers to run `improve-skill`. It shows you the change and waits for your yes.

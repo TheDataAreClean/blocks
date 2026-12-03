@@ -1,0 +1,14 @@
+# Chat mode
+After step 1, ask which app they're in and help them make a home for it: **a project** (or whatever their app calls a space with its own instructions) named "My system", with the taps it takes, or the app's custom instructions setting if there are no projects (small, so keep only the key `working-style` points and their profile).
+
+After step 5, hand over **one block** to paste into the project's instructions, in a single copyable code block:
+1. "Follow these instructions in every chat. Library: <library link>. When a task matches a skill below, open it from the library and follow it."
+2. The `working-style` "In short" bullets, with their profile written in.
+3. Their chosen skills: name, when to use it, and the skill's "In short" bullets verbatim, so each works even if the link can't be opened.
+4. Any skill profile answers, under the skill's name, and their line "Check-in: <how often>, last done <date>".
+5. "## My lessons", empty for now.
+6. The loop: "When I say 'log that', write the lesson as one line under My lessons and show it to me. After the second lesson in a chat, remind me once to say 'update my instructions' and paste the result, or the lessons are lost. When I say 'update my instructions', give me this whole block again with the lessons folded into the rules above and the duplicates dropped. If My lessons passes about eight lines, remind me to do that. When I say 'reset', reread these instructions in full and carry on. If my Check-in date has passed, offer a check-in once at the start of a chat, never mid-task: say it is a short review of my setup, about five minutes, that changes nothing without a yes that names the change, and offer start now, later, skip this one or never. When I say 'check in', list my open lessons, anything I left blank and anything not reviewed in 90 days, one numbered item at a time, each with keep, change or skip. Then recap what I decided, any step left for me, and set my last done date to today. If you can't open the library link, say so and work from this block."
+
+**Size.** Under 800 words and no more than four skills, because many instruction boxes cut off long text silently. If too long, cut skills beyond two, then the library page lines, then profile detail; keep the `working-style` bullets and the loop. Tell them where to paste it, ask them to scroll to the end and confirm the last line is the loop (if not, it was cut, so shorten), then start a new chat in the project and try step 6. End with a recap in three lines (what is set up, "log that" and what it does, the check-in choice and date) and the one small task.
+
+**Later:** after their third saved lesson, suggest "export my setup" once: their profile for each skill, their lessons by skill and any skill made for them, as separate blocks to keep somewhere they'll find again.

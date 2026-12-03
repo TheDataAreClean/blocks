@@ -10,7 +10,7 @@ Plain-text instructions that make an AI assistant organise, check and tidy your 
 
 ## How it works
 
-- **Working style.** Always on. Leads with the answer, uses plain words, never changes a file or note without a yes that names the change.
+- **Working style.** Always on. Leads with the answer, uses plain words, never changes a file without a yes that names the change.
 - **Skills.** Short instructions for one job each, like tidying notes or checking a draft.
 - **Your profile.** A few answers about your work. It stays in your own app.
 - **Lessons.** Say "log that" when something is off, and it remembers.

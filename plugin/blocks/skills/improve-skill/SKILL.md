@@ -6,8 +6,8 @@ metadata:
   category: meta
   status: active
   level: 3
-  version: 9
-  reviewed: 2026-12-02
+  version: 10
+  reviewed: 2026-12-03
   plain: "Folds what it learned back in, and checks in on your setup."
   try: "Check in on my setup."
 ---
@@ -32,7 +32,7 @@ Turn a skill's open learnings into a better `SKILL.md`, and run the check-in. Th
 ## Check in
 When I say "check in", or once at the start of a chat when my check-in date has passed (never mid-task):
 1. **Open.** Say what it is, why now and how long: "A check-in is a short review of your setup, about five minutes. It's been a month. Nothing changes without a yes that names the change." Offer: start now, later (ask again next chat), skip this one (reset the date), or never (stop; "check in" restarts it).
-2. **Items, one at a time, numbered.** Open lessons (oldest first), skills not reviewed in 90 days, profile answers left blank. For each: what it is, why it came up, and keep, change or skip. Make a change only after my yes, using the steps above.
+2. **Items, one at a time, numbered.** Open lessons (oldest first), skills not reviewed in 90 days, profile answers left blank and, if I have workspace rules, any rule I said gets in the way or keeps being broken. For each: what it is, why it came up, and keep, change or skip. Make a change only after my yes, using the steps above.
 3. **Close.** Recap what I decided and any step left for me (paste the new block, save the export). Set "last done" to today and say when the next one is due.
 
 With no files, the items come from My lessons and my block, and the check-in line is updated when I say "update my instructions".

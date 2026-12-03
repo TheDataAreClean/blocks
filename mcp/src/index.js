@@ -70,7 +70,8 @@ function callTool(name, rawArgs) {
   }
   if (name === "get_setup") {
     const setup = byName["setup"], ws = byName["working-style"];
-    return text(`${strip(setup.files["SKILL.md"])}\n\n---\n\n# working-style (always on)\n\n${strip(ws.files["SKILL.md"])}\n\nThe person's profile is theirs and is never in this server: ask for it, or save it in their own instructions.`);
+    const parts = Object.entries(setup.files).filter(([rel]) => rel.startsWith("templates/")).map(([, body]) => body.trim());
+    return text(`${[strip(setup.files["SKILL.md"]), ...parts].join("\n\n---\n\n")}\n\n---\n\n# working-style (always on)\n\n${strip(ws.files["SKILL.md"])}\n\nThe person's profile is theirs and is never in this server: ask for it, or save it in their own instructions.`);
   }
   return null;
 }
