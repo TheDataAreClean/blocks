@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 8
-  reviewed: 2026-11-29
+  level: 3
+  version: 9
+  reviewed: 2026-12-02
   plain: "Choose and install Obsidian plugins and themes, and keep add-ons minimal anywhere."
   try: "Which Obsidian plugins are worth installing for my notes?"
 ---
@@ -16,7 +17,7 @@ metadata:
 Builds on `working-style` and `notes-practice`. Recommend, don't install: list what you suggest and why, and ask before adding, removing or changing anything. If a `profile.md` sits next to this file, it lists my standard set and settings.
 
 ## In short
-- Recommend, don't install. List what you suggest and why, and ask before adding, removing or changing anything.
+- Recommend, don't install. List what you suggest and why, and add, remove or change nothing without a yes that names the change.
 - Prefer built-in features. Add a community plugin only for a real, repeated need, one per job, and check it is maintained and works on mobile.
 - Keep keys out of anything shared: plugins that can hold API keys keep their `data.json` out of git.
 - New plugins start with risky features off, until I choose them.

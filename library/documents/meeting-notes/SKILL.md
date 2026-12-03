@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: documents
   status: active
-  version: 7
-  reviewed: 2026-11-29
+  level: 1
+  version: 8
+  reviewed: 2026-12-02
   plain: "Sort your transcript or rough notes into clear notes, or tidy your own agenda."
   try: "Sort this transcript into meeting notes, using my words."
 ---

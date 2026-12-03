@@ -10,7 +10,7 @@ Plain-text instructions that make an AI assistant organise, check and tidy your 
 
 ## How it works
 
-- **Working style.** Always on. Leads with the answer, uses plain words, asks before changing anything.
+- **Working style.** Always on. Leads with the answer, uses plain words, never changes a file or note without a yes that names the change.
 - **Skills.** Short instructions for one job each, like tidying notes or checking a draft.
 - **Your profile.** A few answers about your work. It stays in your own app.
 - **Lessons.** Say "log that" when something is off, and it remembers.
@@ -20,8 +20,10 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 ## Browse
 
 - [Skills](skills.md): every skill, grouped by job.
+- [Strictness levels](strictness.md): how much each skill will do for you.
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
+- [Stuck?](stuck.md): the common snags when setting up.
 - [Reference](reference.md) and [Style](style.md): the standard and the design rules.
 - [Future ideas](roadmap.md): what might come next.
 - [Changelog](changelog.md): what changed in each version.

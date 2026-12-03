@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: edits
   status: active
-  version: 6
-  reviewed: 2026-11-29
+  level: 2
+  version: 7
+  reviewed: 2026-12-02
   plain: "Explain a word or idea simply."
   try: "Here is what I think compound interest means. Tell me what I got right and wrong."
 ---

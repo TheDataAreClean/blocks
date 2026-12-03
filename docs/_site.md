@@ -5,7 +5,6 @@ A link to another page is written as its file name, like `start.md`. `{repo}` st
 
 ## Header
 
-- [How to start](start.md)
 - [Principles](principles.md)
 - [Examples](examples.md)
 - [Skills](skills.md)
@@ -25,6 +24,7 @@ Made by: [TheDataAreClean](https://thedataareclean.com)
 - [Examples](examples.md)
 - [Skills](skills.md)
 - [FAQ](faq.md)
+- [Stuck?](stuck.md)
 
 ### Project
 

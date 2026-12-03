@@ -10,6 +10,7 @@ Copy to `profile.md` and replace each prompt, or run `setup` to be asked. Leave 
 - **Where your work lives:** _notes app, folders, sites or repos an assistant should know about_
 - **Notes tool:** _where you keep notes and records: Obsidian, Notion, a spreadsheet, another app, or none yet_
 - **Language:** _your variety of English or other language, such as British English_
+- **Check-in:** _how often you want a short review of your setup: every week, every month or never_
 - **Always or never:** _anything an assistant should always or never do for you_
 
 ## Sample

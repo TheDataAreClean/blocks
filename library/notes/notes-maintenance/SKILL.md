@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 4
-  reviewed: 2026-11-29
+  level: 3
+  version: 5
+  reviewed: 2026-12-02
   plain: "Check and tidy your notes on a regular rhythm. Reports first, changes only what you approve."
   try: "Run my monthly notes check and tell me what needs attention."
 ---
@@ -16,7 +17,7 @@ metadata:
 Builds on `working-style` and `notes-practice`. Keep what I've built in good shape. Check and report first, change only what I approve, and never delete or rewrite my notes' content. The guidelines work in any tool; the checks below are split into the part that applies everywhere and the part for Obsidian.
 
 ## In short
-- Check and report first. Change only what I approve, and never delete or rewrite the content of my notes.
+- Check and report first. Change only what I approve with a yes that names the change, and never delete or rewrite the content of my notes.
 - Run the checks monthly: names, fields, structure, duplicates and orphans, stale items, private details and docs.
 - Before any big move or bulk edit, take a copy, change one area, check it, then continue.
 - Use the checks for my tool: Obsidian, a spreadsheet or another notes app.

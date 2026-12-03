@@ -52,8 +52,9 @@ def load():
             def field(k):  # website copy kept in the skill's own frontmatter: plain (card text) and try (a phrase to say)
                 m = re.search(r'^\s*' + k + r':\s*"(.*)"\s*$', front, re.M)
                 return m.group(1).replace('\\"', '"') if m else ""
+            lm = re.search(r"^\s*level:\s*(\d+)\s*$", front, re.M)
             skills.append(dict(name=name, cat=cat, desc=desc, body=body, profile=profile, examples=examples, specialist=name in SPECIALIST,
-                               plain=field("plain") or desc, tryit=field("try")))
+                               plain=field("plain") or desc, tryit=field("try"), level=int(lm.group(1)) if lm else 0))
     return skills
 
 
@@ -210,10 +211,18 @@ def skill_map(skills):
     return out
 
 
+LEVELS = {1: "Marks only", 2: "Answers from your material", 3: "Changes files only with your yes"}
+
+
+def level_badge(s, tag="small"):
+    """A short text label for a skill's strictness level. Text, never colour alone."""
+    return f'<{tag} class=lvl>Level {s["level"]}: {LEVELS[s["level"]]}</{tag}>' if s.get("level") in LEVELS else ""
+
+
 def card(s):
     extra = "<small>Asks a few questions</small>" if s["profile"] else ""
     c = CATCOL.get(s["cat"], "magenta")
-    return f'<a class=card style="--c:var(--{c});--on:var(--on-{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{extra}</a>'
+    return f'<a class=card style="--c:var(--{c});--on:var(--on-{c})" href="/{skill_url(s)}"><b>{title(s)}</b><span>{E_(s["plain"])}</span>{level_badge(s)}{extra}</a>'
 
 
 def groups_html(skills):
@@ -243,7 +252,7 @@ def skills_picker(skills):
     """The website skills list: a starter strip, filter chips, and one group for each folder. Filter chips show one group at a time."""
     cols = {"Always on": "red", "Roles": "blue", "Tasks": "green", "Templates": "yellow", "Notes": "cyan", "Behind the scenes": "purple"}
     by = {s["name"]: s for s in skills}
-    row = lambda s: f'<li><a class=skrow href="/{skill_url(s)}"><span class=sr-t><b>{title(s)}</b><span>{E_(s["plain"])}</span></span><span class=sr-go aria-hidden="true">{icon("arrow_forward")}</span></a></li>'
+    row = lambda s: f'<li><a class=skrow href="/{skill_url(s)}"><span class=sr-t><b>{title(s)}</b><span>{E_(s["plain"])}</span>{level_badge(s)}</span><span class=sr-go aria-hidden="true">{icon("arrow_forward")}</span></a></li>'
     groups = [(l, i, [s for s in skills if t(s) and s["cat"] != "core"]) for l, i, t in GROUPS]
     start = [by[n] for n in STARTER if n in by]
     out = '<div class=skpick>' + chips([(slug(l), l) for l, _, _ in GROUPS], "Show one group")
@@ -341,8 +350,8 @@ def site_href(target):
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
     ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
-    ("How it works", ["principles", "skills", "how-it-learns", "other-tools"]),
-    ("Help and reference", ["faq", "reference", "style"]),
+    ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
+    ("Help and reference", ["faq", "stuck", "reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
@@ -440,11 +449,12 @@ def page(p, body, heads, docs, skills, seq):
 <header class=top><div class=in><button class="iconbtn menubtn" type=button aria-label="Menu" aria-expanded=false>{icon("menu")}</button>
 <a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
 <a class=doclabel href="/docs/"{' aria-current="page"' if cur.startswith("docs/") else ""}>Docs</a>
-<div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
+<a class="btn primary hdr-cta docs-cta" href="/start/">Set me up</a><div class=search><button class="iconbtn searchbtn" type=button aria-label="Search" aria-expanded=false aria-controls=sbox>{icon("search")}</button>
 <div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
-<div class=layout><nav class=side aria-label="Site">{nav_html(docs, skills, cur)}</nav>
+<div class=layout><nav class=side aria-label="Site"><a class="btn primary menu-cta" href="/start/">Set me up</a>{nav_html(docs, skills, cur)}</nav>
 <main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
+{cta_band(p)}
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
 <footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items if t in ("GitHub", "Privacy", "Terms"))}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
@@ -894,6 +904,18 @@ def yard_svg():
             f'<svg class="yard edge" {box} preserveAspectRatio="xMaxYMax slice">{right}</svg><svg class="yard edge" {box} preserveAspectRatio="xMinYMax slice">{left}</svg><div class=plate></div></div>')
 
 
+CTA_LINE = "Set it up for your own work in ten minutes."
+
+
+def cta_band(p):
+    """The closing call to action on every page except the setup page itself and the 404 page: one line and one button."""
+    name = p.get("name", "")
+    if name in ("start", "404"):
+        return ""
+    return (f'<section class=cta-band aria-label="Set it up"><div class=in><p>{CTA_LINE}</p>'
+            '<a class="btn primary" href="/start/">Set me up</a></div></section>')
+
+
 def web_page(p, body, docs, skills):
     css = f'<link rel="stylesheet" href="{BUNDLE["web"]}">'
     cur = p["url"]
@@ -909,9 +931,9 @@ def web_page(p, body, docs, skills):
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>{css}</head>
 <body class=web><a class=skip href="#main">Skip to content</a>
 <header class="top web-top"><div class=in><a class=brand href="/" aria-label="blocks home">{logo_svg()}</a>
-<nav class=webnav id=webnav aria-label="Main">{nav}</nav>
-{theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
-<main id=main>{body}</main>
+<nav class=webnav id=webnav aria-label="Main">{nav}<a class="btn primary menu-cta" href="/start/">Set me up</a></nav>
+<a class="btn primary hdr-cta" href="/start/">Set me up</a>{theme_btn()}<button class="iconbtn navtoggle" type=button aria-label="Open menu" aria-expanded=false aria-controls=webnav><span class=i-o>{icon("menu")}</span><span class=i-c>{icon("close")}</span></button></div></header>
+<main id=main>{body}</main>{cta_band(p)}
 <footer class=webfoot><div class=in><div><b>blocks</b><p>{cfg["tagline"]}</p>{made}</div>
 {"".join(f'<nav class=fc aria-label="{t}"><h2>{t}</h2><div class=fl>{fl(items)}</div></nav>' for t, items in cfg["cols"])}</div>{yard_svg()}</footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
@@ -1041,7 +1063,7 @@ def related_of(s, skills):
 
 
 def build_skill_body(s, heads, skills):
-    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>'
+    b = f'<h1>{title(s)}</h1><p>{E_(s["plain"])}</p>' + (f'<p>{level_badge(s, "span")} <a href="/docs/strictness/">What the levels mean</a></p>' if s.get("level") else "")
     if s["tryit"]:
         b += f'<div class=try><span class=k>Try saying</span><p>“{E_(s["tryit"])}”</p></div>'
     when = re.sub(r"^Use when ", "", s["desc"])
@@ -1225,7 +1247,7 @@ def main():
                     full = os.path.join(base, n)
                     z.writestr(zipfile.ZipInfo(os.path.relpath(full, pack).replace(os.sep, "/"), (1980, 1, 1, 0, 0, 0)), open(full, "rb").read())
         packed = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
-        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
+        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], **({"level": k["level"], "level_label": k["level_label"]} if k.get("level") else {}), url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
     w("_headers", "/changelog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n")
     # Copy the new build over site/ and then remove files that no longer exist. Nothing is deleted first, so a
     # preview server never sees an empty folder. Files whose content is unchanged are left alone (less sync churn),

@@ -8,11 +8,13 @@
 - [Set it up yourself](https://blocks.thedataareclean.com/docs/set-up-yourself.md): Use the skills without the guided setup: copy what you want, fill in a profile, keep your own lessons.
 - [Connect your tools](https://blocks.thedataareclean.com/docs/connect.md): Use blocks from an assistant that reads plugins or connectors, or download the skills as one file.
 - [Principles](https://blocks.thedataareclean.com/docs/principles.md): The rules the toolkit follows, so your work stays yours.
+- [Strictness levels](https://blocks.thedataareclean.com/docs/strictness.md): How much each skill will do for you, in three levels, and what none of them will ever do without your yes.
 - [Examples](https://blocks.thedataareclean.com/docs/examples.md): What using it looks like, with sentences you can copy.
 - [Skills](https://blocks.thedataareclean.com/docs/skills.md): Everything in the toolkit.
 - [How it improves](https://blocks.thedataareclean.com/docs/how-it-learns.md): Say "log that" when something misses, and the setup gets better. How it works, and where it stops.
 - [Using it with other tools](https://blocks.thedataareclean.com/docs/other-tools.md): It runs best in Obsidian, but the same system works in a spreadsheet or any notes app, with some adapting.
 - [Questions](https://blocks.thedataareclean.com/docs/faq.md): Privacy, cost, which app, and what if it goes wrong.
+- [Stuck?](https://blocks.thedataareclean.com/docs/stuck.md): The five most common snags when setting up, and what to do about each.
 - [Future ideas](https://blocks.thedataareclean.com/docs/roadmap.md): Ideas for where blocks could go next. None are promised.
 - [Style](https://blocks.thedataareclean.com/docs/style.md): The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
 - [Reference](https://blocks.thedataareclean.com/docs/reference.md): Every element a page on this site can use, and how to write it.
@@ -40,7 +42,7 @@
 - [feedback](https://blocks.thedataareclean.com/docs/skills/feedback.md): Use when I want a piece of my own work (a proposal, essay, application, plan or draft) reviewed against criteria, with a rating and reason for each and what to change.
 - [plan](https://blocks.thedataareclean.com/docs/skills/plan.md): Use when I have a goal and some notes and want them organised into steps, an order and a timeline I can commit to.
 - [summarise](https://blocks.thedataareclean.com/docs/skills/summarise.md): Use when I want a long text, thread, article or set of notes cut down to what matters, without changing my meaning or adding anything.
-- [improve-skill](https://blocks.thedataareclean.com/docs/skills/improve-skill.md): Use when a skill has three open learnings or hasn't been reviewed in 90 days. Folds the learnings in and records the new version.
+- [improve-skill](https://blocks.thedataareclean.com/docs/skills/improve-skill.md): Use when a skill has three open learnings or hasn't been reviewed in 90 days, or when I say "check in". Folds the learnings in, and lays out what has aged for me to decide.
 - [learn](https://blocks.thedataareclean.com/docs/skills/learn.md): Use at the end of a task when a skill missed, the user corrected the output, or a better approach showed up. Logs the lesson for review.
 - [new-skill](https://blocks.thedataareclean.com/docs/skills/new-skill.md): Use when the same kind of request has come up three times, or an inbox idea is ready, to write it down as a new skill from my own examples.
 - [setup](https://blocks.thedataareclean.com/docs/skills/setup.md): Use when someone is new to these skills, asks to be set up, says "continue setup", or wants to update their profile. Guides them one question at a time, in a chat app or with files.

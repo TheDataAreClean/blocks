@@ -1,7 +1,7 @@
 ---
 title: Questions
 description: Privacy, cost, which app, and what if it goes wrong.
-order: 9
+order: 10
 ---
 # Questions
 
@@ -28,6 +28,14 @@ Say "reset" and it rereads your instructions. In a long chat, start a new one in
 ## Can I ask it to just write it?
 
 No. It marks what to change, asks what's missing and points at the gaps, and you write the text. If you ask it to write, rewrite or summarise your work, it says so in a line and helps you do it yourself. That is the point of *blocks*: the work stays yours. A looser, opt-in mode is on the [future ideas](roadmap.md) list.
+
+## What is a level?
+
+Every skill has one. Level 1 marks only: it points at what to change and you write. Level 2 answers from your material: it can give a finding with sources, and the conclusion stays yours. Level 3 changes files only with your yes. See [strictness levels](strictness.md).
+
+## Will it change my files?
+
+Not without a yes that names the change, such as "yes, rename these four files". "Ok" or silence doesn't count, and nothing is deleted by default.
 
 ## Does it cost anything?
 

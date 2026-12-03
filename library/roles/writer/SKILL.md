@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: roles
   status: active
-  version: 15
-  reviewed: 2026-11-29
+  level: 1
+  version: 16
+  reviewed: 2026-12-02
   plain: "Sort your notes into an outline for a post, and mark edits so it still sounds like you."
   try: "Here are my notes about Sunday mornings. Sort them into an outline and mark the gaps. I'll write the post."
 ---

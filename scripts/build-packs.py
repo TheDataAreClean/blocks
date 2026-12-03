@@ -18,6 +18,9 @@ PRIVATE = {"profile.md", "learnings.md"}     # never packaged
 PLUGIN = os.path.join(ROOT, "plugin", "blocks")
 
 
+LEVELS = {1: "Marks only", 2: "Answers from your material", 3: "Changes files only with your yes"}
+
+
 def version():
     m = re.search(r"^## \[?v?(\d+\.\d+\.\d+)", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read(), re.M)
     return m.group(1) if m else "0.1.0"
@@ -47,7 +50,7 @@ def load():
                     rel = os.path.relpath(os.path.join(root, n), sdir)
                     files[rel] = open(os.path.join(root, n), encoding="utf-8").read()
             skills.append(dict(name=name, category=cat, description=f("description"), plain=f("plain"), tryit=f("try"),
-                               version=int(f("version") or 1), reviewed=f("reviewed"), files=files))
+                               version=int(f("version") or 1), reviewed=f("reviewed"), level=int(f("level") or 0), level_label=LEVELS.get(int(f("level") or 0), ""), files=files))
     return skills
 
 

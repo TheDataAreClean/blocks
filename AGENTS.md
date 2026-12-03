@@ -12,6 +12,7 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 4. Precedence: what the person says now, then the skill, then `working-style`.
 5. If an output misses or the person corrects it, offer to log it with `learn`.
 6. When you load a skill that has three or more `open` learnings, or was `reviewed` over 90 days ago, say so in one line and offer `improve-skill`. Once; don't nag.
+7. If the person's `working-style` profile has a check-in date that has passed, offer the check-in once at the start of a chat (see `improve-skill`). Never mid-task, and never change anything without a yes that names the change.
 
 ## Rules for editing
 0. **Original work:** these skills help with the person's own work. Start from their material, never present invented facts, quotes, sources or memories as real, and leave decisions to them. A skill refines, organises, checks or explains what the person already made. It never writes something from nothing for them. Word skill descriptions and README lines the same way: "turn my notes into", not "write me a".
@@ -33,6 +34,9 @@ If the person is new here, asks to get set up, or has no `profile.md` anywhere, 
 14. **The public changelog (`docs/changelog.md`, the site page and its RSS feed) never lists patch releases** (0.2.1, 0.3.2 and so on). Only minor and major releases appear, and only selected, visitor-facing items from them. Patch detail stays in `CHANGELOG.md`. If a patch has a key change readers should know about, it is folded into the public entry of the next minor or major release, written as a new short line then, never announced under the patch. `scripts/check-docs.py` fails if a patch version shows up in the public changelog.
 
 15. **Every page must fit a phone screen** (375px and 320px wide): no sideways scrolling, nothing running off the right edge. Long words, URLs and inline `code` must wrap (the base styles set `overflow-wrap` on `code`, `li`, `p` and table cells; keep that). Wide content such as code blocks and tables sits in its own scroller. `scripts/check-mobile.js` checks every built page, runs in preflight and CI, and covers new pages automatically. Run `python3 web/build.py` first, since it checks the built `site/`.
+
+16. **Anything a person has to do follows the walkthrough rules** on the Style page (`docs/style.md`, "Walkthroughs"): one step at a time, say where we are, name the exact button, say what they will see and what to do if not, an example with every question, plain words (no YAML, frontmatter, repo, prompt, token, MCP or JSON), show before saving, confirm the end, recap, and an easy exit. A file changes only after a yes that names the change; "ok" is not a yes. The plain-words rule is tested in `scripts/test-repo.py`.
+17. **Follow `web/presentation.md` when you change what shows on the Home, How to start, Principles, Skills or Examples pages**, and review those pages against it before every release. Reorganise what is there; do not redesign it.
 
 ## Frontmatter
 ```yaml

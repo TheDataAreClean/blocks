@@ -5,8 +5,9 @@ license: CC-BY-4.0
 metadata:
   category: notes
   status: active
-  version: 8
-  reviewed: 2026-11-29
+  level: 3
+  version: 9
+  reviewed: 2026-12-02
   plain: "Keep your records as notes or rows, with tables and dashboards. Obsidian, or adapt it to a sheet."
   try: "Here are my expenses. Propose the fields and a monthly view, and ask before creating anything."
 ---
@@ -18,7 +19,7 @@ Builds on `working-style` and `notes-practice`. Model what my records already ar
 ## In short
 - One note or row per record, one folder or tab per record type, and the fields are the data.
 - Keep raw values and work out totals by formula, never by hand.
-- Propose the fields and views and ask before creating or changing them. I decide what to track.
+- Propose the fields and views, and create or change nothing without a yes that names the change. I decide what to track.
 - Use Bases tables first, dashboards only when tables aren't enough. In a spreadsheet, use tabs, lookups, filter views and charts instead.
 - Done when every column has a display name, numbers match a hand check, and each view answers one question.
 
@@ -52,6 +53,9 @@ The model carries over as it is; only the names change.
 - Bases views become filter views or pivot tables, one per question. Dashboards become charts on a summary tab with a period picker, a few totals, one trend and one breakdown.
 - Keep a `fields` tab (column, type, allowed values) and turn the lists into drop-downs.
 - Say what is harder here (live links between records, per-record notes) so I can decide whether it is worth it.
+
+## Example
+My expenses. Proposed: one note per expense with `date`, `amount`, `category` and `account`, and a table grouped by month with a total by formula. Nothing is created until I say yes to those fields and that view.
 
 ## Done when
 Every column has a display name, numbers match a hand check on a few records, and each view answers one question.

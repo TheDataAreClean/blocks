@@ -1,7 +1,7 @@
 ---
 title: Reference
 description: Every element a page on this site can use, and how to write it.
-order: 12
+order: 14
 ---
 # Reference
 
@@ -11,7 +11,7 @@ This format is small on purpose. If something isn't here, it isn't supported, an
 
 ## Frontmatter
 
-Every page starts with three fields between `---` lines. `order` sets its place in the sidebar.
+Every page starts with three fields between `---` lines. `order` sets its place in the sidebar. Every page except How to start and the 404 page ends with the same pink bar: one line, "Set it up for your own work in ten minutes.", and a "Set me up" button.
 
 ```
 ---
