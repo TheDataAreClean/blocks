@@ -13,12 +13,6 @@ Things that might come next, grouped by the version they could land in. These ar
 - **Shorter skills.** The longest skills and the setup are being cut toward a page each.
 - **A "copy as plain text" button** on every page. The plain-text pages stay available everywhere.
 
-## 0.4.0: your rules and your role
-
-- **Workspace rules.** Sensible defaults for file names, field names and folder structure, written as plain rules you can read and change. Setup asks a few questions and adapts them to your answers. Nothing is renamed or moved without a yes that names the change.
-- **More role skills** for students, designers and managers, built the way the writer and researcher skills are: they mark, ask and point, and you do the work.
-- **Role bundles.** Choosing a role in setup picks its skills, and the profile questions fit the role.
-
 ## 0.5.0: stay current
 
 - **Update notices.** Your assistant tells you, once, when a skill you use has a new version.

@@ -6,7 +6,7 @@ Rules:
 - One idea per bullet. Start with a verb. Add a short reason after a dash if it isn't obvious.
 - Version numbers: a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until the first full release, 1.0.0.
 
-**Next (0.3.x)**
+**Next (0.4.x)**
 - Test the plugin in Claude Code and the connector in Claude and ChatGPT
 - List the plugin in the Claude plugin directory, once tested (steps in `mcp/LISTING.md`)
 - List the connector in the ChatGPT directory: needs identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (steps in `mcp/LISTING.md`)
@@ -14,12 +14,6 @@ Rules:
 - Review the skills over 700 words (`writer`, `notes-practice`, `notes-maintenance`, `vault-setup`) for reference material that belongs in `templates/`; no skill is over the 900-word cap, and the cap is checked
 - Per-page "copy as plain text" button
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
-
-**0.4.0: your rules and your role**
-- Workspace rules: sensible defaults for file names, field names and folder structure, written as plain rules the person can read and change. `setup` asks a few questions and adapts the defaults to their answers, and the rules can be exported for use in other tools. Never renames or moves anything without a yes that names the change
-- More role skills: student, designer and manager, built the way `writer` and `researcher` are (marks, asks and points; the person does the work)
-- Role bundles: choosing a role in `setup` pre-selects its skills, and the profile questions fit the role
-- Not in scope: a per-skill strictness setting. The levels stay fixed as shipped in 0.3.0, and nothing in a profile can loosen them. Decided by the owner on 2026-12-03; do not add one in near versions
 
 **0.5.0: stay current**
 - Update notice, once, when a skill in use has a new version (builds on `skills.json`)
@@ -56,3 +50,6 @@ Rules:
 - Community skills, kept clearly apart from the core set, with a check that a draft follows the rules
 - Opt-in anonymous lessons, with no personal details
 - Translated pages and skills, keeping plain words plain
+
+**Decided against**
+- A per-skill strictness setting, or any profile setting that loosens a level. The levels stay fixed as shipped in 0.3.0. Decided by the owner on 2026-12-03; do not add one in near versions
