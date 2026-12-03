@@ -47,6 +47,9 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 | [researcher](library/roles/researcher/SKILL.md) | Look into something properly, with sources, and say how sure it is. |
 | [writer](library/roles/writer/SKILL.md) ✎ | Sort your notes into an outline for a post, and mark edits so it still sounds like you. |
 | [teacher](library/roles/teacher/SKILL.md) | Check your lesson or explanation from the learner's side. |
+| [student](library/roles/student/SKILL.md) | Turn your study notes into questions and a revision plan, and get quizzed. You write the answers. |
+| [designer](library/roles/designer/SKILL.md) | Check your design against your brief and audience, and mark gaps. You make the design. |
+| [manager](library/roles/manager/SKILL.md) | Prepare a 1:1, decision or update from your notes, and list open loops. You write the message. |
 | [analyst](library/roles/analyst/SKILL.md) | Read your data honestly: what it shows, what it doesn't, and what to check. |
 
 **Tasks.** Jobs on your own text and thinking.

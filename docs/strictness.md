@@ -30,7 +30,7 @@ For skills that work on your notes, your tools or on blocks itself. It checks, p
 
 | Level | Skills |
 |---|---|
-| 1. Marks only | `writer`, `artist`, `teacher`, `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `adapt`, `edit-text`, `feedback`, `plan`, `summarise` |
+| 1. Marks only | `writer`, `artist`, `teacher`, `student`, `designer`, `manager`, `agenda`, `document-formats`, `meeting-notes`, `reading-notes`, `status-update`, `adapt`, `edit-text`, `feedback`, `plan`, `summarise` |
 | 2. Answers from your material | `analyst`, `researcher`, `decide`, `explain` |
 | 3. Changes files only with your yes | `learn`, `improve-skill`, `new-skill`, `setup`, `tidy-docs`, and the notes skills |
 

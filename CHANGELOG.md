@@ -13,6 +13,7 @@ What changed in the skills and the site, newest first.
 
 ## Unreleased
 
+- Added three role skills at level 1, each version 1, status draft until used: `student` (questions, quizzes, gaps and a revision plan from my notes; never writes my answers), `designer` (checks my work against my brief and audience; never makes the design) and `manager` (prepares a 1:1, decision or update and lists open loops; never writes the message). Each has `examples.md` and `profile.example.md`, a catalogue line in `README.md` and a share image; `docs/strictness.md` lists them. First part of 0.4.0.
 - Changed the roadmap: 0.4.0 and 0.5.0 are merged into 0.4.0 "your rules and your role" (workspace rules, role skills, role bundles); the later versions move down one (0.5.0 stay current to 0.8.0 new skills and a tighter loop). Removed the per-skill strictness setting from the plan: levels stay fixed, and `FUTURE.md` says not to add one in near versions.
 
 ## v0.3.0 (2026-12-03)
