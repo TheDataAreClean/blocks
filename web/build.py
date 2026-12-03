@@ -453,7 +453,8 @@ def page(p, body, heads, docs, skills, seq):
 <div class=sbox id=sbox role=search hidden><input type=search placeholder="Search the docs" aria-label="Search the site" autocomplete=off><div class=results></div></div></div>
 {theme_btn()}</div></header>
 <div class=layout><nav class=side aria-label="Site"><a class="btn primary menu-cta" href="/start/">Set me up</a>{nav_html(docs, skills, cur)}</nav>
-<main class=article id=main>{crumbs(p, skills)}{body}{pager}{cta_band(p)}</main>{toc}</div>
+<main class=article id=main>{crumbs(p, skills)}{body}{pager}</main>{toc}</div>
+{cta_band(p)}
 <button class="iconbtn totop" type=button aria-label="Back to top" hidden>{icon("arrow_downward")}</button>
 <footer><div class=in>{cfg["tagline"]} {" · ".join(f'<a href="{site_href(h)}">{t}</a>' for _, items in cfg["cols"][1:] for t, h in items if t in ("GitHub", "Privacy", "Terms"))}{docs_made}</div></footer>
 <script src="{BUNDLE["js"]}" defer></script></body></html>
