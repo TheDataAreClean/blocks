@@ -15,9 +15,9 @@ These are small skills that keep it in a supporting role. It organises, checks a
 
 ## What it's for
 
-- **Good for.** Writing, research and other work you want to do yourself, with help on the structure around it.
-- **Not for.** Having the work done for you. It won't write your posts or decide for you.
-- **Your files.** It never changes a file or note without a yes that names the change. "Ok" isn't enough.
+- **Good for.** Work you want to do yourself, with help on the structure around it.
+- **Not for.** Having the work done for you. It won't write, create or decide for you.
+- **Your files.** It never changes a file or note without an explicit request.
 
 ## Four parts
 
@@ -25,15 +25,15 @@ Think of it as building a small house. Each part sits on the one below. Take wha
 
 {{wall}}
 
-- **Working style.** Always on. It leads with the answer, uses plain words, and asks before changing anything.
-- **Skills.** Short instructions for jobs like tidying notes, checking sources or editing a draft.
-- **Your profile.** A few answers about what you do and who you write for. It stays in your own app.
-- **Lessons.** Say "log that" when something is off, and it remembers for next time. Now and then it offers a short check-in, so your setup keeps up with you.
+- **Style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
+- **Skills.** Short instructions for jobs like tidying notes, checking sources or providing edits.
+- **Profile.** A few answers about what you do, what you are working on. Always stays in your own app.
+- **Lessons.** Say "log that" when something is wrong, and it remembers. Also offers a short check-ins, so your setup keeps up with you.
 
 ## Where to go
 
-- [How to start](start.md): ten minutes, in any chat app. A phone is fine.
+- [How to start](start.md): ten minutes, in any chat app. Desktop or mobile.
 - [Set it up yourself](set-up-yourself.md): the same setup, without the guided chat.
 - [Principles](principles.md): what it will do for you, and what it won't.
-- [Examples](examples.md): what using it looks like, with sentences to copy.
-- [Skills](skills.md): every skill in the toolkit, and what each is for.
+- [Examples](examples.md): what using it looks like, with prompts to try out.
+- [Skills](skills.md): every skill in the toolkit, and what each one is for.
