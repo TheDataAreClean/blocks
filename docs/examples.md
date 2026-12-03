@@ -11,91 +11,91 @@ You bring the work. These sentences keep it that way: your assistant sorts, mark
 
 ### Sort my meeting notes
 
-- **You say:** "Here are my notes from today's call. Sort them into decisions, next steps and owners. Don't add anything I didn't write."
-- **It does:** sorts what you wrote into groups, using your words, and flags what's missing.
-- **It won't:** add decisions, owners or next steps you didn't write.
+- **You say:** "Sort my notes from today's call."
+- **It does:** groups what you wrote into decisions, next steps and owners, in your words. It flags what's unclear or missing.
+- **It won't:** fill the gaps with decisions or owners you didn't write.
 - **Skill:** meeting-notes
 
 ### Find the weak spots in my draft
 
-- **You say:** "Here's my draft post about Hampi. Where is it weakest? Ask me questions before you change anything."
-- **It does:** asks what's unclear. You do the rewriting.
-- **It won't:** rewrite your draft for you.
+- **You say:** "Where is my draft weakest?"
+- **It does:** asks questions about what's unclear or thin. You decide what to change.
+- **It won't:** rewrite it for you.
 - **Skill:** writer
 
 ### Check my wording
 
-- **You say:** "Mark the typos and punctuation in this message. Don't change my wording."
-- **It does:** marks each fix, with where and why. You make the ones you want.
-- **It won't:** change your text for you, even if you ask. You make the fixes.
+- **You say:** "Check this message for typos."
+- **It does:** marks each typo and punctuation fix, with where and why. You make the ones you want.
+- **It won't:** change your sentences or style.
 - **Skill:** edit-text
 
 ### Test my understanding
 
-- **You say:** "I think APR is the yearly cost of borrowing. Am I right? Use a worked number."
-- **It does:** tells you what you got right, and what you didn't.
-- **It won't:** ignore your attempt and lecture instead.
+- **You say:** "I think APR is the yearly cost of borrowing. Am I right?"
+- **It does:** tells you what you got right and what you missed, then gives a quick example.
+- **It won't:** skip your answer and lecture on the topic.
 - **Skill:** explain
 
 ### Check a claim
 
-- **You say:** "I read that reheated rice is unsafe. What do the sources say, and how sure are you?"
-- **It does:** gives its sources and says how sure it is. You check the ones that matter.
-- **It won't:** present a claim as settled when the sources disagree.
+- **You say:** "Is it true that reheated rice is unsafe?"
+- **It does:** shows what its sources say and how sure it is. You check the ones that matter.
+- **It won't:** call something settled when the sources disagree.
 - **Skill:** researcher
 
 ### Think an idea through
 
-- **You say:** "I want to make a small birthday zine for a friend who loves maps. Ask me questions until it's clear, then give me three directions."
-- **It does:** asks first, then offers three one-line directions, from safe to strange. You choose and make it.
-- **It won't:** pick a direction for you or make the thing itself.
+- **You say:** "I want to make a birthday zine for a friend who loves maps."
+- **It does:** asks a few questions first, then offers three short directions, from safe to strange.
+- **It won't:** pick one for you or make the zine.
 - **Skill:** artist
 
 ### Cut a long thread down
 
-- **You say:** "Find the main point, the decision and the open question in this email thread. Quote where each is."
-- **It does:** points to each one in the thread, so you can write the summary yourself.
-- **It won't:** write the summary for you, even if you ask.
+- **You say:** "What are the main points of this email thread?"
+- **It does:** points to the main point, the decision and the open question, and quotes where each is. You write the summary.
+- **It won't:** write the summary for you.
 - **Skill:** summarise
 
 ### Order my plan
 
-- **You say:** "Here's my goal and my notes. Help me put them in order. Mark anything you're assuming, and don't add tasks I didn't mention."
-- **It does:** sorts what you gave it, shows the trade-offs and the first step. You choose.
+- **You say:** "Help me put my plan in order."
+- **It does:** sorts your goal and notes, shows the trade-offs and suggests a first step. You choose.
 - **It won't:** add tasks you didn't mention.
 - **Skill:** plan
 
 ### Lay out a choice
 
-- **You say:** "I'm choosing between two job offers. Ask what matters to me, then lay out the trade-offs. Don't pick for me."
-- **It does:** asks first, then compares on your criteria and says what would change the answer.
-- **It won't:** choose for you.
+- **You say:** "I'm choosing between two job offers."
+- **It does:** asks what matters to you, then compares the offers on that and says what would change the answer.
+- **It won't:** tell you which one to take.
 - **Skill:** decide
 
 ### Review my work against criteria
 
-- **You say:** "Review this grant proposal against clear aims, realistic budget and fit with the funder. Give a rating and a reason for each."
+- **You say:** "Review my grant proposal against the funder's criteria."
 - **It does:** rates each criterion with a reason that points at your text, and lists the changes that matter most. You make them.
-- **It won't:** rewrite your proposal for you.
+- **It won't:** rewrite your proposal.
 - **Skill:** feedback
 
 ### Fit it to another reader
 
-- **You say:** "Show me what to change in this update for a non-technical manager. Keep my meaning."
+- **You say:** "This update is for a non-technical manager. What should I change?"
 - **It does:** points to the jargon and the order that would lose them, with a short fix for each. You rewrite.
-- **It won't:** rewrite it for you, even if you ask.
+- **It won't:** rewrite it for you.
 - **Skill:** adapt
 
 ### Check my lesson from the learner's side
 
-- **You say:** "Here's my lesson plan. Where might a ten-year-old get lost? Ask me before suggesting fixes."
+- **You say:** "Where might a ten-year-old get lost in my lesson plan?"
 - **It does:** marks the confusing parts and the questions a learner would ask. You rewrite.
 - **It won't:** write your lesson for you.
 - **Skill:** teacher
 
 ### Read my data honestly
 
-- **You say:** "Here are my survey results. What do they show, and what should I be careful about?"
+- **You say:** "What do my survey results show?"
 - **It does:** describes the numbers, names the caveats and says what the data can't show.
 - **It won't:** claim the data shows more than it does.
 - **Skill:** analyst

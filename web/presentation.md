@@ -15,6 +15,10 @@ How the main pages look and read, so a new person understands each box at a glan
 7. **Order is reading order.** Number a list only when there is a real sequence.
 8. **Each page answers first.** What it is and what to do next are in the first screen, and the pink bar closes the page.
 
+## Examples
+
+Each example has three lines. **You say:** one short sentence a person would really type, under about 12 words, with no rules inside it (the skill supplies them). **It does:** one or two short sentences about what happens to their material. **It won't:** the one thing the request tempts someone to expect, so it answers the "You say" line directly instead of repeating a rule.
+
 ## Review for every release and every new feature
 
 Take screenshots of Home, How to start, Principles, Skills and Examples at 1200 and 375 px, then answer for each section: what is this box for, does it follow rules 1 to 8, does a person who has never seen *blocks* understand it? Record the answers in the pull request.
@@ -27,4 +31,4 @@ Take screenshots of Home, How to start, Principles, Skills and Examples at 1200 
 | Principles | 0.3.0 | Does and won't five each. How it's built is a 2 + 3 pyramid. Falls short is two wide, then three. |
 | How to start | | To review |
 | Skills | | To review |
-| Examples | | To review |
+| Examples | 0.3.0 | All 16 examples rebalanced to the three-line rule above. |
