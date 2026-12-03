@@ -17,7 +17,7 @@ These are small skills that keep it in a supporting role. It organises, checks a
 
 - **Good for.** Work you want to do yourself, with help on the structure around it.
 - **Not for.** Having the work done for you. It won't write, create or decide for you.
-- **Your files.** It never changes a file or note without an explicit request.
+- **Your files.** It never changes a file or note without a yes that names the change. "Ok" isn't enough.
 
 ## Four parts
 
@@ -28,7 +28,7 @@ Think of it as building a small house. Each part sits on the one below. Take wha
 - **Style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
 - **Skills.** Short instructions for jobs like tidying notes, checking sources or providing edits.
 - **Profile.** A few answers about what you do, what you are working on. Always stays in your own app.
-- **Lessons.** Say "log that" when something is wrong, and it remembers. Also offers a short check-ins, so your setup keeps up with you.
+- **Lessons.** Say "log that" when something is wrong, and it remembers. Also offers a short check-in now and then, so your setup keeps up with you.
 
 ## Where to go
 

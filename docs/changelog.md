@@ -7,6 +7,20 @@ order: 15
 
 What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
+## 0.3.0 · 2026-12-03
+
+*blocks* now says how strict each skill is, checks in on your setup, and is easier to start.
+
+### Added
+
+- **Levels.** Every skill says whether it only marks, answers from your material, or changes files with your yes, with a page that explains each level.
+- **A promise on changes.** Nothing in your files or notes changes without a yes that names the change. "Ok" is not a yes.
+- **A check-in.** Now and then your assistant offers a short look at your lessons and skills, and changes nothing without your yes.
+- **A clearer setup.** One question at a time, a note on what you will see after each step, and an explanation of "log that".
+- **A Stuck? page** for the five common snags.
+- **A "Set me up" button** in the header and above the footer of every page.
+- **Clearer pages.** Home, Principles and Examples are reorganised so each box has one job, and the examples are shorter.
+
 ## 0.2.0 · 2026-11-29
 
 *blocks* now keeps the work strictly yours, and installs where you already work.
