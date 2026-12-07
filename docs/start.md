@@ -9,12 +9,12 @@ Give your assistant a short set of instructions once, and it works your way in e
 
 ## Three simple steps
 
-1. **Send this message in a new chat.** Open your AI chat app and start a project if it has them. You should see a short welcome and a first question.
+1. **Start a new chat and send this message.** Any AI chat app works. If yours has projects, make one first. You should see a short welcome and a first question.
 
 {{prompt}}
 
-2. **Answer its questions, one at a time.** Say "skip" to pass on any. You should see "Step 3 of 6" and so on, and near the end a choice of how often you want a check-in.
-3. **Paste the block it gives you** into your project's instructions, then start a new chat there and try one small real task. You should see your block in the instructions box, with last lines about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it.
+2. **Answer a few questions, one at a time.** Say "skip" to pass on any. You should see "Step 3 of 6" and so on, and near the end you pick how often you want a check-in.
+3. **Paste the block of instructions it gives you** into your project's instructions, then try one small real task in a new chat there. You should see your block in the box, ending with lines about "log that" and "check in". If those lines are missing, the box cut it off: tell your assistant and it will shorten it.
 
 If something looks different, or you are stuck, see [Stuck?](stuck.md).
 
