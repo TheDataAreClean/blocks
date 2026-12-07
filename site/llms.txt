@@ -21,6 +21,7 @@
 - [Changelog](https://blocks.thedataareclean.com/docs/changelog.md): What changed in each version of blocks.
 - [Privacy](https://blocks.thedataareclean.com/docs/privacy.md): What blocks collects, which is nothing, and what stays on your own device.
 - [Terms](https://blocks.thedataareclean.com/docs/terms.md): The plain terms for using blocks: free to copy and change, with credit, and no warranty.
+- [Skill health](https://blocks.thedataareclean.com/docs/skill-health.md): Every skill's version, level, status and review date in one table, so you can see what is current.
 
 ## Skills
 
