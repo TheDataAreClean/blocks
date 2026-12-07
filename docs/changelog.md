@@ -15,6 +15,7 @@ What is new in each version of *blocks*, newest first. This page lists features 
 
 - **Update notices.** Once per chat, your assistant tells you in one line if a skill you use has a newer version, and you can ask it to update your instructions.
 - **Skill health.** A page that lists every skill's level, version, status and last review date, so you can see how current each one is.
+- **Three simple steps to start.** How to start is now three steps, each saying what you should see, with the extra detail in Stuck?.
 
 ## 0.4.0 · 2026-12-03
 
