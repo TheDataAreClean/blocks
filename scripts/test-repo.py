@@ -319,7 +319,7 @@ class Repo(unittest.TestCase):
         steps = t.split("## Steps", 1)[1].split("\n## ", 1)[0]
         steps = re.sub(r"\{\{.*?\}\}", "", steps)
         numbered = re.split(r"(?m)^\d+\. \*\*", steps)[1:]
-        self.assertGreaterEqual(len(numbered), 4)
+        self.assertGreaterEqual(len(numbered), 3)
         for st in numbered:
             self.assertIn("You should", st.split("\n\n")[0], "every step on the start page says what you should see: " + st[:40])
         banned = re.compile(r"\b(yaml|frontmatter|repo|repos|prompt|token|tokens|mcp|json)\b", re.I)
