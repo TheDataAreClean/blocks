@@ -151,8 +151,8 @@ class Site(unittest.TestCase):
         run("web/build.py")
         page = read(SITE, "docs", "principles", "index.html")
         pager = re.search(r"<div class=pager>(.*?)</div>", page, re.S).group(1)
-        self.assertIn("Examples", pager.split("Next")[0])
-        self.assertIn("Strictness levels", pager.split("Next")[1])
+        self.assertIn("Connect your tools", pager.split("Next")[0])
+        self.assertIn("Examples", pager.split("Next")[1])
 
     def test_back_to_top_is_on_docs_pages_only(self):
         run("web/build.py")

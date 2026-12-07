@@ -352,9 +352,9 @@ def site_href(target):
 
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
-    ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
-    ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
-    ("Help", ["faq", "stuck", "skill-health"]),
+    ("Start", ["index", "start", "set-up-yourself", "connect"]),
+    ("How it works", ["principles", "examples", "skills", "skill-health", "strictness", "how-it-learns", "other-tools"]),
+    ("Help", ["faq", "stuck"]),
     ("For contributors", ["reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
