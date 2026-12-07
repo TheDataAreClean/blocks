@@ -1230,7 +1230,7 @@ def main():
             pre, widget = examples_widget(h, WEB_EXAMPLES)
             more = (f'<p class=exmore><a class="go go-docs" href="/docs/examples.html"><span class=go-n>Docs</span><b>More examples</b>'
                     f'<span class=go-d>All {len(re.findall("<h3 id=", hd))} examples, with the skill behind each one.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a></p>')
-            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}{more}</div></section>'
+            body = bands(pre + "<div id=exwidget></div>", p["name"]).replace("<div id=exwidget></div>", widget + more, 1)  # the list sits under its heading, in one band
         else:
             body = None
         w(p["durl"], page(dp, hd, heads, docs, skills, seq))

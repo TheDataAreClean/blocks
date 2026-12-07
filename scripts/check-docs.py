@@ -200,6 +200,17 @@ for p in pages:
     if p not in ("index", "skills") and f"{p}.md" not in nav:
         bad("docs/", f"page `{p}` is not linked from the overview, the header or the footer")
 
+# retired names: a renamed page, part or group must not survive in the words (scripts/retired-names.txt)
+retired = [tuple(x.strip() for x in l.split("|", 1)) for l in read("scripts/retired-names.txt").splitlines() if l.strip() and not l.startswith("#") and "|" in l]
+scan = glob.glob("docs/*.md") + glob.glob("library/**/*.md", recursive=True) + glob.glob("web/*.md") + ["README.md", "AGENTS.md", "CONTRIBUTING.md", "DESIGN.md"]
+for f in sorted(scan):
+    if f in ("docs/changelog.md",):
+        continue
+    txt = read(f)
+    for old, new in retired:
+        if old in txt:
+            bad(f, f"still says \"{old}\"; now say {new} (scripts/retired-names.txt)")
+
 # share images: one per docs page and active skill, none left over
 og = {os.path.basename(f)[:-4] for f in glob.glob("web/assets/og/*.png")}
 need = set(pages) | {f"skill-{n}" for n in active_names}

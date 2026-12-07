@@ -31,4 +31,4 @@ Run `node scripts/screenshots.js` (it builds the site, saves the ten screenshots
 | Principles | 0.5.0 | Does and won't five each; The rule is three bricks; How it's built is a 2 + 3 pyramid. No change needed. |
 | How to start | 0.5.0 | Three steps, each with what you should see; step 1 is now a brick like the others. The install bricks had trailing commas in their titles (fixed). Fine at 1200 and 375px. Watch step 3 in tester sessions. |
 | Skills | 0.5.0 | Role table above the list; fine at 1200 and 375px. |
-| Examples | 0.5.0 | 16 examples on the three-line rule. Note: a blank white strip sits under the "Try these" heading before the first example at 1200px; decide whether to close it. |
+| Examples | 0.5.0 | 16 examples on the three-line rule. The blank strip under "Try these" was closed: the list now shares the heading's band. |
