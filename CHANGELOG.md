@@ -14,6 +14,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.5.0 (2026-12-07)
 
+- Added a share-image freshness check: `web/og/manifest.json` records what each image was drawn from, `node web/og/render.js --check` fails when a title, description or the template changed since (no browser needed; runs in CI), and `--stale` redraws only those. `preflight.sh` now redraws stale images automatically. Redrew `start`, `stuck` and `style` (new description, new description, new title "Design system"). Renamed the Style page to Design system in `AGENTS.md`, `CONTRIBUTING.md`, `web/README.md` and `web/presentation.md`.
 - Reworded the three How to start steps to be clearer: step 1 says to start a new chat and that any app works, step 2 says "a few questions, one at a time", step 3 says what the pasted block ends with and what to do if it is cut off. Same content and checks.
 - Changed the heading of the How to start steps from "Steps" to "Three simple steps" (and the test that reads it).
 - Fixed the website How to start page: step 1 showed a plain "1." because the message box splits the list and a one-item numbered list was not turned into a brick. A numbered list of bold-led items now becomes bricks even with one item (`web/build.py`).

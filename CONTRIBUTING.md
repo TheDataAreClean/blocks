@@ -25,7 +25,7 @@ Rules for skills (original work only, no app or model names, one named recommend
 
 ## Changing a page or the look
 
-Page words are in `docs/`. Colours, type and spacing are tokens in `web/assets/tokens.css`. How to write each part is on the Reference page, and what each looks like is on the Style page. The full guide is `web/README.md`.
+Page words are in `docs/`. Colours, type and spacing are tokens in `web/assets/tokens.css`. How to write each part is on the Reference page, and what each looks like is on the Design system page. The full guide is `web/README.md`.
 
 ## Pages must fit a phone
 

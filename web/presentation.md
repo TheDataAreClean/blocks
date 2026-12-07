@@ -2,7 +2,7 @@
 
 How the main pages look and read, so a new person understands each box at a glance. Read this before changing the words, order or layout of the Home, How to start, Principles, Skills and Examples pages. Review those pages against it whenever a feature adds to them, and before every release.
 
-**Reorganise, don't redesign.** The look is decided: the brick cards, the house of four parts, the numbered "Where to go" cards, the tick and cross lists, the pink bar. Fix a page by changing what goes in the pattern, how many items it holds, or their order. Do not invent a new style. A new pattern needs an entry on the Style page first.
+**Reorganise, don't redesign.** The look is decided: the brick cards, the house of four parts, the numbered "Where to go" cards, the tick and cross lists, the pink bar. Fix a page by changing what goes in the pattern, how many items it holds, or their order. Do not invent a new style. A new pattern needs an entry on the Design system page first.
 
 ## The rules
 

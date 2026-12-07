@@ -9,6 +9,7 @@ step() {
   if "$@"; then echo "ok: $name"; else echo "FAILED: $name"; fail=1; fi
 }
 step "packs: rebuild plugin and server data from library/" python3 scripts/build-packs.py
+if command -v node >/dev/null 2>&1; then step "share images: redraw any whose title or text changed" node web/og/render.js --stale; else echo "skipped: node is not installed (CI checks the share images)"; fi
 step "site: build (links, contrast)" python3 web/build.py
 step "private words and app names" sh scripts/check.sh
 step "docs agree (counts, versions, URLs, roadmap, order, share images)" python3 scripts/check-docs.py
