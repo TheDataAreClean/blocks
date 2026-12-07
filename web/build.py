@@ -646,7 +646,7 @@ def ds_blocks():
 
 
 def ds_go():
-    items = [("How to start", "About ten minutes, on a phone is fine."), ("Principles", "How it works, and what it will and won't do."), ("Examples", "Real prompts, with what comes back.")]
+    items = [("How to start", "Three simple steps, about ten minutes. A phone is fine."), ("Principles", "How it works, and what it will and won't do."), ("Examples", "Real prompts, with what comes back.")]
     return '<div class=go-grid>' + "".join(
         f'<a class="go{" go-main" if k == 0 else ""}" href="#go"><span class=go-n>{k + 1:02d}</span><b>{t}</b><span class=go-d>{d}</span><i aria-hidden="true">{icon("arrow_forward")}</i></a>' for k, (t, d) in enumerate(items)) + "</div>"
 

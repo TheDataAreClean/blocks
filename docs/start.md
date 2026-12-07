@@ -1,11 +1,11 @@
 ---
 title: How to start
-description: Set up in about ten minutes, in any AI chat app.
+description: Set up in three simple steps, about ten minutes, in any AI chat app.
 order: 1
 ---
 # How to start
 
-Give your assistant a short set of instructions once, and it works your way in every chat. About ten minutes, in any AI chat app. A phone is fine. Nothing to install or sign up for.
+Give your assistant a short set of instructions once, and it works your way in every chat. Three simple steps, about ten minutes, in any AI chat app. A phone is fine. Nothing to install or sign up for.
 
 ## Steps
 

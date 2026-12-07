@@ -4,7 +4,7 @@ Plain-text instructions that make an AI assistant organise, check and tidy your 
 
 ## Start here
 
-- [How to start](start.md): guided setup in any chat app, about ten minutes.
+- [How to start](start.md): three simple steps in any chat app, about ten minutes.
 - [Set it up yourself](set-up-yourself.md): the same setup without the guided chat.
 - [Examples](examples.md): what using it looks like, with sentences to copy.
 
