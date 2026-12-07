@@ -5,7 +5,7 @@ order: 15
 ---
 # Changelog
 
-What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
+What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. Each entry is written when a version is released, from the changes worth telling. You can follow along with the [feed](/changelog/rss.xml).
 
 ## 0.5.0 · 2026-12-07
 

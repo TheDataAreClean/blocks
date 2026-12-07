@@ -26,8 +26,8 @@ If it can't open the link, copy the short setup text and send that instead. It c
 
 The steps above need nothing installed. If your assistant can add a plugin or a connector, you can have the skills available that way instead, and still say "set me up" to build your profile.
 
-- **A plugin,** for an assistant that reads the open Agent Skills format.
-- **A connector,** for a chat app that supports them. No sign-in.
+- **A plugin.** For an assistant that reads the open Agent Skills format.
+- **A connector.** For a chat app that supports them. No sign-in.
 - **A download.** [`blocks-skills.zip`](/blocks-skills.zip) holds every skill in one file.
 
 The commands and the connector address, and what each one can and can't see, are on [Connect your tools](connect.md).

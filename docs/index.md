@@ -25,7 +25,7 @@ Think of it as building a small house. Each part sits on the one below. Take wha
 
 {{wall}}
 
-- **Style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
+- **Working style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
 - **Skills.** Short instructions for jobs like tidying notes, checking sources or providing edits.
 - **Profile.** A few answers about what you do, what you are working on. Always stays in your own app.
 - **Lessons.** Say "log that" when something is wrong, and it remembers. Also offers a short check-in now and then, so your setup keeps up with you.
