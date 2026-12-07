@@ -1,0 +1,6 @@
+# Names and phrases that were renamed or dropped. check-docs.py fails when one appears in the docs, skills or project notes
+# (CHANGELOG.md and FUTURE.md keep history and are skipped). One per line: old phrase | what to say now.
+# When you rename a page, a part or a group, add the old name here so no stale mention survives.
+Style page | Design system page
+[Style](style.md) | [Design system](style.md)
+Help and reference | Help (the sidebar group), or For contributors

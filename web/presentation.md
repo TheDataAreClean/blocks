@@ -2,7 +2,7 @@
 
 How the main pages look and read, so a new person understands each box at a glance. Read this before changing the words, order or layout of the Home, How to start, Principles, Skills and Examples pages. Review those pages against it whenever a feature adds to them, and before every release.
 
-**Reorganise, don't redesign.** The look is decided: the brick cards, the house of four parts, the numbered "Where to go" cards, the tick and cross lists, the pink bar. Fix a page by changing what goes in the pattern, how many items it holds, or their order. Do not invent a new style. A new pattern needs an entry on the Style page first.
+**Reorganise, don't redesign.** The look is decided: the brick cards, the house of four parts, the numbered "Where to go" cards, the tick and cross lists, the pink bar. Fix a page by changing what goes in the pattern, how many items it holds, or their order. Do not invent a new style. A new pattern needs an entry on the Design system page first.
 
 ## The rules
 
@@ -21,14 +21,14 @@ Each example has three lines. **You say:** one short sentence a person would rea
 
 ## Review for every release and every new feature
 
-Take screenshots of Home, How to start, Principles, Skills and Examples at 1200 and 375 px, then answer for each section: what is this box for, does it follow rules 1 to 8, does a person who has never seen *blocks* understand it? Record the answers in the pull request.
+Run `node scripts/screenshots.js` (it builds the site, saves the ten screenshots to `/tmp/blocks-review` and prints the countable rules: group sizes, balanced pairs, the closing bar). Look at the images, then answer for each section: what is this box for, does it follow rules 1 to 8, does a person who has never seen *blocks* understand it? Record the answers in the pull request.
 
 ## Main pages, last reviewed
 
 | Page | Reviewed | Notes |
 |---|---|---|
-| Home | 0.3.0 | What it's for cut to three bricks. Roof text no longer clipped. |
-| Principles | 0.3.0 | Does and won't five each. How it's built is a 2 + 3 pyramid. Falls short is two wide, then three. |
-| How to start | 0.3.0 | Fine at 1200 and 375px. Steps 3 and 4 are dense; watch them in tester sessions. |
-| Skills | 0.3.0 | Fine at 1200 and 375px. |
-| Examples | 0.3.0 | All 17 examples rebalanced to the three-line rule above. |
+| Home | 0.5.0 | Three bricks under What it's for; Where to go is a 2 + 3 grid. The "Style" part is now "Working style", matching the wall bricks and the skill name. |
+| Principles | 0.5.0 | Does and won't five each; The rule is three bricks; How it's built is a 2 + 3 pyramid. No change needed. |
+| How to start | 0.5.0 | Three steps, each with what you should see; step 1 is now a brick like the others. The install bricks had trailing commas in their titles (fixed). Fine at 1200 and 375px. Watch step 3 in tester sessions. |
+| Skills | 0.5.0 | Role table above the list; fine at 1200 and 375px. |
+| Examples | 0.5.0 | 16 examples on the three-line rule. The blank strip under "Try these" was closed: the list now shares the heading's band. |

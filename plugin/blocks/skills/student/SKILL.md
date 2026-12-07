@@ -4,10 +4,10 @@ description: "Use when I am studying: turning my lecture or reading notes into q
 license: CC-BY-4.0
 metadata:
   category: roles
-  status: draft
+  status: active
   level: 1
-  version: 1
-  reviewed: 2026-12-03
+  version: 2
+  reviewed: 2026-12-07
   plain: "Turn your study notes into questions and a revision plan, and get quizzed. You write the answers."
   try: "Here are my notes from today's biology lecture. Quiz me on them and mark what's missing. I'll write the answers."
 ---

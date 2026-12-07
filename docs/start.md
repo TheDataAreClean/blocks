@@ -1,21 +1,20 @@
 ---
 title: How to start
-description: Set up in about ten minutes, in any AI chat app.
+description: Set up in three simple steps, about ten minutes, in any AI chat app.
 order: 1
 ---
 # How to start
 
-Give your assistant a short set of instructions once, and it works your way in every chat. About ten minutes, in any AI chat app. A phone is fine. Nothing to install or sign up for.
+Give your assistant a short set of instructions once, and it works your way in every chat. Three simple steps, about ten minutes, in any AI chat app. A phone is fine. Nothing to install or sign up for.
 
-## Steps
+## Three simple steps
 
-1. **Open your AI chat app.** If it has projects, start one. You should see an empty chat with a box to type in.
-2. **Send this message.** You should then see a short welcome and a first question.
+1. **Start a new chat and send this message.** Any AI chat app works. If yours has projects, make one first. You should see a short welcome and a first question.
 
 {{prompt}}
 
-3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours. You should see one question at a time, each starting with where you are, like "Step 3 of 6". Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in.
-4. **Paste the block it gives you** into your project's instructions. You should see a box for instructions, with your block in it. Scroll to the end: the last lines should be about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it. Then start a new chat there and try one small real task.
+2. **Answer a few questions, one at a time.** Say "skip" to pass on any. You should see "Step 3 of 6" and so on, and near the end you pick how often you want a check-in.
+3. **Paste the block of instructions it gives you** into your project's instructions, then try one small real task in a new chat there. You should see your block in the box, ending with lines about "log that" and "check in". If those lines are missing, the box cut it off: tell your assistant and it will shorten it.
 
 If something looks different, or you are stuck, see [Stuck?](stuck.md).
 
@@ -27,11 +26,11 @@ If it can't open the link, copy the short setup text and send that instead. It c
 
 The steps above need nothing installed. If your assistant can add a plugin or a connector, you can have the skills available that way instead, and still say "set me up" to build your profile.
 
-- **A plugin.** For an assistant that reads the open Agent Skills format. Run `/plugin marketplace add TheDataAreClean/blocks`, then `/plugin install blocks@blocks`.
-- **A connector.** For a chat app that supports them. Add `https://mcp.blocks.thedataareclean.com/mcp` as a custom connector, with no sign-in.
+- **A plugin.** For an assistant that reads the open Agent Skills format.
+- **A connector.** For a chat app that supports them. No sign-in.
 - **A download.** [`blocks-skills.zip`](/blocks-skills.zip) holds every skill in one file.
 
-Details, and what each one can and can't see, are on [Connect your tools](connect.md).
+The commands and the connector address, and what each one can and can't see, are on [Connect your tools](connect.md).
 
 ## Words to remember
 
@@ -39,14 +38,14 @@ Details, and what each one can and can't see, are on [Connect your tools](connec
 |---|---|
 | "continue setup" | Picks up where you left off, or adds skills and changes your profile. |
 | "log that" | Saves a lesson from what just happened, as one line. It tells you where it is saved and what to do next. |
-| "check in" | Starts a short review of your setup: open lessons, helpers not reviewed in a while, blanks in your profile, and any file-naming rule that gets in the way. You decide each item. |
+| "check in" | Starts a short review of your setup, one item at a time. You decide each item. [What it covers](how-it-learns.md). |
 | "update my instructions" | Folds your lessons in and gives you the block again. |
 | "export my setup" | Gives you your profile and lessons to keep or move elsewhere. |
 | "reset" | Makes it reread your instructions in full, when a long chat has drifted. |
 
 ## Keep it somewhere
 
-Once your setup feels settled, say "export my setup" and save it where you'll find it again. I keep mine in [Obsidian](https://obsidian.md), a free notes app that stores plain text files on your own device. Any notes app or spreadsheet works too; see [other tools](other-tools.md).
+Once your setup feels settled, say "export my setup" and save it where you'll find it again. Any notes app or spreadsheet works. I keep mine in Obsidian; see [where to keep it](faq.md) and [other tools](other-tools.md).
 
 ## On a computer, or a developer?
 

@@ -32,7 +32,7 @@ Made by: [TheDataAreClean](https://thedataareclean.com)
 - [Future ideas](roadmap.md)
 - [GitHub]({repo})
 - [start.md for assistants](/start.md)
-- [Style](style.md)
+- [Design system](style.md)
 - [Reference](reference.md)
 
 ### Legal

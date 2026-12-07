@@ -7,7 +7,7 @@ order: 9
 
 I use Obsidian, and the instructions are written with it in mind. I recommend it because it keeps your notes as plain text files on your own device, shows them as tables and links, and doesn't lock anything in.
 
-None of the ideas need it, though. The system underneath is simple: one record per note or row, the same field names everywhere, values from a short fixed list, raw numbers with the totals worked out by formula. You can keep that in Google Sheets, Excel, a notes app, or a plain folder of text files. You'll have to do some of the adapting yourself, and a few things have no exact equivalent.
+None of the ideas need it, though. The system underneath is simple: one record per note or row, the same field names everywhere, values from a short fixed list, raw numbers with the totals worked out by formula. You can keep that in Google Sheets, Excel, a notes app, or a plain folder of text files.
 
 ## What carries over as it is
 
@@ -15,16 +15,16 @@ Working style, the roles, documents, edits, and the setup and lessons skills are
 
 ## What needs translating
 
-The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. The thinking in all of them still applies. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across. Here is a rough guide.
+The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across. One area can have several sheets or documents, and one file or database for each area is fine. Two habits keep it tidy: use the same field names and date format everywhere, and keep each kind of record in one place, linked by an ID or name.
 
 | In Obsidian | In a spreadsheet | In another notes app |
 |---|---|---|
-| A vault | One spreadsheet file | A notebook or top-level folder |
-| A folder for each kind of record | One tab for each kind of record | A folder or tag for each kind |
+| A vault | One spreadsheet file, or one for each area | A notebook or top-level folder, or one for each area |
+| A folder for each kind of record | One tab for each kind of record | A folder, tag or database for each kind |
 | A note | A row | A note |
 | Properties at the top of a note | Columns | Whatever fields it has, or a line at the top |
 | `fields.md`, the list of every field | A "fields" tab: each column, its type, its allowed values | A note with the same list |
-| A link between notes | An ID or name in a column, with a lookup | A link, if the app has them |
+| A link between notes | An ID or name in a column, with a lookup (across files too) | A link or relation, if the app has them |
 | A Bases view | A filter view or a pivot table | A saved search or filter |
 | A formula in a base | A formula in a column | Usually none; keep the numbers in a sheet |
 | A dashboard | Charts on a summary tab | Often none |
@@ -46,7 +46,7 @@ In Obsidian, each expense is a note with properties and a base that groups by mo
 - A summary tab uses a pivot table by month and category, and a chart. The totals are formulas, never typed.
 - Check by hand: add five rows yourself and compare with the pivot.
 
-The thinking is the same. The difference is that a row can't link to a note, so longer notes go in a document linked from the row.
+A row can't link to a note, so longer notes go in a document linked from the row.
 
 ## Notion
 

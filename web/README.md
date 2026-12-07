@@ -31,7 +31,7 @@ Open http://localhost:8000. It builds the site, serves it, and rebuilds when you
 |---|---|---|
 | Look | Header, big hero, coloured bands, footer. No sidebar. | Sidebar, "On this page" contents, search, previous and next. |
 | Where they live | `/` `/start/` `/principles/` `/examples/` `/skills/` `/changelog/` `/style/` `/reference/` | everything under `/docs/` |
-| Pages | Home, How to start, Principles, Examples, Skills, Changelog, Style, Reference | Every page in `docs/` (overview, set it up yourself, connect, other tools, questions, future ideas, privacy, terms and the rest), and one page for every skill |
+| Pages | Home, How to start, Principles, Examples, Skills, Changelog, Design system, Reference | Every page in `docs/` (overview, set it up yourself, connect, other tools, questions, future ideas, privacy, terms and the rest), and one page for every skill |
 
 The website pages also exist as docs pages, built from the same file. Edit the text once and both change.
 
@@ -49,7 +49,7 @@ order: 1
 
 `order` sets the order in the docs sidebar and in previous and next links. The first `# Heading` is the page title and the sidebar label.
 
-Which markdown works, and how to write every part, is on the Reference page (`docs/reference.md`). What each part looks like is on the Style page (`docs/style.md`). Both are built from the real files, so they stay true.
+Which markdown works, and how to write every part, is on the Reference page (`docs/reference.md`). What each part looks like is on the Design system page (`docs/style.md`). Both are built from the real files, so they stay true.
 
 **Links between pages:** write them as the file name, for example `[principles](principles.md)` or `[the writer skill](skills/writer.md)`. The build turns them into the right address. If the target doesn't exist, the build stops and says which page has the broken link.
 
@@ -93,7 +93,7 @@ Everything visual is in `web/assets/`. Never type a colour or a size directly in
 
 The text colour on each brick colour is calculated when the site is built. If a colour change makes any text pair fall below 4.5:1 contrast, the build stops and says which one.
 
-The logo, the pile of bricks, the footer yard and the favicon are drawn in `web/build.py` (`logo_svg()`, `scene()`, `yard_svg()`, `FAVICON`). The full rules are on the Style page and in `DESIGN.md`.
+The logo, the pile of bricks, the footer yard and the favicon are drawn in `web/build.py` (`logo_svg()`, `scene()`, `yard_svg()`, `FAVICON`). The full rules are on the Design system page and in `DESIGN.md`.
 
 ## The assistant version
 

@@ -1,6 +1,6 @@
 ---
 title: Stuck?
-description: The five most common snags when setting up, and what to do about each.
+description: The most common snags when setting up, and what to do about each.
 order: 11
 ---
 # Stuck?
@@ -26,3 +26,9 @@ In a long chat, say "reset" and it rereads your instructions. For a big job, sta
 ## It picked the wrong helper
 
 Say what you wanted, for example "I wanted help checking my draft, not writing it". Say "log that" so it remembers. Say "continue setup" any time to change which helpers you use.
+
+## I'm not sure what the setup chat is doing
+
+- **A made-up sample.** It may show one so you can see how much detail helps. It is labelled, and it is never saved as yours.
+- **The check-in.** Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in, such as weekly or monthly. You can change it later with "continue setup".
+- **Skipping.** Say "skip" to pass on any question. You can add the answer later.

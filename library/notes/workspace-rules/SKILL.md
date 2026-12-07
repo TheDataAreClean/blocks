@@ -4,10 +4,10 @@ description: "Use when I want plain, written rules for how my files, notes and d
 license: CC-BY-4.0
 metadata:
   category: notes
-  status: draft
+  status: active
   level: 3
-  version: 1
-  reviewed: 2026-12-03
+  version: 2
+  reviewed: 2026-12-07
   plain: "Write down how your files, fields and folders are named, as rules you can read and change."
   try: "Help me write simple rules for how I name my files and folders. I keep client notes in a spreadsheet and a folder."
 ---

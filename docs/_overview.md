@@ -4,7 +4,7 @@ Plain-text instructions that make an AI assistant organise, check and tidy your 
 
 ## Start here
 
-- [How to start](start.md): guided setup in any chat app, about ten minutes.
+- [How to start](start.md): three simple steps in any chat app, about ten minutes.
 - [Set it up yourself](set-up-yourself.md): the same setup without the guided chat.
 - [Examples](examples.md): what using it looks like, with sentences to copy.
 
@@ -24,7 +24,8 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
 - [Stuck?](stuck.md): the common snags when setting up.
-- [Reference](reference.md) and [Style](style.md): the standard and the design rules.
+- [Reference](reference.md) and [Design system](style.md): for contributors, how pages are written and how the site looks.
+- [Skill health](skill-health.md): each skill's version, status and review date.
 - [Future ideas](roadmap.md): what might come next.
 - [Changelog](changelog.md): what changed in each version.
 

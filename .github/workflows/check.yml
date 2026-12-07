@@ -26,6 +26,8 @@ jobs:
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright
           npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/check-mobile.js
+      - name: Share images match their pages (title and text unchanged since drawn)
+        run: node web/og/render.js --check
       - name: Docs agree with each other (counts, versions, URLs, roadmap, share images)
         run: python3 scripts/check-docs.py
       - name: Test the MCP server

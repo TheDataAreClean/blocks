@@ -1,8 +1,12 @@
 // Makes the share images (1200 x 630) in web/assets/og/ from web/og/template.html and each page's front matter.
 // Run from the repository folder:  node web/og/render.js [name ...]   (no names: every image; names: only those)
+//   --check   list images whose title, text or template changed since they were drawn (needs no browser); exit 1 if any
+//   --stale   draw only those images
+//   --init    record the current text as drawn, without drawing (once, when adopting this check)
+// web/og/manifest.json holds a hash of what each image was drawn from, so a changed title or description can't leave an old picture behind.
 // Needs Playwright (npm i playwright). Commit the PNGs; the site build only copies them.
 const fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
+const crypto = require('crypto');
 const root = path.resolve(__dirname, '..', '..');
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const fontFile = path.join(root, 'web', 'assets', 'fonts', 'geist-latin.woff2');
@@ -79,12 +83,27 @@ if (fs.existsSync(lib)) for (const cat of fs.readdirSync(lib)) {
 // Ten more arrangements of the brick row, for pages and posts that don't have their own image yet.
 // They carry the site line. To give one a title of its own, add an entry to `pages` with the same name.
 for (let i = 1; i <= 10; i++) pages['variant-' + String(i).padStart(2, '0')] = [pages.default[0], pages.default[1]];
+const manifestFile = path.join(__dirname, 'manifest.json');
+const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {};
+const stamp = (name, [title, sub]) => crypto.createHash('sha1').update([title, sub, tpl].join('\n')).digest('hex').slice(0, 12);
+const outDir = path.join(root, 'web', 'assets', 'og');
+const flags = process.argv.slice(2).filter(a => a.startsWith('--'));
+const staleNames = () => Object.entries(pages).filter(([n, v]) => manifest[n] !== stamp(n, v) || !fs.existsSync(path.join(outDir, n + '.png'))).map(([n]) => n);
+const save = () => fs.writeFileSync(manifestFile, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 1) + '\n');
+if (flags.includes('--check')) {
+  const s = staleNames();
+  if (s.length) { console.log('share images out of date: ' + s.join(', ') + '\nrun: node web/og/render.js --stale'); process.exit(1); }
+  console.log('share images are up to date'); process.exit(0);
+}
+if (flags.includes('--init')) { for (const [n, v] of Object.entries(pages)) manifest[n] = stamp(n, v); save(); console.log('recorded', Object.keys(pages).length, 'images'); process.exit(0); }
+if (flags.includes('--stale') && !staleNames().length) { console.log('share images are up to date'); process.exit(0); }
 (async () => {
+  const { chromium } = require('playwright');
   const out = path.join(root, 'web', 'assets', 'og');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  const only = process.argv.slice(2);
+  const only = flags.includes('--stale') ? staleNames() : process.argv.slice(2).filter(a => !a.startsWith('--'));
   for (const [name, [title, sub]] of Object.entries(pages)) {
     if (only.length && !only.includes(name)) continue;
     const size = title.length > 28 ? 76 : 104;
@@ -94,7 +113,9 @@ for (let i = 1; i <= 10; i++) pages['variant-' + String(i).padStart(2, '0')] = [
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(200);
     await p.screenshot({ path: path.join(out, name + '.png') });
+    manifest[name] = stamp(name, [title, sub]);
     console.log('wrote', name + '.png');
   }
   await b.close();
+  save();
 })();

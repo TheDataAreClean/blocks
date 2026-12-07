@@ -132,7 +132,7 @@ class Site(unittest.TestCase):
     def test_sidebar_groups_and_open_state(self):
         run("web/build.py")
         page = read(SITE, "docs", "skills", "edit-text", "index.html")
-        for label in ("Start", "How it works", "Help and reference", "Project"):
+        for label in ("Start", "How it works", "Help", "For contributors", "Project"):
             self.assertIn(f"<h2>{label}</h2>", page)
         groups = re.findall(r"<details class=grp( open)?><summary>([^<]+)<small>(\d+)</small>", page)
         self.assertEqual([g[1] for g in groups], ["Roles", "Tasks", "Templates", "Notes", "Behind the scenes"])
@@ -151,8 +151,8 @@ class Site(unittest.TestCase):
         run("web/build.py")
         page = read(SITE, "docs", "principles", "index.html")
         pager = re.search(r"<div class=pager>(.*?)</div>", page, re.S).group(1)
-        self.assertIn("Examples", pager.split("Next")[0])
-        self.assertIn("Strictness levels", pager.split("Next")[1])
+        self.assertIn("Connect your tools", pager.split("Next")[0])
+        self.assertIn("Examples", pager.split("Next")[1])
 
     def test_back_to_top_is_on_docs_pages_only(self):
         run("web/build.py")

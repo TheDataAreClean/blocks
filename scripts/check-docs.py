@@ -5,7 +5,7 @@ Run it through `sh scripts/preflight.sh` before every commit, push or pull reque
 (and the built site/ if it exists) and changes nothing. Each problem prints as one line; any problem exits 1.
 When you add a fact that must stay in step across files (a count, a version, a URL, a list), add a check here.
 """
-import glob, json, os, re, subprocess, sys
+import datetime, glob, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
@@ -89,7 +89,7 @@ else:
     internal_map = dict(internal)
     for v, d in public:
         if v.split(".")[2] != "0":
-            bad("docs/changelog.md", f"release {v} is a patch; patches stay in CHANGELOG.md only (CHANGELOG.md rule 6)")
+            bad("docs/changelog.md", f"release {v} is a patch; patches stay in CHANGELOG.md only (CHANGELOG.md rule 7)")
         if v not in internal_map:
             bad("docs/changelog.md", f"release {v} has no matching entry in CHANGELOG.md")
         elif internal_map[v] != d:
@@ -99,6 +99,83 @@ else:
     pv = [v for v, _ in public]
     if pv != sorted(pv, key=key, reverse=True):
         bad("docs/changelog.md", "release headings are not newest first")
+
+# ---- the changelog: lines meant for the public one are tagged `- [public] ` (from 0.5.0 on) ----
+def changelog_sections():
+    """[(heading, [lines])] for CHANGELOG.md, newest first."""
+    out, cur = [], None
+    for line in read("CHANGELOG.md").splitlines():
+        if line.startswith("## "):
+            cur = (line[3:].strip(), [])
+            out.append(cur)
+        elif cur is not None:
+            cur[1].append(line)
+    return out
+
+
+def ver_key(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def public_state():
+    """Tagged lines per section and the public bullet counts, shared with --public."""
+    tagged, malformed = {}, []
+    for head, lines in changelog_sections():
+        mv = re.match(r"v(\d+\.\d+\.\d+)", head)
+        if mv and ver_key(mv.group(1)) < (0, 5, 0):
+            continue
+        if not mv and head != "Unreleased":
+            continue
+        key = mv.group(1) if mv else "Unreleased"
+        tagged[key] = [l for l in lines if l.startswith("- [public] ")]
+        for l in lines:
+            if re.match(r"- \[(?i:public)\]", l) and not l.startswith("- [public] "):
+                malformed.append((key, l[:60]))
+    pub = {}
+    cur = None
+    for line in read("docs/changelog.md").splitlines():
+        m2 = re.match(r"## (\d+\.\d+\.\d+) · ", line)
+        if m2:
+            cur = m2.group(1)
+            pub[cur] = 0
+        elif cur and line.startswith("- "):
+            pub[cur] += 1
+    return tagged, malformed, pub
+
+
+def awaiting():
+    """Tagged lines not yet covered by a public release: everything newer than the newest public release >= 0.5.0."""
+    tagged, _, pub = public_state()
+    done = [v for v in pub if ver_key(v) >= (0, 5, 0)]
+    floor = max(done, key=ver_key) if done else "0.5.0"
+    out = []
+    for k, lines in tagged.items():
+        if k == "Unreleased" or ver_key(k) > ver_key(floor) or (not done and ver_key(k) >= (0, 5, 0)):
+            out += lines
+    return out
+
+
+if "--public" in sys.argv:
+    for l in awaiting():
+        print(l)
+    sys.exit(0)
+
+tagged, malformed, pub_counts = public_state()
+for k, l in malformed:
+    bad("CHANGELOG.md", f"`{l}` in {k} is not exactly `- [public] ` at the start of the line")
+prev_floor = (0, 5, 0)
+released = sorted([k for k in tagged if k != "Unreleased"], key=ver_key)
+for pv, n in pub_counts.items():
+    if ver_key(pv) < (0, 5, 0):
+        continue
+    avail = sum(len(tagged[k]) for k in released if ver_key(k) <= ver_key(pv))
+    if n < 1:
+        bad("docs/changelog.md", f"release {pv} has no bullets")
+    if avail == 0:
+        bad("docs/changelog.md", f"release {pv} has a public entry but CHANGELOG.md has no `[public]` lines up to it")
+for k in released:
+    if k.split(".")[2] == "0" and k not in pub_counts and ver_key(k) >= (0, 5, 0):
+        bad("docs/changelog.md", f"minor release {k} has no public entry")
 
 # ---- the docs pages ----
 pages = sorted(os.path.basename(f)[:-3] for f in glob.glob("docs/*.md") if not os.path.basename(f).startswith("_"))
@@ -122,6 +199,17 @@ nav = read("docs/_overview.md") + read("docs/_site.md") + read("docs/index.md")
 for p in pages:
     if p not in ("index", "skills") and f"{p}.md" not in nav:
         bad("docs/", f"page `{p}` is not linked from the overview, the header or the footer")
+
+# retired names: a renamed page, part or group must not survive in the words (scripts/retired-names.txt)
+retired = [tuple(x.strip() for x in l.split("|", 1)) for l in read("scripts/retired-names.txt").splitlines() if l.strip() and not l.startswith("#") and "|" in l]
+scan = glob.glob("docs/*.md") + glob.glob("library/**/*.md", recursive=True) + glob.glob("web/*.md") + ["README.md", "AGENTS.md", "CONTRIBUTING.md", "DESIGN.md"]
+for f in sorted(scan):
+    if f in ("docs/changelog.md",):
+        continue
+    txt = read(f)
+    for old, new in retired:
+        if old in txt:
+            bad(f, f"still says \"{old}\"; now say {new} (scripts/retired-names.txt)")
 
 # share images: one per docs page and active skill, none left over
 og = {os.path.basename(f)[:-4] for f in glob.glob("web/assets/og/*.png")}
@@ -157,6 +245,65 @@ for n, _, t in active:
         bullets = len(re.findall(r"^- ", m.group(1), re.M))
         if bullets > IN_SHORT_BULLET_CAP or len(m.group(1).split()) > IN_SHORT_WORD_CAP:
             bad(f"library/.../{n}/SKILL.md", f"In short has {bullets} bullets and {len(m.group(1).split())} words; keep it to {IN_SHORT_BULLET_CAP} bullets and {IN_SHORT_WORD_CAP} words because setup pastes it verbatim")
+
+# ---- every skill has the same shape (AGENTS.md rules 5 to 7) ----
+def sections(t):
+    return re.findall(r"^## (.+)$", t, re.M)
+
+
+for n, f, t in active:
+    where = f"library/.../{n}/SKILL.md"
+    secs = sections(t)
+    if n != "working-style":
+        for need in ("In short", "Example", "Done when", "Avoid"):
+            if need not in secs:
+                bad(where, f"missing the `## {need}` section")
+        if "In short" in secs and secs.index("In short") != 0:
+            bad(where, "`## In short` must be the first section")
+        tail = [x for x in secs if x in ("Example", "Done when", "Avoid")]
+        if tail != ["Example", "Done when", "Avoid"] or secs[-3:] != ["Example", "Done when", "Avoid"]:
+            bad(where, "the last three sections must be Example, Done when, Avoid, in that order")
+    fm = t.split("---")[1] if t.startswith("---") else ""
+    if not front(t, "description").startswith("Use "):
+        bad(where, "description must start with `Use `")
+    for k in ("plain", "try"):
+        if not front(t, k):
+            bad(where, f"frontmatter is missing `{k}`")
+    if not re.fullmatch(r"\d+", front(t, "version")):
+        bad(where, "version must be a whole number")
+    rv = front(t, "reviewed")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", rv) or rv > datetime.date.today().isoformat():
+        bad(where, f"reviewed `{rv}` must be a past or present date as YYYY-MM-DD")
+    if front(t, "status") not in ("active", "draft", "retired"):
+        bad(where, f"status `{front(t, 'status')}` must be active, draft or retired")
+
+# every file in templates/ is linked from its SKILL.md
+for n, f, t in active:
+    d = os.path.dirname(f)
+    for tf in sorted(glob.glob(f"{d}/templates/*")):
+        if os.path.basename(tf) not in t:
+            bad(f"library/.../{n}/SKILL.md", f"does not link templates/{os.path.basename(tf)}")
+
+# strictness page: each leveled skill sits in the row of its own level (level 3 notes skills are named as a group)
+st = read("docs/strictness.md")
+rows = {m.group(1): m.group(0) for m in re.finditer(r"^\| (\d)\. .*$", st, re.M)}
+for n, f, t in active:
+    lv = re.search(r"^\s*level:\s*(\d)", t, re.M)
+    if not lv or n == "working-style":
+        continue
+    if f"`{n}`" in rows.get(lv.group(1), ""):
+        continue
+    other = [k for k, r in rows.items() if f"`{n}`" in r]
+    if other:
+        bad("docs/strictness.md", f"lists `{n}` at level {other[0]}, but its SKILL.md says level {lv.group(1)}")
+    elif lv.group(1) != "3" or not os.path.basename(os.path.dirname(os.path.dirname(f))) == "notes":
+        bad("docs/strictness.md", f"does not list `{n}` at level {lv.group(1)}")
+build_py = read("web/build.py")
+for var in ("WEB_EXAMPLES", "LITE_CORE"):
+    mm = re.search(rf"^{var}\s*=\s*[\(\[](.*?)[\)\]]", build_py, re.S | re.M)
+    for nm in re.findall(r'"([a-z-]+)"', mm.group(1)) if mm else []:
+        if nm not in active_names:
+            bad("web/build.py", f"{var} names `{nm}`, which is not an active skill")
 
 # ---- install lines and addresses ----
 host = re.search(r'"pattern":\s*"([^"]+)"', read("mcp/wrangler.jsonc")).group(1)

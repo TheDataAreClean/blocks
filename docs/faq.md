@@ -37,6 +37,10 @@ Every skill has one. Level 1 marks only: it points at what to change and you wri
 
 Not without a yes that names the change, such as "yes, rename these four files". "Ok" or silence doesn't count, and nothing is deleted by default.
 
+## How do I know if a skill has changed?
+
+Each skill has a version. Your pasted block lists the versions you set up, and once per chat your assistant tells you in one line if a skill you use has a newer one. [Skill health](skill-health.md) shows every skill's version and review date. Say "update my instructions" to pick up the change.
+
 ## Does it cost anything?
 
 No. The instructions are free to use and share with credit (CC BY 4.0). Your chat app's own plan applies.

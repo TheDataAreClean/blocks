@@ -25,14 +25,14 @@ Think of it as building a small house. Each part sits on the one below. Take wha
 
 {{wall}}
 
-- **Style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
+- **Working style.** Always on. Shaped by your preferences around how to answer, review, and what to avoid.
 - **Skills.** Short instructions for jobs like tidying notes, checking sources or providing edits.
 - **Profile.** A few answers about what you do, what you are working on. Always stays in your own app.
 - **Lessons.** Say "log that" when something is wrong, and it remembers. Also offers a short check-in now and then, so your setup keeps up with you.
 
 ## Where to go
 
-- [How to start](start.md): ten minutes, in any chat app. Desktop or mobile.
+- [How to start](start.md): three simple steps, about ten minutes, in any chat app. Desktop or mobile.
 - [Set it up yourself](set-up-yourself.md): the same setup, without the guided chat.
 - [Principles](principles.md): what it will do for you, and what it won't.
 - [Examples](examples.md): what using it looks like, with prompts to try out.

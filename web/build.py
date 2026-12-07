@@ -53,8 +53,11 @@ def load():
                 m = re.search(r'^\s*' + k + r':\s*"(.*)"\s*$', front, re.M)
                 return m.group(1).replace('\\"', '"') if m else ""
             lm = re.search(r"^\s*level:\s*(\d+)\s*$", front, re.M)
+            def plain_field(k):  # unquoted metadata values
+                m = re.search(r"^\s*" + k + r":\s*(\S+)\s*$", front, re.M)
+                return m.group(1) if m else ""
             skills.append(dict(name=name, cat=cat, desc=desc, body=body, profile=profile, examples=examples, specialist=name in SPECIALIST,
-                               plain=field("plain") or desc, tryit=field("try"), level=int(lm.group(1)) if lm else 0))
+                               plain=field("plain") or desc, tryit=field("try"), version=plain_field("version"), reviewed=plain_field("reviewed"), status=plain_field("status"), level=int(lm.group(1)) if lm else 0))
     return skills
 
 
@@ -349,9 +352,10 @@ def site_href(target):
 
 
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
-    ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
-    ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
-    ("Help and reference", ["faq", "stuck", "reference", "style"]),
+    ("Start", ["index", "start", "set-up-yourself", "connect"]),
+    ("How it works", ["principles", "examples", "skills", "skill-health", "strictness", "how-it-learns", "other-tools"]),
+    ("Help", ["faq", "stuck"]),
+    ("For contributors", ["reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
@@ -383,7 +387,10 @@ def nav_html(docs, skills, cur):
 def head_meta(p, cur_url, web=False):
     """Title (blocks · Page), description, canonical URL and the tags that give a link a preview card."""
     name = p.get("name", "")
-    ttl = "blocks · " + p["title"]
+    if not web and cur_url.startswith("docs/"):
+        ttl = "blocks · Docs" if cur_url == "docs/index.html" else "blocks · Docs · " + p["title"]  # every docs page: blocks · Docs · Page
+    else:
+        ttl = "blocks · " + p["title"]
     # a website page also exists under /docs/; the website copy is the canonical one
     canon_src = "/" + (p["url"] if web or name in SITE_PAGES else cur_url)
     if not web and name in SITE_PAGES:
@@ -639,7 +646,7 @@ def ds_blocks():
 
 
 def ds_go():
-    items = [("How to start", "About ten minutes, on a phone is fine."), ("Principles", "How it works, and what it will and won't do."), ("Examples", "Real prompts, with what comes back.")]
+    items = [("How to start", "Three simple steps, about ten minutes. A phone is fine."), ("Principles", "How it works, and what it will and won't do."), ("Examples", "Real prompts, with what comes back.")]
     return '<div class=go-grid>' + "".join(
         f'<a class="go{" go-main" if k == 0 else ""}" href="#go"><span class=go-n>{k + 1:02d}</span><b>{t}</b><span class=go-d>{d}</span><i aria-hidden="true">{icon("arrow_forward")}</i></a>' for k, (t, d) in enumerate(items)) + "</div>"
 
@@ -756,7 +763,7 @@ def bands(h, name):
             def lead(m):  # a list where every item starts with a bold title becomes tiles (bullets) or steps (numbers)
                 tag, inner = m.group(1), m.group(2)
                 items = re.findall(r"<li>(.*?)</li>", inner, re.S)
-                if len(items) >= 2 and all(i.lstrip().startswith("<strong>") for i in items):
+                if len(items) >= (1 if tag == "ol" else 2) and all(i.lstrip().startswith("<strong>") for i in items):
                     return m.group(0).replace(f"<{tag}", f"<{tag} class={'facts' if tag == 'ul' else 'steps'}", 1)
                 return m.group(0)
             sec = re.sub(r"<(ul|ol)(?: start=\d+)?>(.*?)</\1>", lead, sec, flags=re.S)
@@ -1018,6 +1025,30 @@ def changelog_rss(p):
             f'<lastBuildDate>{last}</lastBuildDate><atom:link href="{SITE}/changelog/rss.xml" rel="self" type="application/rss+xml"/>\n{items}</channel></rss>\n')
 
 
+def skill_health_md(skills):
+    """A markdown table of every skill's level, version, status and review date. Dates come from the skills, never from today, so the build stays the same."""
+    import datetime
+    out = []
+    order = {c: i for i, c in enumerate(ORDER)}
+    ordered = sorted(skills, key=lambda x: (order.get(x["cat"], 99), x["name"]))
+    labels = []
+    for s in ordered:
+        if group_of(s) not in labels:
+            labels.append(group_of(s))
+    for label in labels:
+        out += [f"## {label}", "", "| Skill | Level | Version | Status | Reviewed | Review by |", "|---|---|---|---|---|---|"]
+        for s in ordered:
+            if group_of(s) != label:
+                continue
+            try:
+                due = (datetime.date.fromisoformat(s["reviewed"]) + datetime.timedelta(days=90)).isoformat()
+            except ValueError:
+                due = ""
+            out.append(f"| [{s['name']}](skills/{s['name']}.md) | {s['level'] or ''} | {s['version']} | {s['status'] or 'active'} | {s['reviewed']} | {due} |")
+        out.append("")
+    return "\n".join(out)
+
+
 def widgets(skills, start_text, dc=False):
     prompt = f'<div class=prompt><code id=p1>{E_(PROMPT)}</code>{copy_btn("Copy", "p1", "primary")}</div>'
     copyall = ('<details><summary>If it says it can\'t open the link</summary><p>Send the short setup text instead.</p>'
@@ -1026,7 +1057,7 @@ def widgets(skills, start_text, dc=False):
     cta = f'<div class=cta><a class="btn primary" href="{pre}/start.html">Set me up</a><a class="btn ghost" href="{pre}/examples.html">See how it works</a></div>'
     brick = lambda n, c: f'<div class=brick style="--c:var(--{c});--on:var(--on-{c})">{n}</div>'
     wall = '<div class=wall aria-hidden="true">' + brick("Working style", "blue") + brick("Skills", "red") + brick("Your profile", "yellow") + brick("Lessons", "green") + "</div>"
-    return {"ds_colour": ds_colour(), "ds_type": ds_type(), "ds_space": ds_space(), "ds_parts": ds_parts("/docs" if dc else ""), "ds_icons": ds_icons(), "ds_logo": ds_logo(), "ds_breakpoints": ds_breakpoints(), "ds_layout": ds_layout(), "ds_studs": ds_studs(), "ds_fonts": ds_fonts(), "scene": scene(), "wall": wall, "prompt": prompt, "copyall": copyall, "cta": cta, "skills": groups_html(skills) if dc else skills_picker(skills), "docs_cta": "" if dc else docs_cta()}
+    return {"ds_colour": ds_colour(), "ds_type": ds_type(), "ds_space": ds_space(), "ds_parts": ds_parts("/docs" if dc else ""), "ds_icons": ds_icons(), "ds_logo": ds_logo(), "ds_breakpoints": ds_breakpoints(), "ds_layout": ds_layout(), "ds_studs": ds_studs(), "ds_fonts": ds_fonts(), "scene": scene(), "wall": wall, "prompt": prompt, "copyall": copyall, "cta": cta, "skills": groups_html(skills) if dc else skills_picker(skills), "docs_cta": "" if dc else docs_cta(), "skill_health": md(skill_health_md(skills))}
 
 
 def check_links(htmlstr, pages, where, dc=False):
@@ -1081,7 +1112,7 @@ def build_skill_body(s, heads, skills):
     if rel:
         heads.append((2, "related", "Related skills"))
         b += '<h2 id=related>Related skills</h2><ul class=related>' + "".join(f'<li><a href="/{skill_url(x)}">{title(x)}</a>: {E_(x["plain"])}</li>' for x in rel) + "</ul>"
-    b += f'<p class=muted>Plain text for assistants: <a href="/docs/skills/{s["name"]}.md">{s["name"]}.md</a></p>'
+    b += f'<p class=muted>Version {s["version"]}, last reviewed {s["reviewed"]}. <a href="/docs/skill-health.html">All skills at a glance</a>. Plain text for assistants: <a href="/docs/skills/{s["name"]}.md">{s["name"]}.md</a></p>'
     return b
 
 
@@ -1092,7 +1123,7 @@ def build_start(skills):
 
 You are an AI assistant. Someone sent you this page so you can set up their personal system: written instructions that make you work the way they do, so they keep the thinking and you help with the work. This is for their own work: start from what they give you, and never invent facts, quotes, sources or memories. Read all of it, then run **setup** below, in chat mode unless you can save files. They may be on a phone and new to this: use plain words, one question at a time.
 
-The library link to put in their instructions is `{SITE}/start.md`. Each skill also has its own page at `{SITE}/docs/skills/<name>.md`.
+The library link to put in their instructions is `{SITE}/start.md`. Each skill also has its own page at `{SITE}/docs/skills/<name>.md`. The current version of every skill is in `{SITE}/skills.json`; the comment above each skill below shows the version in this copy.
 
 ---
 
@@ -1105,7 +1136,7 @@ The library link to put in their instructions is `{SITE}/start.md`. Each skill a
 Load `working-style` for every task, plus the one skill that fits. "Builds on `working-style`" means use both.
 """]
     for s in lib:
-        parts.append(f"\n---\n\n<!-- skill: {s['name']} | use when: {s['desc']} -->\n\n{s['body']}\n")
+        parts.append(f"\n---\n\n<!-- skill: {s['name']} | version {s['version']} | use when: {s['desc']} -->\n\n{s['body']}\n")
         if s["profile"]:
             parts.append(f"\n**Profile prompts for {s['name']}:**\n\n" + re.sub(r"^# .*\n+", "", s["profile"], count=1) + "\n")
     parts.append("\n---\n\n## More skills\n\n" + "\n".join(
@@ -1139,7 +1170,7 @@ This is the short version. The most common skills below come with their key rule
     for s in core:
         m = re.search(r"^## In short\n(.*?)(?=^## |\Z)", s["body"], re.S | re.M)
         if m:
-            out.append(f"\n## {s['name']}\nUse when: {s['desc']}\n\n{m.group(1).strip()}\n")
+            out.append(f"\n## {s['name']} (version {s['version']})\nUse when: {s['desc']}\n\n{m.group(1).strip()}\n")
     out.append("\n---\n\n# Other skills\n\n" + "\n".join(f"- **{s['name']}**: {s['plain']}" for s in rest) + "\n")
     return "".join(out)
 
@@ -1199,14 +1230,15 @@ def main():
             pre, widget = examples_widget(h, WEB_EXAMPLES)
             more = (f'<p class=exmore><a class="go go-docs" href="/docs/examples.html"><span class=go-n>Docs</span><b>More examples</b>'
                     f'<span class=go-d>All {len(re.findall("<h3 id=", hd))} examples, with the skill behind each one.</span><i aria-hidden="true">{icon("arrow_forward")}</i></a></p>')
-            body = bands(pre, p["name"]) + f'<section class="band b1"><div class=in>{widget}{more}</div></section>'
+            body = bands(pre + "<div id=exwidget></div>", p["name"]).replace("<div id=exwidget></div>", widget + more, 1)  # the list sits under its heading, in one band
         else:
             body = None
         w(p["durl"], page(dp, hd, heads, docs, skills, seq))
         if p["name"] in SITE_PAGES:
             w(p["url"], web_page(p, body if body is not None else bands(h, p["name"]), docs, skills))
         if p["name"] != "start":  # /start.md is the assistant version
-            raw = re.sub(r"^\{\{skills\}\}\n?", "\n".join(f"- [{title(s)}]({SITE}/docs/skills/{s['name']}.md): {s['plain']}" for s in skills) + "\n", p["dbody"] or p["body"], flags=re.M)
+            raw = re.sub(r"^\{\{skill_health\}\}\n?", lambda m: skill_health_md(skills) + "\n", p["dbody"] or p["body"], flags=re.M)
+            raw = re.sub(r"^\{\{skills\}\}\n?", "\n".join(f"- [{title(s)}]({SITE}/docs/skills/{s['name']}.md): {s['plain']}" for s in skills) + "\n", raw, flags=re.M)
             w(f"docs/{p['name']}.md", strip_tokens(raw) + "\n")
         index.append(dict(u=clean_url("/" + p["durl"]), t=p["label"], d=p["desc"], x=text_of(hd)[:3000]))
     for s in skills:
@@ -1214,7 +1246,7 @@ def main():
         body = build_skill_body(s, heads, skills)
         pg = dict(url=skill_url(s), title=title(s), desc=s["plain"], name="skill-" + s["name"])
         w(skill_url(s), page(pg, body, heads, docs, skills, seq))
-        raw = f"# {s['name']}\n\nUse when: {s['desc']}\n\n" + re.sub(r"^# .*\n+", "", s["body"], count=1)
+        raw = f"# {s['name']}\n\nVersion {s['version']}, reviewed {s['reviewed']}. Use when: {s['desc']}\n\n" + re.sub(r"^# .*\n+", "", s["body"], count=1)
         if s["examples"]:
             raw += "\n\n## More examples\n\n" + s["examples"]
         if s["profile"]:
@@ -1247,7 +1279,7 @@ def main():
                     full = os.path.join(base, n)
                     z.writestr(zipfile.ZipInfo(os.path.relpath(full, pack).replace(os.sep, "/"), (1980, 1, 1, 0, 0, 0)), open(full, "rb").read())
         packed = json.load(open(os.path.join(ROOT, "mcp", "src", "data.json"), encoding="utf-8"))
-        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], **({"level": k["level"], "level_label": k["level_label"]} if k.get("level") else {}), url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
+        w("skills.json", json.dumps(dict(version=packed["version"], site=SITE, skills=[dict(name=k["name"], category=k["category"], description=k["description"], version=k["version"], reviewed=k["reviewed"], status=k["status"], **({"level": k["level"], "level_label": k["level_label"]} if k.get("level") else {}), url=f"{SITE}/docs/skills/{k['name']}.md") for k in packed["skills"]]), indent=1, ensure_ascii=False) + "\n")
     w("_headers", "/changelog/rss.xml\n  Content-Type: application/rss+xml; charset=utf-8\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n")
     # Copy the new build over site/ and then remove files that no longer exist. Nothing is deleted first, so a
     # preview server never sees an empty folder. Files whose content is unchanged are left alone (less sync churn),
