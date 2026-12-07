@@ -7,7 +7,7 @@ order: 1
 
 Give your assistant a short set of instructions once, and it works your way in every chat. Three simple steps, about ten minutes, in any AI chat app. A phone is fine. Nothing to install or sign up for.
 
-## Steps
+## Three simple steps
 
 1. **Send this message in a new chat.** Open your AI chat app and start a project if it has them. You should see a short welcome and a first question.
 

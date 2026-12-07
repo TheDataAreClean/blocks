@@ -14,6 +14,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.5.0 (2026-12-07)
 
+- Changed the heading of the How to start steps from "Steps" to "Three simple steps" (and the test that reads it).
 - Fixed the website How to start page: step 1 showed a plain "1." because the message box splits the list and a one-item numbered list was not turned into a brick. A numbered list of bold-led items now becomes bricks even with one item (`web/build.py`).
 - Changed the wording that describes How to start to "three simple steps, about ten minutes" on Home (Where to go), the docs overview, the page intro and its description, and the Home card.
 - Changed the page title of every docs page to `blocks · Docs · Page` (and `blocks · Docs` for the docs overview), in `web/build.py` `head_meta`; the website pages keep `blocks · Page`. Preview cards and the JSON-LD name follow.

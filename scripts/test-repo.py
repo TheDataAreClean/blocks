@@ -316,7 +316,7 @@ class Repo(unittest.TestCase):
     def test_start_page_steps_use_plain_words(self):
         # Walkthrough rule 7 (docs/style.md): the steps a person follows avoid technical words.
         t = read(ROOT, "docs", "start.md")
-        steps = t.split("## Steps", 1)[1].split("\n## ", 1)[0]
+        steps = t.split("## Three simple steps", 1)[1].split("\n## ", 1)[0]
         steps = re.sub(r"\{\{.*?\}\}", "", steps)
         numbered = re.split(r"(?m)^\d+\. \*\*", steps)[1:]
         self.assertGreaterEqual(len(numbered), 3)
