@@ -15,16 +15,16 @@ Working style, the roles, documents, edits, and the setup and lessons skills are
 
 ## What needs translating
 
-The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across.
+The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across. One file or database for each area is fine: keep the same field names and date format in all of them.
 
 | In Obsidian | In a spreadsheet | In another notes app |
 |---|---|---|
-| A vault | One spreadsheet file | A notebook or top-level folder |
-| A folder for each kind of record | One tab for each kind of record | A folder or tag for each kind |
+| A vault | One spreadsheet file, or one for each area | A notebook or top-level folder, or one for each area |
+| A folder for each kind of record | One tab for each kind of record | A folder, tag or database for each kind |
 | A note | A row | A note |
 | Properties at the top of a note | Columns | Whatever fields it has, or a line at the top |
 | `fields.md`, the list of every field | A "fields" tab: each column, its type, its allowed values | A note with the same list |
-| A link between notes | An ID or name in a column, with a lookup | A link, if the app has them |
+| A link between notes | An ID or name in a column, with a lookup (across files too) | A link or relation, if the app has them |
 | A Bases view | A filter view or a pivot table | A saved search or filter |
 | A formula in a base | A formula in a column | Usually none; keep the numbers in a sheet |
 | A dashboard | Charts on a summary tab | Often none |
