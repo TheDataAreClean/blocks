@@ -7,6 +7,15 @@ order: 15
 
 What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. You can follow along with the [feed](/changelog/rss.xml).
 
+## 0.5.0 · 2026-12-07
+
+*blocks* now tells you when a skill has changed, and shows how current each one is.
+
+### Added
+
+- **Update notices.** Once per chat, your assistant tells you in one line if a skill you use has a newer version, and you can ask it to update your instructions.
+- **Skill health.** A page that lists every skill's level, version, status and last review date, so you can see how current each one is.
+
 ## 0.4.0 · 2026-12-03
 
 *blocks* now starts from your role, and helps you set simple rules for how your files are named.

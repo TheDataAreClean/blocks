@@ -6,22 +6,15 @@ Rules:
 - One idea per bullet. Start with a verb. Add a short reason after a dash if it isn't obvious.
 - Version numbers: a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until the first full release, 1.0.0.
 
-**Next (0.4.x)**
+**Next (0.5.x)**
 - Test the plugin in Claude Code and the connector in Claude and ChatGPT
 - List the plugin in the Claude plugin directory, once tested (steps in `mcp/LISTING.md`)
 - List the connector in the ChatGPT directory: needs identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (steps in `mcp/LISTING.md`)
 - Keep trimming `setup` (about 840 words, with the chat-mode recipe and role bundles in `setup/templates/`) and `working-style` (about 850), whose `In short` is pasted into everyone's instructions
 - Review the skills over 700 words (`writer`, `notes-practice`, `notes-maintenance`, `vault-setup`) for reference material that belongs in `templates/`; no skill is over the 900-word cap, and the cap is checked
+- A feed per skill
 - Per-page "copy as plain text" button
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
-
-**0.5.0: stay current**
-- Update notice, once, when a skill in use has a new version (builds on `skills.json`)
-- A feed per skill
-- Tag `CHANGELOG.md` entries as public
-- Skill health page built from frontmatter (version, reviewed date, status, open lessons), and a learnings digest showing skills with the most open lessons or overdue reviews
-- Build checks beyond links: fail on skills over a page, missing sections, or skills missing from the catalogue
-- `localhost.sh` warns when the served copy is older than `site/`
 
 **0.6.0: easier to start**
 - Shorter phone setup: three questions, then one paste
