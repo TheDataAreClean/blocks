@@ -10,7 +10,6 @@ Things that might come next, grouped by the version they could land in. These ar
 ## Next
 
 - **Test the plugin and the connector** in more assistant apps, then submit them to the app directories.
-- **Shorter skills.** The longest skills and the setup are being cut toward a page each.
 - **A changelog feed per skill**, so you can follow only the skills you use.
 - **A "copy as plain text" button** on every page. The plain-text pages stay available everywhere.
 

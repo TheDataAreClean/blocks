@@ -1,9 +1,9 @@
 ---
-title: Style
+title: Design system
 description: The fonts, colours, spacing and parts this site is made from, read from the stylesheet when the site is built.
 order: 13
 ---
-# Style
+# Design system
 
 The tokens and components this site is built from. Every value on this page is read from `tokens.css` when the site is built, so it can't drift from the real thing, and the build stops if text contrast falls under 4.5:1. How to write each component is on the [reference](reference.md) page.
 

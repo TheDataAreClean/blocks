@@ -24,7 +24,7 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
 - [Stuck?](stuck.md): the common snags when setting up.
-- [Reference](reference.md) and [Style](style.md): the standard and the design rules.
+- [Reference](reference.md) and [Design system](style.md): for contributors, how pages are written and how the site looks.
 - [Skill health](skill-health.md): each skill's version, status and review date.
 - [Future ideas](roadmap.md): what might come next.
 - [Changelog](changelog.md): what changed in each version.

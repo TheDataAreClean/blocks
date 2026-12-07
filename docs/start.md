@@ -14,8 +14,10 @@ Give your assistant a short set of instructions once, and it works your way in e
 
 {{prompt}}
 
-3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours. You should see one question at a time, each starting with where you are, like "Step 3 of 6". Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in.
-4. **Paste the block it gives you** into your project's instructions. You should see a box for instructions, with your block in it. Scroll to the end: the last lines should be about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it. Then start a new chat there and try one small real task.
+3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours. You should see one question at a time, each starting with where you are, like "Step 3 of 6".
+4. **Choose your check-in.** Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in. You should see the choices, such as weekly or monthly.
+5. **Paste the block it gives you** into your project's instructions. You should see a box for instructions, with your block in it.
+6. **Check nothing was cut off.** Scroll to the end of the box. You should see last lines about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it. Then start a new chat there and try one small real task.
 
 If something looks different, or you are stuck, see [Stuck?](stuck.md).
 
@@ -27,11 +29,11 @@ If it can't open the link, copy the short setup text and send that instead. It c
 
 The steps above need nothing installed. If your assistant can add a plugin or a connector, you can have the skills available that way instead, and still say "set me up" to build your profile.
 
-- **A plugin.** For an assistant that reads the open Agent Skills format. Run `/plugin marketplace add TheDataAreClean/blocks`, then `/plugin install blocks@blocks`.
-- **A connector.** For a chat app that supports them. Add `https://mcp.blocks.thedataareclean.com/mcp` as a custom connector, with no sign-in.
+- **A plugin,** for an assistant that reads the open Agent Skills format.
+- **A connector,** for a chat app that supports them. No sign-in.
 - **A download.** [`blocks-skills.zip`](/blocks-skills.zip) holds every skill in one file.
 
-Details, and what each one can and can't see, are on [Connect your tools](connect.md).
+The commands and the connector address, and what each one can and can't see, are on [Connect your tools](connect.md).
 
 ## Words to remember
 
@@ -46,7 +48,7 @@ Details, and what each one can and can't see, are on [Connect your tools](connec
 
 ## Keep it somewhere
 
-Once your setup feels settled, say "export my setup" and save it where you'll find it again. I keep mine in [Obsidian](https://obsidian.md), a free notes app that stores plain text files on your own device. Any notes app or spreadsheet works too; see [other tools](other-tools.md).
+Once your setup feels settled, say "export my setup" and save it where you'll find it again. Any notes app or spreadsheet works. I keep mine in Obsidian; see [where to keep it](faq.md) and [other tools](other-tools.md).
 
 ## On a computer, or a developer?
 

@@ -354,7 +354,8 @@ def site_href(target):
 GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here lands in "More")
     ("Start", ["index", "start", "set-up-yourself", "connect", "examples"]),
     ("How it works", ["principles", "strictness", "skills", "how-it-learns", "other-tools"]),
-    ("Help and reference", ["faq", "stuck", "reference", "style", "skill-health"]),
+    ("Help", ["faq", "stuck", "skill-health"]),
+    ("For contributors", ["reference", "style"]),
     ("Project", ["changelog", "roadmap", "privacy", "terms"]),
 ]
 
@@ -1024,14 +1025,25 @@ def changelog_rss(p):
 def skill_health_md(skills):
     """A markdown table of every skill's level, version, status and review date. Dates come from the skills, never from today, so the build stays the same."""
     import datetime
-    rows = ["| Skill | Level | Version | Status | Last reviewed | Review due |", "|---|---|---|---|---|---|"]
-    for s in sorted(skills, key=lambda x: (x["cat"], x["name"])):
-        try:
-            due = (datetime.date.fromisoformat(s["reviewed"]) + datetime.timedelta(days=90)).isoformat()
-        except ValueError:
-            due = ""
-        rows.append(f"| [{s['name']}](skills/{s['name']}.md) | {s['level'] or ''} | {s['version']} | {s['status'] or 'active'} | {s['reviewed']} | {due} |")
-    return "\n".join(rows)
+    out = []
+    order = {c: i for i, c in enumerate(ORDER)}
+    ordered = sorted(skills, key=lambda x: (order.get(x["cat"], 99), x["name"]))
+    labels = []
+    for s in ordered:
+        if group_of(s) not in labels:
+            labels.append(group_of(s))
+    for label in labels:
+        out += [f"## {label}", "", "| Skill | Level | Version | Status | Reviewed | Review by |", "|---|---|---|---|---|---|"]
+        for s in ordered:
+            if group_of(s) != label:
+                continue
+            try:
+                due = (datetime.date.fromisoformat(s["reviewed"]) + datetime.timedelta(days=90)).isoformat()
+            except ValueError:
+                due = ""
+            out.append(f"| [{s['name']}](skills/{s['name']}.md) | {s['level'] or ''} | {s['version']} | {s['status'] or 'active'} | {s['reviewed']} | {due} |")
+        out.append("")
+    return "\n".join(out)
 
 
 def widgets(skills, start_text, dc=False):
