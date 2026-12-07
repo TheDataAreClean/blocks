@@ -4,10 +4,10 @@ description: "Use when I am managing people or work: preparing a 1:1, a decision
 license: CC-BY-4.0
 metadata:
   category: roles
-  status: draft
+  status: active
   level: 1
-  version: 1
-  reviewed: 2026-12-03
+  version: 2
+  reviewed: 2026-12-07
   plain: "Prepare a 1:1, decision or update from your notes, and list open loops. You write the message."
   try: "Here are my notes on my team this week. List the open loops and what I should raise in Friday's 1:1. I'll write the message."
 ---

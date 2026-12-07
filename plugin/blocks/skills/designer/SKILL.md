@@ -4,10 +4,10 @@ description: "Use when I am designing something and want it checked against my b
 license: CC-BY-4.0
 metadata:
   category: roles
-  status: draft
+  status: active
   level: 1
-  version: 1
-  reviewed: 2026-12-03
+  version: 2
+  reviewed: 2026-12-07
   plain: "Check your design against your brief and audience, and mark gaps. You make the design."
   try: "Here is my brief and a description of my layout. Mark where it misses the brief or the audience. I'll fix it."
 ---

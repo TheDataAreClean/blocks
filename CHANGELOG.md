@@ -11,6 +11,10 @@ What changed in the skills and the site, newest first.
 6. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice; if one is worth telling readers, it goes in the public entry of the next minor or major release, never under the patch. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 7. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
 
+## Unreleased
+
+- Changed `student`, `designer`, `manager` and `workspace-rules` (each version 2, reviewed 2026-12-07) from draft to active, at the owner's request.
+
 ## v0.4.0 (2026-12-03)
 
 - Changed `notes-maintenance` (version 6, 844 to about 660 words): the monthly check now starts with my workspace rules (`workspace-rules`), listing what breaks by rule number and proposing renames as a list that waits for my yes, and falls back to the generic name, field and structure checks where my rules don't cover something. The Obsidian, spreadsheet and other-notes-app checks moved to `notes-maintenance/templates/`, and repeated lines in Rhythm, In short and Report were merged. A sentence comparison found only merged or reworded lines, nothing dropped.
