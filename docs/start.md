@@ -14,10 +14,9 @@ Give your assistant a short set of instructions once, and it works your way in e
 
 {{prompt}}
 
-3. **Answer its questions.** What you do, how you like answers, which jobs you want help with. Say "skip" to pass on any. It may show a made-up sample so you can see how much detail helps. The sample is never saved as yours. You should see one question at a time, each starting with where you are, like "Step 3 of 6".
-4. **Choose your check-in.** Near the end it explains "log that" and the check-in, and lets you choose how often you want a check-in. You should see the choices, such as weekly or monthly.
-5. **Paste the block it gives you** into your project's instructions. You should see a box for instructions, with your block in it.
-6. **Check nothing was cut off.** Scroll to the end of the box. You should see last lines about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it. Then start a new chat there and try one small real task.
+3. **Answer its questions, one at a time.** Say "skip" to pass on any. You should see "Step 3 of 6" and so on, and near the end a choice of how often you want a check-in.
+4. **Paste the block it gives you** into your project's instructions. You should see your block in the instructions box, and its last lines should be about "log that" and "check in". If they are missing, the box cut your block off, so tell your assistant and it will shorten it.
+5. **Start a new chat in that project** and try one small real task. You should see it answer your way, with no setup questions.
 
 If something looks different, or you are stuck, see [Stuck?](stuck.md).
 
