@@ -387,7 +387,10 @@ def nav_html(docs, skills, cur):
 def head_meta(p, cur_url, web=False):
     """Title (blocks · Page), description, canonical URL and the tags that give a link a preview card."""
     name = p.get("name", "")
-    ttl = "blocks · " + p["title"]
+    if not web and cur_url.startswith("docs/"):
+        ttl = "blocks · Docs" if cur_url == "docs/index.html" else "blocks · Docs · " + p["title"]  # every docs page: blocks · Docs · Page
+    else:
+        ttl = "blocks · " + p["title"]
     # a website page also exists under /docs/; the website copy is the canonical one
     canon_src = "/" + (p["url"] if web or name in SITE_PAGES else cur_url)
     if not web and name in SITE_PAGES:

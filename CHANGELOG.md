@@ -14,6 +14,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.5.0 (2026-12-07)
 
+- Changed the page title of every docs page to `blocks · Docs · Page` (and `blocks · Docs` for the docs overview), in `web/build.py` `head_meta`; the website pages keep `blocks · Page`. Preview cards and the JSON-LD name follow.
 - Changed `docs/start.md` to five steps (open the app, send the message, answer, paste and check, start a new chat), each one action with what you should see. The made-up sample, the check-in choice and skipping moved to a new last section of `docs/stuck.md`. No rule or warning removed; the cut-off check stays in the paste step.
 - Reworded the `docs/other-tools.md` table: a vault can be one file or one for each area, kinds can be databases, links can run across files, plus a line saying one area can have several sheets or documents, with two habits: the same field names and date format everywhere, and each kind of record kept in one place and linked by an ID or name.
 - Tidied `docs/other-tools.md` (about 40 words: a repeated "adapt it yourself" sentence, two filler sentences, a restated conclusion) and `docs/start.md` (the "check in" row now points to How it improves, which already lists what a check-in covers). `docs/how-it-learns.md` reviewed and left as is. No rule, step, warning, number or link removed.
