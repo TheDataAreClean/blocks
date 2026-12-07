@@ -21,9 +21,6 @@ What changed in the skills and the site, newest first.
 - Added tags to this file: a line meant for the public changelog starts `- [public] `. From 0.5.0 on, `scripts/check-docs.py` fails on a malformed tag, on a public release entry above 0.4.0 with no tagged line behind it, and on a minor release with no public entry. `python3 scripts/check-docs.py --public` lists the tagged lines still waiting for the next public entry. Released entries are not edited, so 0.4.0 and older carry no tags.
 - Changed `scripts/check-docs.py` to check more than links: every skill needs In short first and Example, Done when and Avoid last, in that order; frontmatter must have a description starting "Use ", plain, try, a whole-number version, a past review date and a status of active, draft or retired; every file in a skill's `templates/` must be linked from its SKILL.md; `docs/strictness.md` must list each skill at its own level; and `WEB_EXAMPLES` and `LITE_CORE` must name real skills. No skill failed any of these.
 - Added a stale-copy warning to `web/localhost.sh`: `status` and the new `check` command warn when the served copy in `~/.blocks-preview` is older than `site/`, or `site/` is older than `docs`, `web` or `library`, and say to run `sh web/localhost.sh sync`.
-
-## Unreleased
-
 - Changed `student`, `designer`, `manager` and `workspace-rules` (each version 2, reviewed 2026-12-07) from draft to active, at the owner's request.
 
 ## v0.4.0 (2026-12-03)
