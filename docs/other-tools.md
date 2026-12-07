@@ -15,7 +15,7 @@ Working style, the roles, documents, edits, and the setup and lessons skills are
 
 ## What needs translating
 
-The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across. One file or database for each area is fine: keep the same field names and date format in all of them.
+The notes skills (vault setup, data and views, plugins and themes, notes maintenance, backup and sync, move notes) use Obsidian as the example. Vault setup and plugins and themes lean on it most; the others are general. Tell your assistant where you keep things ("I use a Google Sheet, translate the Obsidian parts") and it can map them across. One area can have several sheets or documents, and one file or database for each area is fine. Two habits keep it tidy: use the same field names and date format everywhere, and keep each kind of record in one place, linked by an ID or name.
 
 | In Obsidian | In a spreadsheet | In another notes app |
 |---|---|---|
