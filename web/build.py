@@ -763,7 +763,7 @@ def bands(h, name):
             def lead(m):  # a list where every item starts with a bold title becomes tiles (bullets) or steps (numbers)
                 tag, inner = m.group(1), m.group(2)
                 items = re.findall(r"<li>(.*?)</li>", inner, re.S)
-                if len(items) >= 2 and all(i.lstrip().startswith("<strong>") for i in items):
+                if len(items) >= (1 if tag == "ol" else 2) and all(i.lstrip().startswith("<strong>") for i in items):
                     return m.group(0).replace(f"<{tag}", f"<{tag} class={'facts' if tag == 'ul' else 'steps'}", 1)
                 return m.group(0)
             sec = re.sub(r"<(ul|ol)(?: start=\d+)?>(.*?)</\1>", lead, sec, flags=re.S)
