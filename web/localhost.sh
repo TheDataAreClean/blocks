@@ -2,7 +2,8 @@
 # Keep the local preview running in the background on macOS, on port 8000.
 #   sh web/localhost.sh install     build, copy, and start it now and at every login
 #   sh web/localhost.sh sync        build again and refresh the copy (run this after changes)
-#   sh web/localhost.sh status      check that every page answers
+#   sh web/localhost.sh status      check that every page answers, and warn if the copy is stale
+#   sh web/localhost.sh check       only the stale-copy warning
 #   sh web/localhost.sh log         show what it printed
 #   sh web/localhost.sh uninstall   stop it and remove it
 # The background service serves a copy of site/ kept in ~/.blocks-preview, outside iCloud, because macOS
@@ -30,6 +31,22 @@ sync_copy() {
   cp -R "$ROOT/site/." "$HOMEDIR/site/" || exit 1
   # drop pages that no longer exist
   (cd "$HOMEDIR/site" && find . -type f | while read -r f; do [ -e "$ROOT/site/$f" ] || rm -f "$f"; done)
+}
+
+# Warn when the served copy, or site/ itself, is older than the files it is built from.
+stale_check() {
+  stale=0
+  newer() {   # newer <dir> <reference file>: is any real file under <dir> newer than the reference?
+    [ -e "$2" ] || return 0
+    [ -n "$(find "$1" -type f -newer "$2" ! -name .DS_Store ! -path '*/__pycache__/*' 2>/dev/null | head -n 1)" ]
+  }
+  if newer "$ROOT/docs" "$ROOT/site/index.html" || newer "$ROOT/web" "$ROOT/site/index.html" || newer "$ROOT/library" "$ROOT/site/index.html"; then
+    echo "Warning: site/ is older than docs, web or library. Run: sh web/localhost.sh sync"; stale=1
+  fi
+  if [ -d "$HOMEDIR/site" ] && newer "$ROOT/site" "$HOMEDIR/site/index.html"; then
+    echo "Warning: the served copy is older than site/. Run: sh web/localhost.sh sync"; stale=1
+  fi
+  return $stale
 }
 
 case "$1" in
@@ -62,7 +79,12 @@ EOF
     launchctl kickstart -k "$DOM/$LABEL" >/dev/null 2>&1   # restart, so a changed serve.py takes effect
     echo "Refreshed. Reload the page."
     ;;
+  check)   # only the stale-copy warning, no network (used by the tests)
+    stale_check
+    exit $?
+    ;;
   status)
+    stale_check
     for u in / /start/ /principles/ /examples/ /style/ /reference/ /docs/ /docs/skills/; do
       printf "%-14s" "$u"; curl -s -m 3 -o /dev/null -w "%{http_code}\n" "http://localhost:$PORT$u"
     done
@@ -77,6 +99,6 @@ EOF
     echo "Removed."
     ;;
   *)
-    echo "Usage: sh web/localhost.sh install | sync | status | log | uninstall"
+    echo "Usage: sh web/localhost.sh install | sync | status | check | log | uninstall"
     ;;
 esac

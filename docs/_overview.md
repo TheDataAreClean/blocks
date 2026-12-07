@@ -21,6 +21,7 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 
 - [Skills](skills.md): every skill, grouped by job.
 - [Strictness levels](strictness.md): how much each skill will do for you.
+- [Skill health](skill-health.md): each skill's version, status and review date.
 - [Other tools](other-tools.md): using it outside Obsidian.
 - [Questions](faq.md): privacy, cost and what if it goes wrong.
 - [Stuck?](stuck.md): the common snags when setting up.

@@ -50,7 +50,7 @@ def load():
                     rel = os.path.relpath(os.path.join(root, n), sdir)
                     files[rel] = open(os.path.join(root, n), encoding="utf-8").read()
             skills.append(dict(name=name, category=cat, description=f("description"), plain=f("plain"), tryit=f("try"),
-                               version=int(f("version") or 1), reviewed=f("reviewed"), level=int(f("level") or 0), level_label=LEVELS.get(int(f("level") or 0), ""), files=files))
+                               version=int(f("version") or 1), reviewed=f("reviewed"), status=f("status") or "active", level=int(f("level") or 0), level_label=LEVELS.get(int(f("level") or 0), ""), files=files))
     return skills
 
 

@@ -18,7 +18,7 @@ This is a small toolkit, shared as is. Changes that keep it small, plain and hon
 
 1. Edit its `SKILL.md`.
 2. Bump `version` and set `reviewed` in its frontmatter.
-3. Add a line to `CHANGELOG.md`. Patch releases (0.2.1) never go in the public changelog on the site (`docs/changelog.md`); only selected items from minor and major releases do. A key change made in a patch that readers should know about goes into the public entry of the next minor or major release instead.
+3. Add a line to `CHANGELOG.md`. Patch releases (0.2.1) never go in the public changelog on the site (`docs/changelog.md`); only selected items from minor and major releases do. A key change made in a patch that readers should know about goes into the public entry of the next minor or major release instead. Tag lines that readers should hear about with `- [public] ` (from 0.5.0); `python3 scripts/check-docs.py --public` lists them at release time.
 4. Run `python3 scripts/build-packs.py` so the plugin and server data follow.
 
 Rules for skills (original work only, no app or model names, one named recommendation) are in `AGENTS.md`.

@@ -409,6 +409,63 @@ class Repo(unittest.TestCase):
         r = subprocess.run(["git", "status", "--porcelain", "site"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.stdout.strip(), "", "site/ is stale; run python3 web/build.py")
 
+    def test_localhost_warns_when_copy_is_stale(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, ".blocks-preview", "site"))
+            idx = os.path.join(home, ".blocks-preview", "site", "index.html")
+            open(idx, "w").close()
+            run = lambda: subprocess.run(["sh", os.path.join(ROOT, "web", "localhost.sh"), "check"],
+                                         env={**os.environ, "HOME": home}, capture_output=True, text=True)
+            os.utime(idx, (0, 0))
+            self.assertIn("served copy is older than site/", run().stdout)
+            os.utime(idx, None)
+            self.assertNotIn("served copy is older", run().stdout)
+
+    def test_skill_health_digest(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as lib:
+            d = os.path.join(lib, "core", "demo")
+            os.makedirs(d)
+            open(os.path.join(d, "SKILL.md"), "w").write("---\nname: demo\nmetadata:\n  version: 3\n  reviewed: 2026-01-01\n  status: draft\n---\n# demo\n")
+            rows = "\n".join(f"| 2026-02-0{i} | open | x | y |" for i in range(1, 4)) + "\n| 2026-02-09 | applied (v2) | x | y |"
+            open(os.path.join(d, "learnings.md"), "w").write("| Date | Status | What | Change |\n|---|---|---|---|\n" + rows + "\n")
+            out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "skill-health.py"), "--library", lib, "--today", "2026-06-01"],
+                                 capture_output=True, text=True).stdout
+            self.assertIn("demo (version 3): 3 open", out)
+            self.assertIn("demo (version 3): 151 days", out)
+            self.assertIn("Drafts: 1", out)
+
+    def test_skill_health_page_lists_every_skill(self):
+        page = read(SITE, "docs", "skill-health.md")
+        for cat, name, d, fm, act in active():
+            self.assertIn(f"[{name}](skills/{name}.md)", page)
+            v = re.search(r"^\s*version:\s*(\d+)", fm, re.M).group(1)
+            self.assertRegex(page, rf"\[{re.escape(name)}\]\(skills/{re.escape(name)}\.md\) \|[^\n]*\| {v} \|")
+
+    def test_skills_json_and_start_pages_carry_versions(self):
+        data = json.loads(read(SITE, "skills.json"))
+        by = {s["name"]: s for s in data["skills"]}
+        start = read(SITE, "start.md")
+        for cat, name, d, fm, act in active():
+            v = int(re.search(r"^\s*version:\s*(\d+)", fm, re.M).group(1))
+            self.assertEqual(by[name]["version"], v)
+            self.assertIn(by[name]["status"], ("active", "draft"))
+            if f"<!-- skill: {name} " in start:
+                self.assertIn(f"<!-- skill: {name} | version {v} |", start)
+        self.assertIn("skills.json", start)
+
+    def test_setup_block_checks_versions(self):
+        t = read(ROOT, "library", "meta", "setup", "templates", "chat-mode.md")
+        for needle in ("Skill versions:", "skills.json", "newer version", "Don't repeat it for the same version"):
+            self.assertIn(needle, t)
+
+    def test_public_changelog_tags(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check-docs.py"), "--public"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        for line in r.stdout.splitlines():
+            self.assertTrue(line.startswith("- [public] "))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
