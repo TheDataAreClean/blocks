@@ -16,6 +16,7 @@ What changed in the skills and the site, newest first.
 
 ## v0.6.0 (2026-12-13)
 
+- Added six roadmap ideas from the atoms and blocks review to `FUTURE.md` and `docs/roadmap.md`: sources on the design pages and `researcher`, keyboard, focus and colour-cue checks, one tool-name rule, a renamed-from field (0.7.0), a shared rules page and multi-vault guidance in `setup` (0.8.0), and an add-on size rule and trimming method under the add-on convention.
 - Changed the docs Changelog page's "On this page" list to one entry per version, without the repeated "Added" sub-headings (`web/build.py`).
 - [public] Added `docs/accessibility.md` (Project group, linked from the docs overview, share image drawn): the 7:1 and 4.5:1 contrast rules, what the build checks, and what is not checked yet (screen reader, axe scan, full keyboard walk).
 - [public] Added a "Copy as plain text" button above the previous and next links on every docs page; it fetches the page's `.md` and copies it (`web/build.py`, `web/assets/site.js`).

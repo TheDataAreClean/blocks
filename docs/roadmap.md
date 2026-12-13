@@ -14,14 +14,18 @@ Things that might come next, grouped by the version they could land in. These ar
 
 ## 0.7.0: tooling
 
-- **A sources register** with a check that its external links still work.
-- **An accessibility check** that runs on every build.
+- **A sources register** with a check that its external links still work, and sources named on the design and style pages and in the researcher skill.
+- **An accessibility check** that runs on every build, including keyboard focus, touch size and colour never being the only cue.
+- **One rule for naming tools**, kept in one list that the build checks.
+- **A record of old skill names** when a skill is renamed.
 - **Regression prompts for each skill**, so a change to a skill is tested against fixed examples before it ships.
 - **A product lens**: who each page and skill is for, checked against what ships.
 
 ## 0.8.0: a personal layer
 
 - **A page on the personal layer**: what stays with you and what comes from blocks.
+- **One page for the shared rules** (levels, the named yes, the original-work rule) that other projects can link to.
+- **Guidance for more than one vault** in setup.
 - **A checklist for moving a personal skill into blocks**, once the approach has proved itself on the writer skill.
 
 ## 1.0.0: ready for others

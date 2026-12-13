@@ -14,15 +14,19 @@ Rules:
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
 
 **0.7.0: tooling**
-- A sources register with an external link check, so dead or moved links are found before readers find them
-- An accessibility check (axe) in the Playwright step of the build
+- A sources register with an external link check, so dead or moved links are found before readers find them, and a Sources section in `DESIGN.md`, `docs/style.md`, `working-style` and `researcher` (only one skill cites a source today)
+- An accessibility check (axe) in the Playwright step of the build, with checks beside it for the skip link, focus outline, 44px targets and colour never being the only cue, which `DESIGN.md` claims and no script tests
+- One tool-name rule: the check reads a single list of allowed places (adapter notes, tool-fixed files) in place of today's wide exemptions. Agree the list first
+- A renamed-from field, so `scripts/retired-names.txt` records what a renamed skill used to be called
 - Regression prompts: two or three fixed prompts for each skill with the expected behaviour, run after every skill edit, so a proposed change is checked before it ships. This closes the lessons, change, check, health loop
 - Name the lesson behind each skill change in `CHANGELOG.md`
 - A product lens: a short note of who each page and skill is for, checked against what ships
 
 **0.8.0: a personal layer**
 - A page that explains the personal layer: what stays on the person's side and what comes from blocks
-- A promote-to-blocks checklist in `new-skill`, for moving a personal skill into the core set. It uses the add-on convention only after atoms has proved it on `writer`
+- One public page for the shared rules (levels, the named yes, the original-work rule, categories) that other repos link to instead of copying, with a check that fails when a skill another repo depends on is renamed or retired
+- Guidance in `setup` for more than one vault
+- A promote-to-blocks checklist in `new-skill`, for moving a personal skill into the core set. It uses the add-on convention only after atoms has proved it on `writer`. If it is adopted: a whole-file size rule for add-ons (about 400 words) and a trimming method that deletes nothing, by listing every rule before and after and comparing the skill's example answers
 
 **1.0.0: gate**
 Before 1.0.0, all of these pass:
