@@ -13,10 +13,11 @@ d.querySelectorAll('.btn:has(.t2)').forEach(function(b){b.onclick=function(){if(
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var inp=$('.search input'),res=$('.results'),sb=$('.searchbtn'),box=$('.sbox'),idx=null;if(inp&&res&&sb&&box){
 function load(cb){if(idx)return cb();fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb()}).catch(function(){})}
+function hl(t,w){var h=esc(t);w.forEach(function(x){if(!x)return;var r=new RegExp('('+esc(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(r,function(m,a,o,s){var pre=s.lastIndexOf('<',o),post=s.lastIndexOf('>',o);var am=s.lastIndexOf('&',o),sc=s.lastIndexOf(';',o);return pre>post||am>sc?m:'<mark>'+m+'</mark>'})});return h}
 function snip(p,w){var x=p.x,l=x.toLowerCase(),k=-1;for(var i=0;i<w.length;i++){var j=l.indexOf(w[i]);if(j>=0&&(k<0||j<k))k=j}if(k<0)return p.d;var a=Math.max(0,k-40),e=Math.min(x.length,k+90);return(a?'… ':'')+x.slice(a,e).trim()+(e<x.length?' …':'')}
 function find(){var q=inp.value.trim().toLowerCase();if(!q){res.classList.remove('on');res.innerHTML='';return}
 var w=q.split(/\s+/),out=[];idx.forEach(function(p){var h=(p.t+' '+p.x).toLowerCase(),s=0;for(var i=0;i<w.length;i++){if(h.indexOf(w[i])<0){s=-1;break}s+=p.t.toLowerCase().indexOf(w[i])>=0?5:1}if(s>0)out.push([s,p])});
-out.sort(function(a,b){return b[0]-a[0]});res.innerHTML=out.slice(0,8).map(function(o){var p=o[1];return '<a href="'+esc(p.u)+'">'+esc(p.t)+'<small>'+esc(snip(p,w))+'</small></a>'}).join('')||'<p class=muted style="margin:0;padding:var(--s3)">No matches</p>';res.classList.add('on')}
+out.sort(function(a,b){return b[0]-a[0]});res.innerHTML=out.slice(0,8).map(function(o){var p=o[1];return '<a href="'+esc(p.u)+'">'+esc(p.t)+'<small>'+hl(snip(p,w),w)+'</small></a>'}).join('')||'<p class=muted style="margin:0;padding:var(--s3)">No matches</p>';res.classList.add('on')}
 function openS(){box.hidden=false;sb.setAttribute('aria-expanded',true);d.body.classList.remove('menu');if(mb)mb.setAttribute('aria-expanded',false);load(function(){});inp.focus();inp.select()}
 function closeS(back){box.hidden=true;sb.setAttribute('aria-expanded',false);res.classList.remove('on');if(back)sb.focus()}
 sb.onclick=function(){box.hidden?openS():closeS(true)};

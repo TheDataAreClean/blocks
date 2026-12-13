@@ -14,7 +14,7 @@ Easier to read, easier to search, and a clearer editing skill.
 ### Added
 
 - **Copy as plain text.** Every docs page has a button that copies the page as plain text, ready to paste into any assistant.
-- **Search that shows the line.** Results show the sentence where your words appear, not just the page summary.
+- **Search that shows the line.** Results show the sentence where your words appear, with your words picked out, not just the page summary.
 - **An accessibility page.** It says how readable the site is, the contrast rules it keeps, and what has not been checked yet.
 - **A copy option for the install command**, for tools that don't follow links.
 
