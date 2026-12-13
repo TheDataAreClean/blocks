@@ -3,6 +3,7 @@
 What changed in the skills and the site, newest first.
 
 ## Rules
+0. **Versioning:** a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until 1.0.0. Patches stay out of the public changelog.
 1. **One line per change that matters:** skills added, changed, retired or renamed; rules; site structure or design. Not typo fixes.
 2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased`.
 3. **Start with a verb:** Added, Changed, Renamed, Retired, Removed, Fixed. Name the skill or file, and its new version.
@@ -12,6 +13,24 @@ What changed in the skills and the site, newest first.
 7. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice; if one is worth telling readers, it goes in the public entry of the next minor or major release, never under the patch. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 8. **Preflight does the generated parts.** `sh scripts/preflight.sh` rebuilds the packs, the MCP data and `site/`, and redraws any share image whose title or text changed; commit whatever it changes. Before a release, run `node scripts/screenshots.js` for the review in `web/presentation.md`.
 9. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
+
+## v0.6.0 (2026-12-13)
+
+- Added six roadmap ideas from the atoms and blocks review to `FUTURE.md` and `docs/roadmap.md`: sources on the design pages and `researcher`, keyboard, focus and colour-cue checks, one tool-name rule, a renamed-from field (0.7.0), a shared rules page and multi-vault guidance in `setup` (0.8.0), and an add-on size rule and trimming method under the add-on convention.
+- Changed the docs Changelog page's "On this page" list to one entry per version, without the repeated "Added" sub-headings (`web/build.py`).
+- [public] Added `docs/accessibility.md` (Project group, linked from the docs overview, share image drawn): the 7:1 and 4.5:1 contrast rules, what the build checks, and what is not checked yet (screen reader, axe scan, full keyboard walk).
+- [public] Added a "Copy as plain text" button above the previous and next links on every docs page; it fetches the page's `.md` and copies it (`web/build.py`, `web/assets/site.js`).
+- [public] Changed search to show the line around the first match instead of the page description, with the matched words in bold and underlined (`web/assets/site.js`, `web/assets/site.css`).
+- Changed `working-style` (v18, 850 to 791 words), `setup` (v22, 884 to 861) and `writer` (v20, 727 to 694): cut repeats, no rule changed. Moved reference material to `templates/` in `writer` (paragraph review format), `notes-practice` (v5, tool table, now 660 words) and `vault-setup` (v12, translation for other tools, now 613). No skill is over 861 words.
+- Ran the screenshot review (Home, How to start, Principles, Skills, Examples at 1200 and 375px) after the contrast change: countable rules pass, nothing clipped. Recorded in `web/presentation.md`.
+- Changed `docs/start.md` to point developers to `docs/set-up-yourself.md` for the install command, so it lives in one place. Wording of "helper" and "skill" was checked page by page: "helper" appears only in step text on `docs/stuck.md`, as the style rule allows, so nothing changed there.
+- Added three warnings (never failures) to `scripts/check-docs.py`: a skill past 90 days since its review, a skill that grew over 10% against the base branch, and a skill that changed while its `examples.md` did not.
+- Reworked the roadmap (`FUTURE.md`, `docs/roadmap.md`) after the atoms and blocks review: 0.6.0 small fixes, 0.7.0 tooling (now with regression prompts), 0.8.0 a personal layer, a 1.0.0 gate, and the older ideas under "Later". Documentation, adopt, chart-design and ux-design are listed as decided against.
+- Added the folder-to-group table to `docs/reference.md`, the versioning rule (rule 0) at the top of this file, and links to `CONTRIBUTING.md` and `DESIGN.md` in `README.md`.
+- [public] Added `--copy` to `library/install.sh`: copies skills instead of linking them and writes a `.gitignore` in the install folder. `docs/set-up-yourself.md` and `README.md` mention it.
+- [public] Changed secondary text to 7:1 contrast on both themes and surfaces (light `#53524D`, dark `#A8A6A0`, in `web/assets/tokens.css`). The build now fails under 7:1 for body and secondary text and under 4.5:1 for links, buttons and brick labels (`web/build.py`). Links keep the brand magenta (6.7:1 light, 5.1:1 dark). `DESIGN.md` says the palette differs from atoms on purpose.
+- [public] Changed `researcher` (v12): secondary sources are context, never a substitute for primary evidence, and the answer says when a claim rests on one.
+- [public] Changed `edit-text` (v9): Simplify cuts buzzwords and filler and names the specific thing; Proofread may reword a sentence that does not say what the person meant, keeping meaning, tone and formality.
 
 ## v0.5.0 (2026-12-07)
 

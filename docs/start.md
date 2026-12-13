@@ -51,7 +51,7 @@ Once your setup feels settled, say "export my setup" and save it where you'll fi
 
 Download the [folder](https://github.com/TheDataAreClean/blocks/archive/refs/heads/main.zip). It's plain text, so any editor opens it, and Obsidian is the nicest. If your assistant can work with folders, point it at this one and say "set me up".
 
-Developers: `./library/install.sh <skills folder>` links the skills into any agent that reads the open Agent Skills format. See the [README](https://github.com/TheDataAreClean/blocks).
+Developers: you can link or copy the skills into any agent that reads the open Agent Skills format. See [set it up yourself](set-up-yourself.md).
 
 ## For your AI assistant
 

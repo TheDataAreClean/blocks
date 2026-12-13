@@ -6,8 +6,8 @@ metadata:
   category: notes
   status: active
   level: 3
-  version: 11
-  reviewed: 2026-12-02
+  version: 12
+  reviewed: 2026-12-13
   plain: "Organise your notes: layout, names and fields. Obsidian, or adapt it to a sheet."
   try: "Help me organise my recipe notes, in Obsidian or a spreadsheet."
 ---
@@ -48,12 +48,7 @@ Ask only what is missing: Who is this vault for? What areas of life or work does
 - Set Homepage to open `home.md` (or `README.md`).
 
 ## Not using Obsidian
-The habits matter more than the app. Keep the ideas, and translate the names:
-- A vault is one spreadsheet file or notebook for one owner or audience. A top-level folder becomes a tab (spreadsheet) or folder (notes app), with a short README tab or note saying what it holds.
-- One tab per kind of record, one row per record, and the same column name meaning the same thing everywhere.
-- `fields.md` becomes a `fields` tab: each column, its type, its allowed values. Turn the lists into drop-downs.
-- Keep the naming rules (lowercase, unique names), ISO dates, and raw values with totals in formulas.
-- Skip what has no equivalent (`types.json`, themes, Homepage) and say so.
+The habits matter more than the app. Translate the names to tabs, columns and a `fields` tab, and say what has no equivalent: [the translation](templates/not-obsidian.md).
 
 ## Example
 My recipe notes. Proposed: a `recipes` folder with a `README.md`, names like `lentil soup`, fields `cuisine` and `time_minutes`. I answer yes to that exact list before anything is created.

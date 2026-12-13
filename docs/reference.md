@@ -165,6 +165,19 @@ Two pages are built into something you can filter and copy from, using plain mar
 
 Only `You say` is needed, and the others can be left out. `Skill` is the name of a skill; it adds a link to that skill's guide in the docs and isn't shown as text.
 
+## Skill folders and site groups
+
+Each folder in `library/` shows as one group on the Skills page and in the sidebar.
+
+| Folder | Group on the site |
+|---|---|
+| `core` | Always on |
+| `roles` | Roles |
+| `edits` | Tasks |
+| `documents` | Templates |
+| `notes` | Notes |
+| `meta` | Behind the scenes |
+
 ## Lists on website pages
 
 On website pages the build looks at lists and treats them differently by section.

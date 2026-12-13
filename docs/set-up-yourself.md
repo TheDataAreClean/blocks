@@ -36,7 +36,7 @@ Always or never: (sample) Always ask before changing my text. Never invent facts
 
 1. Download the [folder](https://github.com/TheDataAreClean/blocks/archive/refs/heads/main.zip), or clone it.
 2. Point your assistant at it. Agents that read `AGENTS.md` find their way from there.
-3. To link the skills into an agent's skills folder, run `./library/install.sh <folder>`. Add category names to install only some.
+3. To link the skills into an agent's skills folder, run `./library/install.sh <folder>`. Add category names to install only some, or `--copy` first to copy them instead of linking.
 4. Copy each `profile.example.md` to `profile.md` and fill it in. `profile.md` is ignored by git, so it stays yours.
 
 ## Keep it yours

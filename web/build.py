@@ -356,7 +356,7 @@ GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here la
     ("How it works", ["principles", "examples", "skills", "skill-health", "strictness", "how-it-learns", "other-tools"]),
     ("Help", ["faq", "stuck"]),
     ("For contributors", ["reference", "style"]),
-    ("Project", ["changelog", "roadmap", "privacy", "terms"]),
+    ("Project", ["changelog", "roadmap", "accessibility", "privacy", "terms"]),
 ]
 
 
@@ -441,6 +441,9 @@ def page(p, body, heads, docs, skills, seq):
         pv, nx = seq[i - 1] if i else None, seq[i + 1] if i + 1 < len(seq) else None
         pager = '<div class=pager>' + (f'<a href="/{pv["url"]}"><small>{icon("arrow_back")}Previous</small>{E_(pv["t"])}</a>' if pv else "<span></span>")
         pager += (f'<a class=next href="/{nx["url"]}"><small>Next{icon("arrow_forward")}</small>{E_(nx["t"])}</a>' if nx else "<span></span>") + "</div>"
+    md = "/start.md" if cur == "docs/start.html" else "/" + cur[:-5] + ".md" if cur.startswith("docs/") and cur.endswith(".html") else ""
+    plain = f'<p class=plainbtn><button class="btn" type=button data-md="{md}">{icon("content_copy")}{icon("check")}<span class=t>Copy as plain text</span><span class=t2>Copied</span></button></p>' if md else ""
+    pager = plain + pager
     toc = ""
     if len(heads) > 1:
         toc = "<aside class=toc aria-label='On this page'><b>On this page</b>" + "".join(
@@ -588,12 +591,13 @@ def ds_colour():
             bad.append(f"{c} {rl:.1f}/{rd:.1f}")
         out += (f'<div class=ds-sw><div class=ds-chip style="background:var(--{name});color:var(--{on})">Aa</div>'
                 f'<b>{c.capitalize()}</b><code>--{name}</code><span>light {rl:.1f}:1<br>dark {rd:.1f}:1</span></div>')
-    for lbl, bg, fg in [("Text on page", "bg", "tx"), ("Secondary on page", "bg", "tx2"), ("Secondary on surface", "bg2", "tx2"), ("Accent on page", "bg", "magenta")]:
+    for lbl, bg, fg in [("Text on page", "bg", "tx"), ("Text on surface", "bg2", "tx"), ("Secondary on page", "bg", "tx2"), ("Secondary on surface", "bg2", "tx2"), ("Accent on page", "bg", "magenta")]:
         rl, rd = ratio(light[bg], light[fg]), ratio(dark[bg], dark[fg])
-        if rl < 4.5 or rd < 4.5:
-            bad.append(f"{lbl} {rl:.1f}/{rd:.1f}")
+        floor = 4.5 if fg == "magenta" else 7.0  # body and secondary text: 7:1; links and accents: 4.5:1
+        if rl < floor or rd < floor:
+            bad.append(f"{lbl} {rl:.1f}/{rd:.1f} (needs {floor}:1)")
     if bad:
-        raise SystemExit("contrast below 4.5:1: " + ", ".join(bad))
+        raise SystemExit("contrast too low: " + ", ".join(bad))
     out += "</div>"
     return out
 
@@ -1223,6 +1227,7 @@ def main():
         if p["name"] == "changelog":
             body = changelog_body(p, urls)
             hd = h
+            heads[:] = [x for x in heads if x[0] == 2]  # one entry per version; the repeated "Added" headings stay out of the contents
             w("changelog/rss.xml", changelog_rss(p))
         elif p["name"] == "examples":
             pre, widget = examples_widget(hd)

@@ -28,7 +28,7 @@ It asks a few questions, one at a time, then gives you a block to paste into you
 
 **If your assistant can work with folders,** point it at this folder and say "set me up". Your profile is saved beside each skill.
 
-**Developers.** `./library/install.sh <skills folder>` links the skills into any agent that reads the open [Agent Skills](https://agentskills.io) format. Add categories to install only some: `./library/install.sh <folder> roles edits`. Agents that read `AGENTS.md` can work from this folder directly.
+**Developers.** `./library/install.sh <skills folder>` links the skills into any agent that reads the open [Agent Skills](https://agentskills.io) format. Add categories to install only some: `./library/install.sh <folder> roles edits`. Add `--copy` first to copy the skills instead of linking them (the folder is gitignored). Agents that read `AGENTS.md` can work from this folder directly. To change the site or the skills, see [CONTRIBUTING.md](CONTRIBUTING.md) and [DESIGN.md](DESIGN.md).
 
 ## Skills
 ✎ asks for a short profile.

@@ -6,8 +6,8 @@ metadata:
   category: roles
   status: active
   level: 2
-  version: 11
-  reviewed: 2026-12-03
+  version: 12
+  reviewed: 2026-12-13
   plain: "Look into something properly, with sources, and say how sure it is."
   try: "Does a short walk after meals help? Give me sources and say how sure they are. I'll write my own conclusion."
 ---
@@ -32,6 +32,7 @@ Builds on `working-style`. High bar for calling something true.
 
 ## Sources
 - Prefer primary sources: official documents, datasets, reports, laws, papers, transcripts.
+- Secondary sources (news, summaries, commentary) are context. Use them to find or understand the evidence, never as a substitute for it; say when a claim rests on one.
 - Weigh credibility, originality, recency, method, incentives and independent corroboration.
 - Cite every important claim with a link. Only cite what you used. Never make a claim look more certain than the evidence.
 - Use my notes first when relevant and cite them; say when internal evidence is thin.
