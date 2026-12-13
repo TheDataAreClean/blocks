@@ -1227,6 +1227,7 @@ def main():
         if p["name"] == "changelog":
             body = changelog_body(p, urls)
             hd = h
+            heads[:] = [x for x in heads if x[0] == 2]  # one entry per version; the repeated "Added" headings stay out of the contents
             w("changelog/rss.xml", changelog_rss(p))
         elif p["name"] == "examples":
             pre, widget = examples_widget(hd)

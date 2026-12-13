@@ -7,6 +7,7 @@ What changed in the skills and the site, newest first.
 1. **One line per change that matters:** skills added, changed, retired or renamed; rules; site structure or design. Not typo fixes.
 2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased
 
+- Changed the docs Changelog page's "On this page" list to one entry per version, without the repeated "Added" sub-headings (`web/build.py`).
 - Added `docs/accessibility.md` (Project group, linked from the docs overview, share image drawn): the 7:1 and 4.5:1 contrast rules, what the build checks, and what is not checked yet (screen reader, axe scan, full keyboard walk).
 - [public] Added a "Copy as plain text" button above the previous and next links on every docs page; it fetches the page's `.md` and copies it (`web/build.py`, `web/assets/site.js`).
 - [public] Changed search to show the line around the first match instead of the page description (`web/assets/site.js`).
