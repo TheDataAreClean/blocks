@@ -14,8 +14,7 @@ Rules:
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
 
 **0.6.0: small fixes**
-- Shipped in this release's work: `edit-text` Simplify and Proofread lines, the `researcher` source line, secondary text at 7:1 with a 7:1 build gate, `install.sh --copy`, review and growth warnings, search that shows the matching line, a copy-as-plain-text button, `setup` and `working-style` trimmed, the long skills' reference moved to `templates/`, the accessibility page, the page wording and screenshot review, the folder-to-group table on Reference, the versioning line in `CHANGELOG.md`, README links to `DESIGN.md` and `CONTRIBUTING.md` (delete these when 0.6.0 is cut)
-- Links stay at 4.5:1 for now (owner chose this on 2026-12-13 after comparing snapshots); revisit if the brand magenta changes
+- Cut 0.6.0 once the pull request is merged: `python3 scripts/release.py 0.6.0`, then write the public entry from the `[public]` lines (everything else planned for it is built; see `CHANGELOG.md` under Unreleased)
 
 **0.7.0: tooling**
 - A sources register with an external link check, so dead or moved links are found before readers find them
@@ -56,5 +55,6 @@ Before 1.0.0, all of these pass:
 - Translated pages and skills, keeping plain words plain
 
 **Decided against**
+- Holding links to 7:1 contrast. The brand magenta is 6.7:1 in light and 5.1:1 in dark, and meeting 7:1 would change it visibly. Links stay at 4.5:1 (owner, 2026-12-13); revisit only if the brand colour changes
 - A per-skill strictness setting, or any profile setting that loosens a level. The levels stay fixed as shipped in 0.3.0. Decided by the owner on 2026-12-03; do not add one in near versions
 - Adding `documentation`, `adopt`, `chart-design` or `ux-design` to blocks. They stay in atoms
