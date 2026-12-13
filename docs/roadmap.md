@@ -11,7 +11,6 @@ Things that might come next, grouped by the version they could land in. These ar
 
 - **Test the plugin and the connector** in more assistant apps, then submit them to the app directories.
 - **A changelog feed per skill**, so you can follow only the skills you use.
-- **A "copy as plain text" button** on every page. The plain-text pages stay available everywhere.
 
 ## 0.6.0: small fixes
 
@@ -19,6 +18,8 @@ Things that might come next, grouped by the version they could land in. These ar
 - **Sources kept in their place.** The researcher skill treats news and summaries as context, never as a substitute for the evidence itself.
 - **Easier-to-read text.** Secondary text gets a stronger colour in both light and dark, and the site build checks it.
 - **A copy mode for the install command**, for tools that don't follow links.
+- **Search that shows the matching line, a copy-as-plain-text button on every page, and an accessibility page.**
+- **Shorter skills.** The longest skills move reference material to separate pages.
 - **Warnings that keep skills in shape.** Overdue reviews, a skill growing too fast, and examples left behind after an edit are flagged on every build.
 
 ## 0.7.0: tooling
@@ -44,7 +45,7 @@ Before 1.0.0 the plugin and the connector must install cleanly on a machine that
 - **More assistant apps and editors**, a command-line helper, an embeddable setup button and an offline copy of the docs.
 - **Profile import and export**, and **multiple profiles** switched by name. Each stays a plain file you own and edit, and your assistant never picks one for you.
 - **A weekly review, a source checker and skill chaining.**
-- **An accessibility statement** and a contrast report page.
+- **A contrast report page.**
 - **Community skills**, **anonymous lessons** (opt-in) and **more languages.**
 
 ## Have an idea?

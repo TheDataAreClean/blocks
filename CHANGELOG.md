@@ -25,6 +25,9 @@ What changed in the skills and the site, newest first.
 - Added three warnings (never failures) to `scripts/check-docs.py`: a skill past 90 days since its review, a skill that grew over 10% against the base branch, and a skill that changed while its `examples.md` did not. `scripts/skill-health.py` already listed overdue reviews; the check now says so on every preflight.
 - Changed `docs/start.md` to point developers to `docs/set-up-yourself.md` for the install command (now with `--copy`), so the command lives in one place. Wording of "helper" and "skill" was checked page by page: "helper" appears only in `docs/stuck.md` step text, as the style rule allows, so no change was needed. The check-in contents stay on How it improves and Examples only.
 - Ran the screenshot review (Home, How to start, Principles, Skills, Examples at 1200 and 375px) after the contrast change: countable rules pass, nothing clipped. Recorded in `web/presentation.md`.
+- Changed search (`web/assets/site.js`) to show the line around the first match instead of the page description. Added a "Copy as plain text" button above the previous and next links on every docs page; it fetches the page's `.md` and copies it (`web/build.py`, `web/assets/site.js`).
+- Added `docs/accessibility.md` (in the Project group, linked from the overview): the 7:1 and 4.5:1 rules, what the build checks, and what is not checked yet. Share image drawn.
+- Changed `setup` (v+1, 884 to about 860 words) and `working-style` (v+1, 850 to about 790): removed repeats, no rule changed. Moved reference material to `templates/` in `notes-practice` (tool table, now 660 words), `vault-setup` (translation for other tools, 613) and `writer` (paragraph review format, 694). No skill is now over 860 words.
 
 ## v0.5.0 (2026-12-07)
 

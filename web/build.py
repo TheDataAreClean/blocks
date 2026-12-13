@@ -356,7 +356,7 @@ GUIDE_GROUPS = [  # the guide pages, in reading order (a page not listed here la
     ("How it works", ["principles", "examples", "skills", "skill-health", "strictness", "how-it-learns", "other-tools"]),
     ("Help", ["faq", "stuck"]),
     ("For contributors", ["reference", "style"]),
-    ("Project", ["changelog", "roadmap", "privacy", "terms"]),
+    ("Project", ["changelog", "roadmap", "accessibility", "privacy", "terms"]),
 ]
 
 
@@ -441,6 +441,9 @@ def page(p, body, heads, docs, skills, seq):
         pv, nx = seq[i - 1] if i else None, seq[i + 1] if i + 1 < len(seq) else None
         pager = '<div class=pager>' + (f'<a href="/{pv["url"]}"><small>{icon("arrow_back")}Previous</small>{E_(pv["t"])}</a>' if pv else "<span></span>")
         pager += (f'<a class=next href="/{nx["url"]}"><small>Next{icon("arrow_forward")}</small>{E_(nx["t"])}</a>' if nx else "<span></span>") + "</div>"
+    md = "/start.md" if cur == "docs/start.html" else "/" + cur[:-5] + ".md" if cur.startswith("docs/") and cur.endswith(".html") else ""
+    plain = f'<p class=plainbtn><button class="btn" type=button data-md="{md}">{icon("content_copy")}{icon("check")}<span class=t>Copy as plain text</span><span class=t2>Copied</span></button></p>' if md else ""
+    pager = plain + pager
     toc = ""
     if len(heads) > 1:
         toc = "<aside class=toc aria-label='On this page'><b>On this page</b>" + "".join(

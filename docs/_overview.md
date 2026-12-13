@@ -27,6 +27,7 @@ Read more in [Principles](principles.md) and [How it improves](how-it-learns.md)
 - [Reference](reference.md) and [Design system](style.md): for contributors, how pages are written and how the site looks.
 - [Skill health](skill-health.md): each skill's version, status and review date.
 - [Future ideas](roadmap.md): what might come next.
+- [Accessibility](accessibility.md): the contrast rules the site keeps, and what is not checked yet.
 - [Changelog](changelog.md): what changed in each version.
 
 ## For assistants
