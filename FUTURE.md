@@ -17,15 +17,14 @@ Rules:
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
 
 **0.6.0: small fixes**
-- Shipped in this release's work: `edit-text` Simplify and Proofread lines, the `researcher` source line, secondary text at 7:1 with a 7:1 build gate, `install.sh --copy`, the folder-to-group table on Reference, the versioning line in `CHANGELOG.md`, README links to `DESIGN.md` and `CONTRIBUTING.md` (delete these when 0.6.0 is cut)
-- Decide whether links must also meet 7:1: magenta is 6.7:1 light and 5.1:1 dark, so meeting it changes the link colour visibly. Ask the owner first
-- Use "skills" on reference pages and "helper" only inside step-by-step instructions, and make the "check in" wording agree (docs review, finding 3)
-- Say the Obsidian advice, the install commands and the check-in contents once each and link to them from other pages (docs review, findings 4 to 6)
-- Run the screenshot review in `web/presentation.md` for Home, How to start, Principles, Skills and Examples (docs review, finding 12)
+- Shipped in this release's work: `edit-text` Simplify and Proofread lines, the `researcher` source line, secondary text at 7:1 with a 7:1 build gate, `install.sh --copy`, review and growth warnings, the page wording and screenshot review, the folder-to-group table on Reference, the versioning line in `CHANGELOG.md`, README links to `DESIGN.md` and `CONTRIBUTING.md` (delete these when 0.6.0 is cut)
+- Links stay at 4.5:1 for now (owner chose this on 2026-12-13 after comparing snapshots); revisit if the brand magenta changes
 
 **0.7.0: tooling**
 - A sources register with an external link check, so dead or moved links are found before readers find them
 - An accessibility check (axe) in the Playwright step of the build
+- Regression prompts: two or three fixed prompts for each skill with the expected behaviour, run after every skill edit, so a proposed change is checked before it ships. This closes the lessons, change, check, health loop
+- Name the lesson behind each skill change in `CHANGELOG.md`
 - A product lens: a short note of who each page and skill is for, checked against what ships
 
 **0.8.0: a personal layer**

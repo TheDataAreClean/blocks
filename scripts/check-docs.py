@@ -12,6 +12,13 @@ os.chdir(ROOT)
 problems = []
 
 
+warnings = []  # printed at the end; they never fail the check
+
+
+def warn(where, msg):
+    warnings.append(f"{where}: {msg}")
+
+
 def bad(where, msg):
     problems.append(f"{where}: {msg}")
 
@@ -350,10 +357,33 @@ if base:
         nv = re.search(r"^\s*version:\s*(\d+)", read(f), re.M)
         if ov and nv and int(nv.group(1)) <= int(ov.group(1)):
             bad(f, f"edited but version is still {nv.group(1)} (AGENTS.md rule 8)")
+    for f in skills_changed:
+        old = sh("git", "show", f"{base}:{f}")
+        if not old:
+            continue
+        ow, nw = len(old.split()), len(read(f).split())
+        if ow and nw > ow * 1.10:
+            warn(f, f"grew {ow} to {nw} words (over 10%); check it still earns its place, or move reference material to templates/")
+        ex = os.path.join(os.path.dirname(f), "examples.md")
+        if os.path.exists(ex) and ex not in changed:
+            warn(f, "changed but its examples.md did not; check the examples still match")
     if skills_changed and "CHANGELOG.md" not in changed:
         bad("CHANGELOG.md", "a SKILL.md changed but CHANGELOG.md did not (AGENTS.md rule 8)")
     if skills_changed and not any(f.startswith("plugin/") for f in changed):
         bad("plugin/", "a SKILL.md changed but the plugin did not: run python3 scripts/build-packs.py")
+
+# skills past their 90-day review date (never fails; the Skill health page lists the same dates)
+for n, f, t in active:
+    try:
+        age = (datetime.date.today() - datetime.date.fromisoformat(front(t, "reviewed"))).days
+    except ValueError:
+        continue
+    if age > 90:
+        warn(f, f"last reviewed {age} days ago (over 90)")
+if warnings:
+    print(f"{len(warnings)} warning(s), not failures:")
+    for w in warnings:
+        print("  ~ " + w)
 
 if problems:
     print(f"{len(problems)} problem(s):")

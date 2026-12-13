@@ -22,6 +22,9 @@ What changed in the skills and the site, newest first.
 - Added `--copy` to `library/install.sh`: copies skills instead of linking and writes a `.gitignore` in the install folder.
 - Added the folder-to-group table to `docs/reference.md`, the versioning rule at the top of this file, and links to `CONTRIBUTING.md` and `DESIGN.md` in `README.md`.
 - Reworked the roadmap (`FUTURE.md`, `docs/roadmap.md`) after the atoms and blocks review: 0.6.0 is small fixes, 0.7.0 tooling, 0.8.0 personal layer and promote-to-blocks checklist, and the 1.0.0 gate is listed.
+- Added three warnings (never failures) to `scripts/check-docs.py`: a skill past 90 days since its review, a skill that grew over 10% against the base branch, and a skill that changed while its `examples.md` did not. `scripts/skill-health.py` already listed overdue reviews; the check now says so on every preflight.
+- Changed `docs/start.md` to point developers to `docs/set-up-yourself.md` for the install command (now with `--copy`), so the command lives in one place. Wording of "helper" and "skill" was checked page by page: "helper" appears only in `docs/stuck.md` step text, as the style rule allows, so no change was needed. The check-in contents stay on How it improves and Examples only.
+- Ran the screenshot review (Home, How to start, Principles, Skills, Examples at 1200 and 375px) after the contrast change: countable rules pass, nothing clipped. Recorded in `web/presentation.md`.
 
 ## v0.5.0 (2026-12-07)
 

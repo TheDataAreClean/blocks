@@ -19,12 +19,13 @@ Things that might come next, grouped by the version they could land in. These ar
 - **Sources kept in their place.** The researcher skill treats news and summaries as context, never as a substitute for the evidence itself.
 - **Easier-to-read text.** Secondary text gets a stronger colour in both light and dark, and the site build checks it.
 - **A copy mode for the install command**, for tools that don't follow links.
-- **Plainer pages.** One word for "skill" across the reference pages, and advice that appears in several places said once and linked.
+- **Warnings that keep skills in shape.** Overdue reviews, a skill growing too fast, and examples left behind after an edit are flagged on every build.
 
 ## 0.7.0: tooling
 
 - **A sources register** with a check that its external links still work.
 - **An accessibility check** that runs on every build.
+- **Regression prompts for each skill**, so a change to a skill is tested against fixed examples before it ships.
 - **A product lens**: who each page and skill is for, checked against what ships.
 
 ## 0.8.0: a personal layer
