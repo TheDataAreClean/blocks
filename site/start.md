@@ -412,7 +412,7 @@ Copy to `profile.md` and replace each prompt, or run `setup` to be asked. `profi
 
 ---
 
-<!-- skill: researcher | version 11 | use when: Use when investigating, sourcing or synthesising evidence where being right matters. Sets a high bar for claims and cites every source. -->
+<!-- skill: researcher | version 12 | use when: Use when investigating, sourcing or synthesising evidence where being right matters. Sets a high bar for claims and cites every source. -->
 
 # researcher
 
@@ -434,6 +434,7 @@ Builds on `working-style`. High bar for calling something true.
 
 ## Sources
 - Prefer primary sources: official documents, datasets, reports, laws, papers, transcripts.
+- Secondary sources (news, summaries, commentary) are context. Use them to find or understand the evidence, never as a substitute for it; say when a claim rests on one.
 - Weigh credibility, originality, recency, method, incentives and independent corroboration.
 - Cite every important claim with a link. Only cite what you used. Never make a claim look more certain than the evidence.
 - Use my notes first when relevant and cite them; say when internal evidence is thin.
@@ -1076,7 +1077,7 @@ Deciding for me, adding options I didn't mention without saying so, scoring that
 
 ---
 
-<!-- skill: edit-text | version 8 | use when: Use when asked to improve, proofread, simplify or reformat selected text in place. -->
+<!-- skill: edit-text | version 9 | use when: Use when asked to improve, proofread, simplify or reformat selected text in place. -->
 
 # edit text
 
@@ -1100,13 +1101,13 @@ Clarity, concision and flow.
 
 ## Proofread
 Spelling, grammar, punctuation and formatting mistakes only.
-- Reword only for correctness. Keep the tone and formality; change as little as possible.
+- Fix mistakes. Reword a sentence only where it does not say what I meant, and keep my meaning, tone and formality. Change as little as possible.
 - Ignore typographic nits like smart quotes.
 
 ## Simplify
 So a general reader gets it on first read (around grade 7–9).
 - Keep facts, names, numbers, dates and citations.
-- Plain words, short sentences, active voice, concrete verbs.
+- Plain words, short sentences, active voice, concrete verbs. Cut buzzwords and filler; name the specific thing instead of a vague noun.
 - Expand rare acronyms; define any domain term you keep. Avoid long parentheses.
 - Keep headings and lists unless they hurt clarity. Where something is ambiguous, keep the safest reading.
 
@@ -1133,7 +1134,7 @@ Proofread, marked for me to make:
 Every mark says what, where and why, nothing is changed outside the selection, and meaning, links and code are untouched.
 
 ## Avoid
-Returning the edited text, rewording a proofread, adding new information, and changing my voice.
+Returning the edited text, rewording a proofread beyond what my meaning needs, adding new information, and changing my voice.
 
 ---
 

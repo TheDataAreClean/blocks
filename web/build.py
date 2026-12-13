@@ -588,12 +588,13 @@ def ds_colour():
             bad.append(f"{c} {rl:.1f}/{rd:.1f}")
         out += (f'<div class=ds-sw><div class=ds-chip style="background:var(--{name});color:var(--{on})">Aa</div>'
                 f'<b>{c.capitalize()}</b><code>--{name}</code><span>light {rl:.1f}:1<br>dark {rd:.1f}:1</span></div>')
-    for lbl, bg, fg in [("Text on page", "bg", "tx"), ("Secondary on page", "bg", "tx2"), ("Secondary on surface", "bg2", "tx2"), ("Accent on page", "bg", "magenta")]:
+    for lbl, bg, fg in [("Text on page", "bg", "tx"), ("Text on surface", "bg2", "tx"), ("Secondary on page", "bg", "tx2"), ("Secondary on surface", "bg2", "tx2"), ("Accent on page", "bg", "magenta")]:
         rl, rd = ratio(light[bg], light[fg]), ratio(dark[bg], dark[fg])
-        if rl < 4.5 or rd < 4.5:
-            bad.append(f"{lbl} {rl:.1f}/{rd:.1f}")
+        floor = 4.5 if fg == "magenta" else 7.0  # body and secondary text: 7:1; links and accents: 4.5:1
+        if rl < floor or rd < floor:
+            bad.append(f"{lbl} {rl:.1f}/{rd:.1f} (needs {floor}:1)")
     if bad:
-        raise SystemExit("contrast below 4.5:1: " + ", ".join(bad))
+        raise SystemExit("contrast too low: " + ", ".join(bad))
     out += "</div>"
     return out
 

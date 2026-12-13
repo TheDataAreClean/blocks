@@ -3,6 +3,7 @@
 What changed in the skills and the site, newest first.
 
 ## Rules
+0. **Versioning:** a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until 1.0.0. Patches stay out of the public changelog.
 1. **One line per change that matters:** skills added, changed, retired or renamed; rules; site structure or design. Not typo fixes.
 2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased`.
 3. **Start with a verb:** Added, Changed, Renamed, Retired, Removed, Fixed. Name the skill or file, and its new version.
@@ -12,6 +13,15 @@ What changed in the skills and the site, newest first.
 7. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice; if one is worth telling readers, it goes in the public entry of the next minor or major release, never under the patch. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
 8. **Preflight does the generated parts.** `sh scripts/preflight.sh` rebuilds the packs, the MCP data and `site/`, and redraws any share image whose title or text changed; commit whatever it changes. Before a release, run `node scripts/screenshots.js` for the review in `web/presentation.md`.
 9. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
+
+## Unreleased
+
+- Changed `edit-text` (v9): Simplify now cuts buzzwords and filler and names the specific thing; Proofread may reword a sentence that does not say what the person meant, keeping meaning, tone and formality.
+- Changed `researcher` (v12): secondary sources are context, never a substitute for primary evidence, and the answer says when a claim rests on one.
+- Changed secondary text colour to 7:1 on both themes and surfaces (light `#53524D`, dark `#A8A6A0`). The build now fails under 7:1 for body and secondary text and under 4.5:1 for links, buttons and brick labels. Links keep the brand magenta (6.7:1 light, 5.1:1 dark), so they stay at AA. `DESIGN.md` says the palette differs from atoms on purpose.
+- Added `--copy` to `library/install.sh`: copies skills instead of linking and writes a `.gitignore` in the install folder.
+- Added the folder-to-group table to `docs/reference.md`, the versioning rule at the top of this file, and links to `CONTRIBUTING.md` and `DESIGN.md` in `README.md`.
+- Reworked the roadmap (`FUTURE.md`, `docs/roadmap.md`) after the atoms and blocks review: 0.6.0 is small fixes, 0.7.0 tooling, 0.8.0 personal layer and promote-to-blocks checklist, and the 1.0.0 gate is listed.
 
 ## v0.5.0 (2026-12-07)
 

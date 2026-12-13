@@ -6,8 +6,8 @@ metadata:
   category: edits
   status: active
   level: 1
-  version: 8
-  reviewed: 2026-12-02
+  version: 9
+  reviewed: 2026-12-13
   plain: "Mark fixes to a piece of text: improve, proofread, simplify or tidy."
   try: "Proofread this paragraph. Mark each change and I'll make it."
 ---
@@ -34,13 +34,13 @@ Clarity, concision and flow.
 
 ## Proofread
 Spelling, grammar, punctuation and formatting mistakes only.
-- Reword only for correctness. Keep the tone and formality; change as little as possible.
+- Fix mistakes. Reword a sentence only where it does not say what I meant, and keep my meaning, tone and formality. Change as little as possible.
 - Ignore typographic nits like smart quotes.
 
 ## Simplify
 So a general reader gets it on first read (around grade 7–9).
 - Keep facts, names, numbers, dates and citations.
-- Plain words, short sentences, active voice, concrete verbs.
+- Plain words, short sentences, active voice, concrete verbs. Cut buzzwords and filler; name the specific thing instead of a vague noun.
 - Expand rare acronyms; define any domain term you keep. Avoid long parentheses.
 - Keep headings and lists unless they hurt clarity. Where something is ambiguous, keep the safest reading.
 
@@ -67,4 +67,4 @@ Proofread, marked for me to make:
 Every mark says what, where and why, nothing is changed outside the selection, and meaning, links and code are untouched.
 
 ## Avoid
-Returning the edited text, rewording a proofread, adding new information, and changing my voice.
+Returning the edited text, rewording a proofread beyond what my meaning needs, adding new information, and changing my voice.

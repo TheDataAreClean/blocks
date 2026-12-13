@@ -5,7 +5,7 @@ order: 13
 ---
 # Design system
 
-The tokens and components this site is built from. Every value on this page is read from `tokens.css` when the site is built, so it can't drift from the real thing, and the build stops if text contrast falls under 4.5:1. How to write each component is on the [reference](reference.md) page.
+The tokens and components this site is built from. Every value on this page is read from `tokens.css` when the site is built, so it can't drift from the real thing, and the build stops if body or secondary text falls under 7:1, or links and brick labels under 4.5:1. How to write each component is on the [reference](reference.md) page.
 
 If a page needs something that isn't here, it gets added here first. The same rules are in `DESIGN.md`.
 

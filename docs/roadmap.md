@@ -13,34 +13,38 @@ Things that might come next, grouped by the version they could land in. These ar
 - **A changelog feed per skill**, so you can follow only the skills you use.
 - **A "copy as plain text" button** on every page. The plain-text pages stay available everywhere.
 
-## 0.6.0: easier to start
+## 0.6.0: small fixes
 
-- **A shorter setup for phones.** Three questions, then one paste.
-- **A skill finder.** Two or three questions that point to the skill you need.
-- **Starter profiles**, so setup begins from a close match.
+- **Clearer editing.** Simplify cuts buzzwords and filler and names the specific thing. Proofread can reword a sentence that doesn't say what you meant.
+- **Sources kept in their place.** The researcher skill treats news and summaries as context, never as a substitute for the evidence itself.
+- **Easier-to-read text.** Secondary text gets a stronger colour in both light and dark, and the site build checks it.
+- **A copy mode for the install command**, for tools that don't follow links.
+- **Plainer pages.** One word for "skill" across the reference pages, and advice that appears in several places said once and linked.
+
+## 0.7.0: tooling
+
+- **A sources register** with a check that its external links still work.
+- **An accessibility check** that runs on every build.
+- **A product lens**: who each page and skill is for, checked against what ships.
+
+## 0.8.0: a personal layer
+
+- **A page on the personal layer**: what stays with you and what comes from blocks.
+- **A checklist for moving a personal skill into blocks**, once the approach has proved itself on the writer skill.
+
+## 1.0.0: ready for others
+
+Before 1.0.0 the plugin and the connector must install cleanly on a machine that has never seen blocks, text must meet the stronger contrast everywhere, and the main pages must work with a screen reader.
+
+## Later, not scheduled
+
+- **A shorter phone setup, a skill finder and starter profiles.**
 - **"Try it" with sample input**, and before and after examples on each skill's page.
-- **Skill dependencies**, so setup pastes only what is needed.
-
-## 0.7.0: more assistants
-
-- **More assistant apps and editors**, using the same plain-text setup.
-- **A command-line helper.** One command to fetch the setup, list skills and update them.
-- **An embeddable setup button** and an offline copy of the docs.
-- **Profile import and export.** One file to move your setup between assistant apps, with a diff.
-- **Multiple profiles**, such as work and personal, switched by name. Each stays a plain file you own and edit. Nothing is shared between them or sent anywhere, and your assistant never picks one for you.
-
-## 0.8.0: new skills and a tighter loop
-
-- **A weekly review.** It reads your own notes from the week and lists open loops, stale items and what moved, and helps turn your logged lessons into "what to change next".
-- **A source checker** that flags claims in your draft with no source, and quotes that don't match, without adding facts.
-- **Skill chaining.** Named sequences, such as meeting notes then editing.
+- **More assistant apps and editors**, a command-line helper, an embeddable setup button and an offline copy of the docs.
+- **Profile import and export**, and **multiple profiles** switched by name. Each stays a plain file you own and edit, and your assistant never picks one for you.
+- **A weekly review, a source checker and skill chaining.**
 - **An accessibility statement** and a contrast report page.
-
-## 1.0.0: shared by others
-
-- **Community skills**, kept clearly apart from the core set, with a check that a draft follows the rules.
-- **Anonymous lessons.** An opt-in way to send back what went wrong, with no personal details.
-- **More languages.** Translated pages and skills, with plain words kept plain.
+- **Community skills**, **anonymous lessons** (opt-in) and **more languages.**
 
 ## Have an idea?
 

@@ -91,7 +91,7 @@ Everything visual is in `web/assets/`. Never type a colour or a size directly in
 | `fonts/` | Geist and Geist Mono, self-hosted. |
 | `og/` | Share images (`node web/og/render.js [name]`). Every docs page and active skill needs one. |
 
-The text colour on each brick colour is calculated when the site is built. If a colour change makes any text pair fall below 4.5:1 contrast, the build stops and says which one.
+The text colour on each brick colour is calculated when the site is built. If a colour change makes any text pair fall below contrast (7:1 for body and secondary text, 4.5:1 for links, buttons and brick labels), the build stops and says which one.
 
 The logo, the pile of bricks, the footer yard and the favicon are drawn in `web/build.py` (`logo_svg()`, `scene()`, `yard_svg()`, `FAVICON`). The full rules are on the Design system page and in `DESIGN.md`.
 
