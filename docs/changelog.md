@@ -7,6 +7,23 @@ order: 15
 
 What is new in each version of *blocks*, newest first. This page lists features you can see or use. Fixes and behind-the-scenes work are left out. While the first number is 0, *blocks* is still taking shape; 1.0.0 will be the first full release. Each entry is written when a version is released, from the changes worth telling. You can follow along with the [feed](/changelog/rss.xml).
 
+## 0.6.0 · 2026-12-13
+
+Easier to read, easier to search, and a clearer editing skill.
+
+### Added
+
+- **Copy as plain text.** Every docs page has a button that copies the page as plain text, ready to paste into any assistant.
+- **Search that shows the line.** Results show the sentence where your words appear, not just the page summary.
+- **An accessibility page.** It says how readable the site is, the contrast rules it keeps, and what has not been checked yet.
+- **A copy option for the install command**, for tools that don't follow links.
+
+### Changed
+
+- **Easier-to-read text.** Secondary text now has a stronger colour in both light and dark.
+- **Edit text.** Simplify cuts buzzwords and filler and names the specific thing. Proofread can reword a sentence that doesn't say what you meant.
+- **Researcher.** News and summaries are treated as context, never as a substitute for the evidence itself.
+
 ## 0.5.0 · 2026-12-07
 
 *blocks* now tells you when a skill has changed, and shows how current each one is.

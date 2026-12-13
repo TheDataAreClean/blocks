@@ -6,15 +6,12 @@ Rules:
 - One idea per bullet. Start with a verb. Add a short reason after a dash if it isn't obvious.
 - Version numbers: a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until the first full release, 1.0.0.
 
-**Next (0.5.x)**
+**Next (0.6.x)**
 - Test the plugin in Claude Code and the connector in Claude and ChatGPT
 - List the plugin in the Claude plugin directory, once tested (steps in `mcp/LISTING.md`)
 - List the connector in the ChatGPT directory: needs identity verification, the domain token at `/.well-known/openai-apps-challenge`, a logo, a demo video and a support address (steps in `mcp/LISTING.md`)
 - A feed per skill
 - Keep the plain-text route (`start.md`, `start-lite.md`, `llms.txt`, per-page `.md`) working everywhere, as the fallback
-
-**0.6.0: small fixes**
-- Cut 0.6.0 once the pull request is merged: `python3 scripts/release.py 0.6.0`, then write the public entry from the `[public]` lines (everything else planned for it is built; see `CHANGELOG.md` under Unreleased)
 
 **0.7.0: tooling**
 - A sources register with an external link check, so dead or moved links are found before readers find them

@@ -5,10 +5,19 @@ What changed in the skills and the site, newest first.
 ## Rules
 0. **Versioning:** a major number for a change to how people use blocks, a minor number for a themed set of new things, a patch for fixes. Numbers start with 0 until 1.0.0. Patches stay out of the public changelog.
 1. **One line per change that matters:** skills added, changed, retired or renamed; rules; site structure or design. Not typo fixes.
-2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased
+2. **Newest on top**, under a release heading `## vX.Y.Z (YYYY-MM-DD)`. Changes that haven't shipped yet go under `## Unreleased`.
+3. **Start with a verb:** Added, Changed, Renamed, Retired, Removed, Fixed. Name the skill or file, and its new version.
+4. **Write it in the same commit as the change.** Never edit a released entry; add a new line that corrects it.
+5. **Tag the lines readers should hear about.** From 0.5.0 on, start a line with `- [public] ` if it belongs in a public entry. At release time `python3 scripts/check-docs.py --public` lists the tagged lines (patches included) that no public entry covers yet; write a short new line for each worth telling, never paste. Untagged lines stay internal.
+6. **Cutting a release:** run `python3 scripts/release.py X.Y.Z`. It renames `Unreleased` to the version and date, bumps the plugin, marketplace and MCP versions, and clears the shipped version from the roadmap and `FUTURE.md`. Then add the summary to `docs/changelog.md` (it feeds the site and its RSS feed) from the lines the script lists; `check-docs.py` fails until a minor or major release has it.
+7. **The public changelog (`docs/changelog.md`) lists only public-facing changes:** new or changed skills, pages and ways to start, written for a reader of the site. Major and minor releases go in; patches (fixes, build, speed, internals) stay in this file unless a person would notice; if one is worth telling readers, it goes in the public entry of the next minor or major release, never under the patch. Borderline calls are checked with the owner. Write each entry as one short bullet; the feed shows them as a list.
+8. **Preflight does the generated parts.** `sh scripts/preflight.sh` rebuilds the packs, the MCP data and `site/`, and redraws any share image whose title or text changed; commit whatever it changes. Before a release, run `node scripts/screenshots.js` for the review in `web/presentation.md`.
+9. **Two changelogs, two readers.** This file is the full internal record, one line per change, written with the change. `docs/changelog.md` is the public one. To promote an entry, write a new short line for it at release time instead of copying, in words a visitor understands. Every public line should trace back to a line here.
+
+## v0.6.0 (2026-12-13)
 
 - Changed the docs Changelog page's "On this page" list to one entry per version, without the repeated "Added" sub-headings (`web/build.py`).
-- Added `docs/accessibility.md` (Project group, linked from the docs overview, share image drawn): the 7:1 and 4.5:1 contrast rules, what the build checks, and what is not checked yet (screen reader, axe scan, full keyboard walk).
+- [public] Added `docs/accessibility.md` (Project group, linked from the docs overview, share image drawn): the 7:1 and 4.5:1 contrast rules, what the build checks, and what is not checked yet (screen reader, axe scan, full keyboard walk).
 - [public] Added a "Copy as plain text" button above the previous and next links on every docs page; it fetches the page's `.md` and copies it (`web/build.py`, `web/assets/site.js`).
 - [public] Changed search to show the line around the first match instead of the page description (`web/assets/site.js`).
 - Changed `working-style` (v18, 850 to 791 words), `setup` (v22, 884 to 861) and `writer` (v20, 727 to 694): cut repeats, no rule changed. Moved reference material to `templates/` in `writer` (paragraph review format), `notes-practice` (v5, tool table, now 660 words) and `vault-setup` (v12, translation for other tools, now 613). No skill is over 861 words.
